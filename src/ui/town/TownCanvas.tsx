@@ -7,7 +7,7 @@ import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, typ
 import * as THREE from "three";
 import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
 import type { PipoLook } from "../../game/pipoLook.ts";
-import { CITY_PLACES, PLACES, RING, SPOKE_END, placeOf, type Place, type PlaceId } from "../../game/townLayout.ts";
+import { CITY_PLACES, ISLAND_PLACES, PLACES, RING, SPOKE_END, placeOf, type Place, type PlaceId } from "../../game/townLayout.ts";
 import { TOUCH } from "../device.ts";
 import { Pipo3D } from "./Pipo3D.tsx";
 import { ReadyContext, useTownReady } from "./ready.ts";
@@ -18,6 +18,7 @@ import { Airplane, Balloon, Car, Cloud } from "./props.tsx";
 import { Birds, Flowers, Forest, IslandBase, MiniIsland, Plaza, Pond, Strollers, grow } from "./scenery.tsx";
 import { Apartments, BarrierGlows, Campus, CityBase, CityBlocks, CrossingLights, ExecTower, Fireflies, FounderLoft, Fountain, Glow, NightCafe, NightGarage, NightLights, StreetLamps } from "./city.tsx";
 import { NIGHT, NightContext, useNight } from "./night.ts";
+import { ContractLab, DistantIsland, IslandGround, IslandLights, IslandPaths, IslandScenery, KoiMarket, OnchainDojo, OwnershipPagoda, Pier, WalletShrine } from "./onchain.tsx";
 
 export interface PlaceTag {
   title: string;
@@ -47,6 +48,8 @@ export interface TownCanvasProps {
   soonLabel: { title: string; sub: string };
   /** The grown-ups' night city instead of the kids' sunny island. */
   night?: boolean;
+  /** The On-chain Dojo island (grown-ups only; drawn at night too). */
+  onchain?: boolean;
 }
 
 const CAMERA_HOME = new THREE.Vector3(20.5, 25, 30.5);
@@ -190,7 +193,7 @@ export default function TownCanvas(props: TownCanvasProps) {
       aria-label="Pipodojo Town"
     >
       <ReadyContext.Provider value={ready}>
-        <NightContext.Provider value={!!props.night}>
+        <NightContext.Provider value={!!props.night || !!props.onchain}>
           <Town {...props} />
         </NightContext.Provider>
       </ReadyContext.Provider>
@@ -242,9 +245,9 @@ function Reveal({ onShown }: { onShown: () => void }) {
   return null;
 }
 
-function Town({ look, tags, hovered, onHover, selected, onSelect, onArrive, still, soonLabel, night = false }: TownCanvasProps) {
+function Town({ look, tags, hovered, onHover, selected, onSelect, onArrive, still, soonLabel, night = false, onchain = false }: TownCanvasProps) {
   // Only the places this town has (the night city swaps the treehouse for the founder's loft).
-  const layout = night ? CITY_PLACES : PLACES;
+  const layout = onchain ? ISLAND_PLACES : night ? CITY_PLACES : PLACES;
   const places = useMemo(() => layout.filter((p) => tags[p.id]), [layout, tags]);
   const root = useRef<THREE.Group>(null);
   const width = useThree((s) => s.size.width);
@@ -259,12 +262,12 @@ function Town({ look, tags, hovered, onHover, selected, onSelect, onArrive, stil
   }, [camera, width, height]);
   // The header card's size changes with the language, so the corner spot is worked out again then.
   const islands = useMemo((): { at: [number, number, number]; scale: number; compact: boolean }[] => {
-    if (night) return [];
+    if (night || onchain) return [];
     if (wide) return ISLANDS_WIDE.map((at, i) => ({ at, scale: i ? 0.8 : 1, compact: false }));
     const spot = tallIslandSpot(width, height, headerBox());
     return spot ? [spot] : [];
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [wide, width, height, soonLabel, night]);
+  }, [wide, width, height, soonLabel, night, onchain]);
 
   // The town casts and catches soft shadows (the scenery under the island doesn't need to).
   useLayoutEffect(() => {
@@ -298,9 +301,19 @@ function Town({ look, tags, hovered, onHover, selected, onSelect, onArrive, stil
       onHover={onHover}
       onSelect={onSelect}
     >
-      {night ? (
+      {onchain ? (
+        <>
+          {place.id === "dojo" && <OnchainDojo still={still} />}
+          {place.id === "shrine" && <WalletShrine />}
+          {place.id === "pagoda" && <OwnershipPagoda />}
+          {place.id === "market" && <KoiMarket still={still} />}
+          {place.id === "lab" && <ContractLab />}
+          {place.id === "dock" && <Pier still={still} />}
+        </>
+      ) : night ? (
         <>
           {place.id === "parent" && <Apartments />}
+          {place.id === "dock" && <Pier still={still} sign="FERRY" />}
           {place.id === "student" && <Campus />}
           {place.id === "business" && <NightCafe />}
           {place.id === "executive" && <ExecTower still={still} />}
@@ -319,6 +332,24 @@ function Town({ look, tags, hovered, onHover, selected, onSelect, onArrive, stil
       )}
     </Spot>
   ));
+
+  if (onchain) {
+    return (
+      <>
+        <IslandLights shadowSize={TOUCH ? 1024 : 2048} />
+        <Rig selected={selected} onArrive={onArrive} still={still} places={layout} />
+        <IslandGround still={still} />
+        <group ref={root}>
+          <IslandPaths />
+          {spots}
+          <IslandScenery still={still} />
+        </group>
+        <Fireflies still={still} />
+        <Pipo3D look={look} target={pipoTarget} still={still} />
+        <BakeShadows after={still ? 0.3 : POP_START + places.length * POP_STEP + 1.2} />
+      </>
+    );
+  }
 
   if (night) {
     return (
@@ -352,6 +383,8 @@ function Town({ look, tags, hovered, onHover, selected, onSelect, onArrive, stil
         <Car color="#4ff3ff" offset={0.7} speed={0.035} still={still} />
         <Strollers still={still} />
         <Fireflies still={still} />
+        {/* The On-chain Dojo island, far off in the sky beyond the ferry (wide screens have the room) */}
+        {wide && <DistantIsland position={[21, 3.2, -6]} still={still} />}
         <Pipo3D look={look} target={pipoTarget} still={still} />
         <BakeShadows after={still ? 0.3 : POP_START + places.length * POP_STEP + 1.2} />
       </>
@@ -614,7 +647,7 @@ function Roads() {
         <meshStandardMaterial color={night ? NIGHT.pavement : PAVEMENT} roughness={0.95} />
       </mesh>
       {/* A barrier across the end of each road, so none of them looks like it runs off the island */}
-      <Barriers />
+      <Barriers skipEast={night} />
       <Instances limit={dashes.length + zebra.length} raycast={noRaycast}>
         <boxGeometry args={[0.08, 0.01, 0.4]} />
         {night ? <meshBasicMaterial color="#c9c4ff" toneMapped={false} transparent opacity={0.55} /> : <meshStandardMaterial color="#ffffff" />}
@@ -642,7 +675,7 @@ const BARRIER_SPOTS: { at: [number, number, number]; turn: number }[] = [1, -1].
  * A red and white striped barrier across the end of each road: two boards on two posts, with a
  * little amber lamp on each. All four are drawn as one mesh per color.
  */
-function Barriers() {
+function Barriers({ skipEast = false }: { skipEast?: boolean }) {
   const parts = useMemo(() => {
     const stripe = BARRIER_WIDTH / BARRIER_STRIPES;
     const posts: Placed[] = [];
@@ -655,7 +688,7 @@ function Barriers() {
       y,
       spot.at[2] - x * Math.sin(spot.turn) + z * Math.cos(spot.turn),
     ];
-    for (const spot of BARRIER_SPOTS) {
+    for (const spot of BARRIER_SPOTS.filter((_, i) => !(skipEast && i === 1))) {
       const rotation: [number, number, number] = [0, spot.turn, 0];
       for (const side of [-1, 1]) {
         const x = side * (BARRIER_WIDTH / 2 - 0.08);
@@ -670,7 +703,7 @@ function Barriers() {
       });
     }
     return { posts: mergePlaced(posts), lamps: mergePlaced(lamps), red: mergePlaced(red), white: mergePlaced(white) };
-  }, []);
+  }, [skipEast]);
   return (
     <group>
       <mesh geometry={parts.posts} raycast={noRaycast}>

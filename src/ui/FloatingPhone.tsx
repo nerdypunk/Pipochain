@@ -207,6 +207,11 @@ function footerCopy(action: PipoAction, t: Strings) {
         ...d.listings,
         tone: "bg-brand-600 hover:bg-brand-700",
       };
+    case "wallet":
+      return {
+        ...d.wallet,
+        tone: "bg-[#1b1850] hover:bg-[#2a2670]",
+      };
     case "site":
       return {
         ask: action.args.problem === undefined ? d.site.askBuild : d.site.askFix,
@@ -327,6 +332,7 @@ const DONE_SOUND: Record<PipoAction["app"], Sfx> = {
   calendar: "add",
   form: "send",
   listings: "add",
+  wallet: "add",
   site: "publish",
   game: "publish",
   chart: "add",

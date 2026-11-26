@@ -222,6 +222,27 @@ export const en = {
     nightLoading: "Turning on the city lights…",
   },
 
+  island: {
+    title: "On-chain Dojo",
+    hint: "Click a place to start a lesson.",
+    practice: "Practice network: nothing here is real money, and you never need a wallet or tokens.",
+    back: "Sail back to the city",
+    ferry: "Ferry to the On-chain Dojo",
+    ferrySub: "Sail to the On-chain Dojo island: wallets, tokens and swaps, on a practice network.",
+    dock: "Back to the city",
+    dockSub: "Sail back to the night city.",
+    loading: "Sailing to the island…",
+    places: "Places on the island",
+    dojo: "On-chain Dojo",
+    dojoSub: "Pipo's dojo: every lesson on the island, in order.",
+    shrine: "Wallet Shrine",
+    pagoda: "Ownership Pagoda",
+    market: "Koi Swap",
+    lab: "Contract Lab",
+    labSub: "Transactions, smart contracts and staying safe. Coming soon.",
+    lessonSub: (n: number, title: string) => `Lesson ${n}: ${title}.`,
+  },
+
   paths: {
     backToTown: "Back to town",
     title: "Pick a path",
@@ -403,6 +424,14 @@ export const en = {
       already: "✅ Already submitted",
       alreadyNote: "Pipo submitted it before you could check it.",
     },
+    wallet: {
+      ask: "Pipo lined up this swap. Make it?",
+      button: "Swap 🔄",
+      working: "Pipo is swapping…",
+      approved: "🔄 Swapped after your OK!",
+      already: "✅ Already swapped",
+      alreadyNote: "Pipo swapped before you could check it.",
+    },
     listings: {
       ask: "Pipo picked these. Save them to your list?",
       button: "Save 🔖",
@@ -490,6 +519,15 @@ export const en = {
     listingsLabel: (n: number, saved: boolean) => `Marketplace saved list, ${plural(n, "listing", "listings")}${saved ? "" : ", waiting for your OK"}`,
     noListings: "Nothing saved yet",
     sellerRating: (rating: string) => `Seller rated ${rating} stars`,
+    wallet: "Wallet",
+    practice: "Practice network · no real value",
+    walletLabel: (from: string, to: string, done: boolean) => `Practice swap from ${from} to ${to}${done ? ", done" : ", waiting for your OK"}`,
+    youPay: "You pay",
+    youGet: "You get",
+    tokenAddress: "Token address",
+    maxChange: "Max price change",
+    swapped: "Swapped ✓",
+    notSwapped: "Not swapped yet",
   },
 
   laptop: {

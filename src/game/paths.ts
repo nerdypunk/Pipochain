@@ -266,6 +266,34 @@ const DATA: readonly (PathCard & { es: PathText; ja: PathText })[] = [
     es: { name: "Informe a inversionistas", brag: "Mi agente de IA les mandó a mis inversionistas un informe claro del mes 📈", blurb: "Fin de mes. Pipo resume las cifras, les escribe a tus inversionistas y agenda la próxima llamada.", lessons: ["Resume el mes", "Escríbeles a tus inversionistas", "Agenda la próxima llamada"] },
     ja: { name: "投資家への報告", brag: "AIエージェントが投資家にわかりやすい月次報告を送ってくれた 📈", blurb: "月末。Pipoが数字をまとめて、投資家にメールして、次の打ち合わせを予定に入れます。", lessons: ["今月をまとめる", "投資家にメールする", "次の打ち合わせを予定に入れる"] },
   },
+  // The On-chain Dojo island (grown-ups only): blockchain basics on a practice network where tokens
+  // have no value. Nothing here is real money, and no wallet or token is ever needed.
+  {
+    id: "onchain-basics",
+    mode: "build",
+    brag: "I learned how wallets, tokens and swaps work with my AI agent ⛩️",
+    persona: "onchain",
+    name: "First steps on-chain",
+    emoji: "👛",
+    blurb: "A practice wallet on a practice network. Pipo shares your address safely, explains what you own and swaps tokens.",
+    lessons: ["Your first wallet", "Digital ownership", "The marketplace"],
+    tint: "from-cyan-300 to-brand-700",
+    es: { name: "Primeros pasos on-chain", brag: "Aprendí cómo funcionan las billeteras, los tokens y los intercambios con mi agente de IA ⛩️", blurb: "Una billetera de práctica en una red de práctica. Pipo comparte tu dirección con cuidado, te explica lo que tienes e intercambia tokens.", lessons: ["Tu primera billetera", "Propiedad digital", "El mercado"] },
+    ja: { name: "オンチェーンのはじめの一歩", brag: "AIエージェントと一緒に、ウォレットとトークンとスワップのしくみを学んだ ⛩️", blurb: "練習用ネットワークの練習用ウォレット。Pipoがアドレスを安全に共有し、持っているものを説明し、トークンをスワップします。", lessons: ["はじめてのウォレット", "デジタルの所有", "マーケットプレイス"] },
+  },
+  {
+    id: "onchain-safety",
+    mode: "build",
+    brag: "My AI agent and I learned to stay safe on-chain 🛡️",
+    persona: "onchain",
+    name: "Safe on-chain",
+    emoji: "🛡️",
+    blurb: "How transactions and smart contracts work, and how to spot the scams around them.",
+    lessons: ["Understanding transactions", "Smart contracts", "Stay safe on-chain"],
+    tint: "from-fuchsia-400 to-brand-800",
+    es: { name: "Seguro on-chain", brag: "Mi agente de IA y yo aprendimos a cuidarnos on-chain 🛡️", blurb: "Cómo funcionan las transacciones y los contratos inteligentes, y cómo detectar las estafas a su alrededor.", lessons: ["Entiende las transacciones", "Contratos inteligentes", "Cuídate on-chain"] },
+    ja: { name: "オンチェーンで安全に", brag: "AIエージェントと一緒に、オンチェーンで身を守る方法を学んだ 🛡️", blurb: "トランザクションとスマートコントラクトのしくみと、そのまわりの詐欺の見分け方。", lessons: ["トランザクションを知る", "スマートコントラクト", "オンチェーンで身を守る"] },
+  },
 ];
 
 const inLang = (card: (typeof DATA)[number], lang: Lang): PathCard => {

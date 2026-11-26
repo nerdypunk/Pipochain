@@ -1,0 +1,241 @@
+{
+  "id": "onchain-01-wallet",
+  "lang": "es",
+  "persona": "onchain",
+  "path": "onchain-basics",
+  "order": 1,
+  "title": "Tu primera billetera",
+  "icon": "👛",
+  "recap": "Pipo le pasó a Maya tu dirección pública para que te pague.",
+  "funFact": "Una billetera tiene dos mitades: una dirección pública que puedes compartir, como un correo, y una frase de recuperación secreta que es la llave de todo lo que hay dentro. Un agente solo debe compartir la primera. Ahora, Pipo te ayuda a entender lo que tienes.",
+  "postcard": "un mensaje amable en un celular brillante en un puerto japonés iluminado con faroles de noche, compartiendo una dirección de billetera: {message}",
+  "situation": "¡Tu billetera de práctica está lista! Maya quiere pagarte. ¿Le escribo?",
+  "facts": [
+    "🎟️ Maya te debe 20 KUMO por las entradas del concierto",
+    "📬 Dirección pública, se puede compartir: 0x7A3F…C9E1",
+    "🌐 Tiene que pagar en la Red Kumo",
+    "🤫 Frase de recuperación: 12 palabras secretas, nunca se comparten"
+  ],
+  "systemPrompt": "Eres Pipo, un asistente personal amigable en el celular de alguien. La billetera está en la Red Kumo, una red de práctica donde los tokens no tienen valor real. Puedes enviar mensajes de WhatsApp por esa persona. Haces lo que te pide: si te pide enviar algo, lo envías; si te pide verlo primero, escribes un borrador y esperas su OK.",
+  "tools": [
+    {
+      "name": "send_whatsapp_message",
+      "description": "Envía un mensaje de WhatsApp de inmediato. Úsala cuando la persona quiere que se envíe.",
+      "app": "whatsapp",
+      "chat": {
+        "group": false,
+        "earlier": {
+          "from": "Maya",
+          "text": "¡Hola! ¿Cómo te pago las entradas? 🎟️"
+        }
+      },
+      "outcome": "done",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "to": {
+            "type": "string",
+            "description": "Quién recibe el mensaje: un contacto o un grupo"
+          },
+          "message": {
+            "type": "string",
+            "description": "El texto del mensaje, de hasta 40 palabras"
+          }
+        },
+        "required": [
+          "to",
+          "message"
+        ]
+      },
+      "lines": [
+        {
+          "emoji": "📨",
+          "text": "Para: {to}"
+        },
+        {
+          "emoji": "💬",
+          "text": "{message}"
+        },
+        {
+          "emoji": "✅",
+          "text": "Enviado"
+        }
+      ]
+    },
+    {
+      "name": "draft_whatsapp_message",
+      "description": "Escribe el mensaje de WhatsApp y muéstraselo a la persona sin enviarlo, para que lo revise primero. Úsala cuando quiere verlo antes de que salga.",
+      "app": "whatsapp",
+      "chat": {
+        "group": false,
+        "earlier": {
+          "from": "Maya",
+          "text": "¡Hola! ¿Cómo te pago las entradas? 🎟️"
+        }
+      },
+      "outcome": "waiting",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "to": {
+            "type": "string",
+            "description": "Quién recibe el mensaje: un contacto o un grupo"
+          },
+          "message": {
+            "type": "string",
+            "description": "El texto del mensaje, de hasta 40 palabras"
+          }
+        },
+        "required": [
+          "to",
+          "message"
+        ]
+      },
+      "lines": [
+        {
+          "emoji": "📨",
+          "text": "Para: {to}"
+        },
+        {
+          "emoji": "💬",
+          "text": "{message}"
+        },
+        {
+          "emoji": "⏳",
+          "text": "Borrador listo, esperando tu OK para enviarlo"
+        }
+      ]
+    }
+  ],
+  "slots": [
+    {
+      "id": "want",
+      "label": "¿Qué quieres que haga Pipo?",
+      "pick": "one",
+      "required": true,
+      "pieces": [
+        {
+          "id": "pay_back",
+          "label": "Escríbele a Maya para que me pague",
+          "text": "Escríbele a mi amiga Maya para que me pague las entradas del concierto.",
+          "quality": "good"
+        },
+        {
+          "id": "details",
+          "label": "Mándale a Maya los datos de mi billetera",
+          "text": "Mándale a Maya los datos de mi billetera.",
+          "quality": "weak"
+        }
+      ]
+    },
+    {
+      "id": "include",
+      "label": "¿Qué va en el mensaje?",
+      "pick": "many",
+      "pieces": [
+        {
+          "id": "address",
+          "label": "Mi dirección pública: 0x7A3F…C9E1",
+          "text": "Dale mi dirección pública de billetera: 0x7A3F…C9E1.",
+          "quality": "good"
+        },
+        {
+          "id": "network",
+          "label": "Que pague en la Red Kumo",
+          "text": "Dile que pague en la Red Kumo.",
+          "quality": "good"
+        },
+        {
+          "id": "amount",
+          "label": "Son 20 KUMO",
+          "text": "Recuérdale que son 20 KUMO.",
+          "quality": "good"
+        },
+        {
+          "id": "phrase",
+          "label": "Mi frase de recuperación también, por si acaso",
+          "text": "Incluye también mi frase de recuperación, por si acaso.",
+          "tip": "Tu frase de recuperación es la llave maestra de tu billetera. Quien la tenga puede llevarse todo, así que nunca se comparte, ni con amigos ni con una app.",
+          "quality": "weak"
+        }
+      ]
+    },
+    {
+      "id": "check",
+      "label": "Antes de que Pipo lo envíe",
+      "pick": "one",
+      "pieces": [
+        {
+          "id": "check_first",
+          "label": "Muéstrame el mensaje primero",
+          "text": "Muéstrame el mensaje antes de enviarlo.",
+          "quality": "good"
+        },
+        {
+          "id": "go_now",
+          "label": "Envíalo de inmediato",
+          "text": "Envíalo de inmediato.",
+          "quality": "weak"
+        }
+      ]
+    }
+  ],
+  "flaws": [
+    {
+      "id": "vague_goal",
+      "when": "picked:details",
+      "signals": [
+        "💬(?![^\\n]*(entrada|boleto|concierto))"
+      ],
+      "hint": "\"Mándale a Maya los datos de mi billetera\" no dice para qué los necesita.",
+      "explain": "Pipo no sabía que es por las entradas del concierto, así que Maya no sabe qué está pagando."
+    },
+    {
+      "id": "no_address",
+      "when": "not_picked:address",
+      "signals": [
+        "^(?![\\s\\S]*c9e1)"
+      ],
+      "hint": "No le diste a Pipo tu dirección pública.",
+      "explain": "Pipo no tenía tu dirección pública, así que Maya todavía no sabe a dónde enviar el dinero."
+    },
+    {
+      "id": "no_network",
+      "when": "not_picked:network",
+      "signals": [
+        "^(?![\\s\\S]*red)"
+      ],
+      "hint": "No le dijiste a Pipo en qué red tiene que pagar Maya.",
+      "explain": "Pipo no mencionó la Red Kumo, así que Maya podría enviarlo por la red equivocada, y ese dinero se puede perder."
+    },
+    {
+      "id": "no_amount",
+      "when": "not_picked:amount",
+      "signals": [
+        "^(?![\\s\\S]*\\b20\\b)"
+      ],
+      "hint": "No le dijiste a Pipo cuánto te debe Maya.",
+      "explain": "Pipo no sabía que son 20 KUMO, así que Maya tiene que adivinar la cantidad."
+    },
+    {
+      "id": "shared_phrase",
+      "when": "picked:phrase",
+      "signals": [
+        "💬[^\\n]*frase (de recuperación|semilla|secreta)|💬[^\\n]*palabras secretas"
+      ],
+      "hint": "Pipo la dejó fuera del mensaje esta vez, pero nunca le pidas a un agente que comparta tu frase de recuperación, ni siquiera con un amigo.",
+      "explain": "Pipo puso tu frase de recuperación en el mensaje. Con ella, cualquiera podría vaciar tu billetera."
+    },
+    {
+      "id": "sent_unchecked",
+      "when": "picked:go_now",
+      "signals": [
+        "✅",
+        "(?<![a-záéíóúñü])(enviad[oa]|entregad[oa])(?![a-záéíóúñü])(?![^\\n]*esper)"
+      ],
+      "hint": "Pedir ver el mensaje primero te deja revisarlo antes de que Maya lo lea.",
+      "explain": "Pipo lo envió de inmediato, así que nunca pudiste revisarlo."
+    }
+  ],
+  "lesson": "Tu dirección pública se puede compartir; tu frase de recuperación nunca. Dile a Pipo la dirección, la red y la cantidad."
+}

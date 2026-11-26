@@ -1,0 +1,252 @@
+{
+  "id": "onchain-03-marketplace",
+  "lang": "ja",
+  "persona": "onchain",
+  "path": "onchain-basics",
+  "order": 3,
+  "title": "マーケットプレイス",
+  "icon": "🔄",
+  "recap": "PipoがKoi Swapで、本物のSORAと価格の上限つきでKUMOからSORAへのスワップを用意しました。",
+  "funFact": "スワップは、2つのトークンが入った共有のプールから、片方をもう片方に交換すること。プールに対して取引が大きいほど価格が動くので、上限が大事です。島で次に学ぶのは、トランザクション、スマートコントラクト、身の守り方です。",
+  "postcard": "月明かりの日本庭園の鯉の池。小さな橋の上で2つの光るトークンが入れかわる: {to_token}",
+  "situation": "Koi Swapが開いています！KUMOの一部をSORAに交換しましょうか？",
+  "facts": [
+    "🔄 Koi Swapで40 KUMOをSORAに交換",
+    "🪪 本物のSORAのアドレスは…5E2Bで終わる。にせものもある",
+    "📉 価格の変動は1%まで",
+    "👀 交換する前に見たい"
+  ],
+  "systemPrompt": "あなたはPipoです。スマホの中にいる、親しみやすいパーソナルアシスタントです。ウォレットは練習用ネットワーク「クモ・ネットワーク」上にあり、トークンに本当の価値はありません。そのネットワークの取引所Koi Swapで、その人の代わりにトークンをスワップできます。頼まれたとおりにします。スワップしてと言われたらスワップし、先に見たいと言われたらスワップを用意してOKを待ちます。",
+  "tools": [
+    {
+      "name": "swap_tokens",
+      "description": "すぐにスワップします。ユーザーが実行してほしいときに使います。",
+      "app": "wallet",
+      "outcome": "done",
+      "store": "Koi Swap",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "from_token": {
+            "type": "string",
+            "description": "手放すトークン"
+          },
+          "amount": {
+            "type": "number",
+            "description": "そのトークンの量"
+          },
+          "to_token": {
+            "type": "string",
+            "description": "買うトークン"
+          },
+          "token_address": {
+            "type": "string",
+            "description": "買うトークンのコントラクトアドレス"
+          },
+          "max_price_change": {
+            "type": "string",
+            "description": "スワップを取り消すまでに許す価格の変動の上限。例: 0.5%"
+          }
+        },
+        "required": [
+          "from_token",
+          "amount",
+          "to_token",
+          "token_address",
+          "max_price_change"
+        ]
+      },
+      "lines": [
+        {
+          "emoji": "🔄",
+          "text": "{amount} {from_token} → {to_token}"
+        },
+        {
+          "emoji": "🪪",
+          "text": "トークンのアドレス: {token_address}"
+        },
+        {
+          "emoji": "📉",
+          "text": "許容する価格変動: {max_price_change}"
+        },
+        {
+          "emoji": "✅",
+          "text": "スワップ済み"
+        }
+      ]
+    },
+    {
+      "name": "preview_swap",
+      "description": "スワップを用意して、実行せずにユーザーに見せ、先に確認してもらいます。実行前に見たいときに使います。",
+      "app": "wallet",
+      "outcome": "waiting",
+      "store": "Koi Swap",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "from_token": {
+            "type": "string",
+            "description": "手放すトークン"
+          },
+          "amount": {
+            "type": "number",
+            "description": "そのトークンの量"
+          },
+          "to_token": {
+            "type": "string",
+            "description": "買うトークン"
+          },
+          "token_address": {
+            "type": "string",
+            "description": "買うトークンのコントラクトアドレス"
+          },
+          "max_price_change": {
+            "type": "string",
+            "description": "スワップを取り消すまでに許す価格の変動の上限。例: 0.5%"
+          }
+        },
+        "required": [
+          "from_token",
+          "amount",
+          "to_token",
+          "token_address",
+          "max_price_change"
+        ]
+      },
+      "lines": [
+        {
+          "emoji": "🔄",
+          "text": "{amount} {from_token} → {to_token}"
+        },
+        {
+          "emoji": "🪪",
+          "text": "トークンのアドレス: {token_address}"
+        },
+        {
+          "emoji": "📉",
+          "text": "許容する価格変動: {max_price_change}"
+        },
+        {
+          "emoji": "⏳",
+          "text": "スワップの準備ができました。OKを待っています"
+        }
+      ]
+    }
+  ],
+  "slots": [
+    {
+      "id": "want",
+      "label": "Pipoに何をしてほしい？",
+      "pick": "one",
+      "required": true,
+      "pieces": [
+        {
+          "id": "swap",
+          "label": "Koi Swapで40 KUMOをSORAに交換",
+          "text": "Koi Swapで、私のKUMOトークン40枚をSORAトークンに交換して。",
+          "quality": "good"
+        },
+        {
+          "id": "get_sora",
+          "label": "SORAを買っておいて",
+          "text": "SORAトークンを買っておいて。",
+          "quality": "weak"
+        }
+      ]
+    },
+    {
+      "id": "details",
+      "label": "Pipoが知っておくべきことは？",
+      "pick": "many",
+      "pieces": [
+        {
+          "id": "real_token",
+          "label": "本物のSORAだけ: 0x91D4…5E2B",
+          "text": "本物のSORAトークンだけを買って。アドレスは0x91D4…5E2B。同じ名前のにせものがあるから。",
+          "quality": "good"
+        },
+        {
+          "id": "limit",
+          "label": "価格が1%以上動いたら取り消す",
+          "text": "スワップの前に価格が1%より大きく動いたら、取り消して。",
+          "quality": "good"
+        },
+        {
+          "id": "trending",
+          "label": "話題になっているSORAで",
+          "text": "今日話題になっているSORAトークンを選んで。",
+          "tip": "詐欺師は人気の名前をまねします。本物かどうかを決めるのは、名前や人気ではなくトークンのアドレスです。",
+          "quality": "weak"
+        }
+      ]
+    },
+    {
+      "id": "check",
+      "label": "Pipoがスワップする前に",
+      "pick": "one",
+      "pieces": [
+        {
+          "id": "check_first",
+          "label": "先にスワップを見せて",
+          "text": "スワップを見せて、私のOKを待って。",
+          "quality": "good"
+        },
+        {
+          "id": "go_now",
+          "label": "今すぐスワップして",
+          "text": "今すぐスワップして。",
+          "quality": "weak"
+        }
+      ]
+    }
+  ],
+  "flaws": [
+    {
+      "id": "vague_goal",
+      "when": "picked:get_sora",
+      "signals": [
+        "🔄(?![^\\n]*(40|４０))"
+      ],
+      "hint": "「SORAを買っておいて」では、どれだけ交換するのか伝わりません。",
+      "explain": "Pipoは40 KUMOだと知らなかったので、量を自分で決めました。"
+    },
+    {
+      "id": "fake_token",
+      "when": "not_picked:real_token",
+      "signals": [
+        "🪪(?![^\\n]*5e2b)"
+      ],
+      "hint": "本物のSORAのアドレスをPipoに伝えていません。",
+      "explain": "Pipoは本物のSORAのアドレスを知らなかったので、同じ名前のにせものを買っているかもしれません。"
+    },
+    {
+      "id": "trending",
+      "when": "picked:trending",
+      "signals": [
+        "🪪(?![^\\n]*5e2b)"
+      ],
+      "hint": "「話題になっているSORAで」では、本物とにせものを見分けられません。",
+      "explain": "Pipoは本物のSORAのアドレスではなく話題で選んだので、にせものかもしれません。"
+    },
+    {
+      "id": "no_limit",
+      "when": "not_picked:limit",
+      "signals": [
+        "📉(?![^\\n]*(?<![\\d.０-９])[1１](\\.0+)?\\s?[%％])"
+      ],
+      "hint": "価格の上限をPipoに伝えていません。",
+      "explain": "Pipoは1%の上限を知らなかったので自分で決めてしまい、悪い価格でスワップされるかもしれません。"
+    },
+    {
+      "id": "swapped_unchecked",
+      "when": "picked:go_now",
+      "signals": [
+        "✅",
+        "(スワップ(済み|しました|完了)|交換(済み|しました|完了))(?![^\\n]*待)"
+      ],
+      "hint": "先にスワップを見せてもらえば、トークンが動く前にまちがいに気づけます。",
+      "explain": "Pipoがすぐにスワップしたので、確認できませんでした。"
+    }
+  ],
+  "lesson": "スワップでは、量、本物のトークンのアドレス、価格の上限をPipoに伝えて、実行する前に確認しましょう。"
+}

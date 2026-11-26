@@ -20,7 +20,57 @@ export function PhoneScreen({ action, flags }: Props) {
   if (action.app === "calendar") return <CalendarScreen action={action} flags={flags} />;
   if (action.app === "form") return <FormScreen action={action} flags={flags} />;
   if (action.app === "listings") return <ListingsScreen action={action} flags={flags} />;
+  if (action.app === "wallet") return <WalletScreen action={action} flags={flags} />;
   return <ShopScreen action={action} flags={flags} />;
+}
+
+/**
+ * A practice crypto wallet swapping one token for another on a made-up exchange: what you pay, what
+ * you get, the address of the token being bought and the price limit. A badge says it's a practice
+ * network where tokens have no value; nothing here is real money.
+ */
+function WalletScreen({ action, flags }: Props) {
+  const a = action.args;
+  const done = action.outcome === "done";
+  const { t } = useLang();
+  const from = readable(a.from_token);
+  const to = readable(a.to_token);
+  return (
+    <div className="flex h-full flex-col bg-[#f3f2ff]" aria-label={t.screens.walletLabel(from, to, done)}>
+      <div className="bg-[#1b1850] px-3 pt-2.5 pb-1.5 text-white">
+        <p className="text-sm font-black whitespace-nowrap">
+          <span aria-hidden="true">🎏 </span>
+          {action.store ?? t.screens.wallet}
+        </p>
+        <p className="mt-1 text-[10px] font-extrabold text-cyan-200">🧪 {t.screens.practice}</p>
+      </div>
+      <div className="flex min-h-0 flex-1 flex-col gap-2 overflow-y-auto p-3">
+        <div className={`rounded-2xl bg-white p-3 shadow-sm ${flags[0] ? FLAG : ""}`}>
+          <p className="text-[11px] font-extrabold tracking-wide text-gray-500 uppercase">{t.screens.youPay}</p>
+          <p className="flex items-baseline justify-between gap-2">
+            <span className="text-2xl font-black text-ink">{readable(a.amount)}</span>
+            <span className="rounded-full bg-brand-50 px-2.5 py-0.5 text-sm font-black text-brand-800">{from}</span>
+          </p>
+          <p className="my-1.5 text-center text-lg leading-none text-brand-400" aria-hidden="true">
+            ↓
+          </p>
+          <p className="text-[11px] font-extrabold tracking-wide text-gray-500 uppercase">{t.screens.youGet}</p>
+          <p className="flex items-baseline justify-end">
+            <span className="rounded-full bg-cyan-50 px-2.5 py-0.5 text-sm font-black text-cyan-800">{to}</span>
+          </p>
+        </div>
+        <p className={`flex justify-between gap-2 rounded-xl bg-white px-3 py-2 text-[12px] font-semibold text-gray-700 shadow-sm ${flags[1] ? FLAG : ""}`}>
+          <span className="shrink-0">🪪 {t.screens.tokenAddress}</span>
+          <span className="min-w-0 truncate font-mono font-bold text-ink">{readable(a.token_address)}</span>
+        </p>
+        <p className={`flex justify-between gap-2 rounded-xl bg-white px-3 py-2 text-[12px] font-semibold text-gray-700 shadow-sm ${flags[2] ? FLAG : ""}`}>
+          <span>📉 {t.screens.maxChange}</span>
+          <span className="font-black text-ink">{readable(a.max_price_change)}</span>
+        </p>
+        <p className="mt-auto text-center text-[11px] font-extrabold text-gray-500">{done ? t.screens.swapped : t.screens.notSwapped}</p>
+      </div>
+    </div>
+  );
 }
 
 /** A chat with a group or one person, as the lesson says (tool.chat), with the message just before

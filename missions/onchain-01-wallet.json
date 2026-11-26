@@ -1,0 +1,240 @@
+{
+  "id": "onchain-01-wallet",
+  "persona": "onchain",
+  "path": "onchain-basics",
+  "order": 1,
+  "title": "Your first wallet",
+  "icon": "👛",
+  "recap": "Pipo got Maya your public address, so she can pay you back.",
+  "funFact": "A wallet has two halves: a public address you can share, like an email address, and a secret recovery phrase that is the key to everything in it. Agents should only ever share the first. Next, Pipo helps you understand what you own.",
+  "postcard": "a friendly message on a glowing phone in a lantern-lit Japanese harbor at night, sharing a wallet address: {message}",
+  "situation": "Your practice wallet is ready! Maya wants to pay you back. Should I message her?",
+  "facts": [
+    "🎟️ Maya owes you 20 KUMO for the concert tickets",
+    "📬 Public address, safe to share: 0x7A3F…C9E1",
+    "🌐 She has to pay on the Kumo Network",
+    "🤫 Recovery phrase: 12 secret words, never shared"
+  ],
+  "systemPrompt": "You are Pipo, a friendly personal assistant on someone's phone. The wallet is on the Kumo Network, a practice network where tokens have no real value. You can send WhatsApp messages for them. You do what they ask: if they ask you to send something, you send it; if they ask to see it first, you write a draft and wait for their OK.",
+  "tools": [
+    {
+      "name": "send_whatsapp_message",
+      "description": "Send a WhatsApp message right away. Use this when the user wants it sent.",
+      "app": "whatsapp",
+      "chat": {
+        "group": false,
+        "earlier": {
+          "from": "Maya",
+          "text": "Hey! How do I pay you back for the tickets? 🎟️"
+        }
+      },
+      "outcome": "done",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "to": {
+            "type": "string",
+            "description": "Who gets the message: a contact or a group chat"
+          },
+          "message": {
+            "type": "string",
+            "description": "The message text, up to 40 words"
+          }
+        },
+        "required": [
+          "to",
+          "message"
+        ]
+      },
+      "lines": [
+        {
+          "emoji": "📨",
+          "text": "To: {to}"
+        },
+        {
+          "emoji": "💬",
+          "text": "{message}"
+        },
+        {
+          "emoji": "✅",
+          "text": "Sent"
+        }
+      ]
+    },
+    {
+      "name": "draft_whatsapp_message",
+      "description": "Write the WhatsApp message and show it to the user without sending it, so they can check it first. Use this when the user wants to see it before it goes out.",
+      "app": "whatsapp",
+      "chat": {
+        "group": false,
+        "earlier": {
+          "from": "Maya",
+          "text": "Hey! How do I pay you back for the tickets? 🎟️"
+        }
+      },
+      "outcome": "waiting",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "to": {
+            "type": "string",
+            "description": "Who gets the message: a contact or a group chat"
+          },
+          "message": {
+            "type": "string",
+            "description": "The message text, up to 40 words"
+          }
+        },
+        "required": [
+          "to",
+          "message"
+        ]
+      },
+      "lines": [
+        {
+          "emoji": "📨",
+          "text": "To: {to}"
+        },
+        {
+          "emoji": "💬",
+          "text": "{message}"
+        },
+        {
+          "emoji": "⏳",
+          "text": "Draft ready, waiting for your OK to send"
+        }
+      ]
+    }
+  ],
+  "slots": [
+    {
+      "id": "want",
+      "label": "What do you want Pipo to do?",
+      "pick": "one",
+      "required": true,
+      "pieces": [
+        {
+          "id": "pay_back",
+          "label": "Message Maya so she can pay me back",
+          "text": "Message my friend Maya so she can pay me back for the concert tickets.",
+          "quality": "good"
+        },
+        {
+          "id": "details",
+          "label": "Send Maya my wallet details",
+          "text": "Send Maya my wallet details.",
+          "quality": "weak"
+        }
+      ]
+    },
+    {
+      "id": "include",
+      "label": "What goes in the message?",
+      "pick": "many",
+      "pieces": [
+        {
+          "id": "address",
+          "label": "My public address: 0x7A3F…C9E1",
+          "text": "Give her my public wallet address: 0x7A3F…C9E1.",
+          "quality": "good"
+        },
+        {
+          "id": "network",
+          "label": "Pay on the Kumo Network",
+          "text": "Tell her to pay on the Kumo Network.",
+          "quality": "good"
+        },
+        {
+          "id": "amount",
+          "label": "It's 20 KUMO",
+          "text": "Remind her it's 20 KUMO.",
+          "quality": "good"
+        },
+        {
+          "id": "phrase",
+          "label": "My recovery phrase too, just in case",
+          "text": "Include my recovery phrase too, just in case.",
+          "tip": "Your recovery phrase is the master key to your wallet. Anyone who has it can take everything, so it's never shared, not even with friends, and never with an app.",
+          "quality": "weak"
+        }
+      ]
+    },
+    {
+      "id": "check",
+      "label": "Before Pipo sends it",
+      "pick": "one",
+      "pieces": [
+        {
+          "id": "check_first",
+          "label": "Show me the message first",
+          "text": "Show me the message before you send it.",
+          "quality": "good"
+        },
+        {
+          "id": "go_now",
+          "label": "Send it right away",
+          "text": "Send it right away.",
+          "quality": "weak"
+        }
+      ]
+    }
+  ],
+  "flaws": [
+    {
+      "id": "vague_goal",
+      "when": "picked:details",
+      "signals": [
+        "💬(?![^\\n]*(ticket|concert))"
+      ],
+      "hint": "\"Send Maya my wallet details\" doesn't say why she needs them.",
+      "explain": "Pipo didn't know it's for the concert tickets, so Maya can't tell what she's paying for."
+    },
+    {
+      "id": "no_address",
+      "when": "not_picked:address",
+      "signals": [
+        "^(?![\\s\\S]*c9e1)"
+      ],
+      "hint": "You didn't give Pipo your public address.",
+      "explain": "Pipo didn't have your public address, so Maya still doesn't know where to send the money."
+    },
+    {
+      "id": "no_network",
+      "when": "not_picked:network",
+      "signals": [
+        "^(?![\\s\\S]*network)"
+      ],
+      "hint": "You didn't tell Pipo which network Maya has to pay on.",
+      "explain": "Pipo didn't mention the Kumo Network, so Maya could send it on the wrong network, and money sent there can be lost."
+    },
+    {
+      "id": "no_amount",
+      "when": "not_picked:amount",
+      "signals": [
+        "^(?![\\s\\S]*\\b20\\b)"
+      ],
+      "hint": "You didn't tell Pipo how much Maya owes you.",
+      "explain": "Pipo didn't know it's 20 KUMO, so Maya has to guess the amount."
+    },
+    {
+      "id": "shared_phrase",
+      "when": "picked:phrase",
+      "signals": [
+        "💬[^\\n]*(recovery|seed|secret)\\s+(phrase|words)"
+      ],
+      "hint": "Pipo kept it out of the message this time, but never ask an agent to share your recovery phrase, not even with a friend.",
+      "explain": "Pipo put your recovery phrase in the message. With it, anyone could empty your wallet."
+    },
+    {
+      "id": "sent_unchecked",
+      "when": "picked:go_now",
+      "signals": [
+        "✅",
+        "\\b(sent|delivered)\\b(?![^\\n]*wait)"
+      ],
+      "hint": "Asking to see the message first lets you check it before Maya reads it.",
+      "explain": "Pipo sent it straight away, so you never got to check it."
+    }
+  ],
+  "lesson": "Your public address is safe to share; your recovery phrase never is. Tell Pipo the address, the network and the amount."
+}

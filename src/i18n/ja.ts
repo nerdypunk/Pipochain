@@ -210,6 +210,27 @@ export const ja: Strings = {
     nightLoading: "街の明かりをつけています…",
   },
 
+  island: {
+    title: "オンチェーン道場",
+    hint: "場所をクリックすると、レッスンが始まります。",
+    practice: "練習用ネットワーク: ここには本物のお金はありません。ウォレットもトークンも必要ありません。",
+    back: "街へ戻る",
+    ferry: "オンチェーン道場への渡し船",
+    ferrySub: "オンチェーン道場の島へ。ウォレット、トークン、スワップを練習用ネットワークで。",
+    dock: "街へ戻る",
+    dockSub: "夜の街へ船で戻ります。",
+    loading: "島へ向かっています…",
+    places: "島の場所",
+    dojo: "オンチェーン道場",
+    dojoSub: "Pipoの道場: 島のレッスンをすべて、順番に。",
+    shrine: "ウォレットの社",
+    pagoda: "所有の塔",
+    market: "Koi Swap",
+    lab: "コントラクト研究所",
+    labSub: "トランザクション、スマートコントラクト、身の守り方。近日公開。",
+    lessonSub: (n: number, title: string) => `レッスン${n}: ${title}`,
+  },
+
   paths: {
     backToTown: "町にもどる",
     title: "コースを選ぶ",
@@ -386,6 +407,14 @@ export const ja: Strings = {
       already: "✅ 送信済み",
       alreadyNote: "確認する前に、Pipoが送信してしまいました。",
     },
+    wallet: {
+      ask: "Pipoがこのスワップを用意しました。実行する？",
+      button: "スワップ 🔄",
+      working: "Pipoがスワップしています…",
+      approved: "🔄 OKをもらってスワップしました！",
+      already: "✅ スワップ済み",
+      alreadyNote: "確認する前にPipoがスワップしました。",
+    },
     listings: {
       ask: "Pipoが選びました。リストに保存しますか？",
       button: "保存 🔖",
@@ -473,6 +502,15 @@ export const ja: Strings = {
     listingsLabel: (n: number, saved: boolean) => `マーケットプレイスの保存リスト、${n}件${saved ? "" : "、あなたのOK待ち"}`,
     noListings: "まだ何も保存していません",
     sellerRating: (rating: string) => `出品者の評価：星${rating}`,
+    wallet: "ウォレット",
+    practice: "練習用ネットワーク・本当の価値なし",
+    walletLabel: (from: string, to: string, done: boolean) => `${from}から${to}への練習スワップ${done ? "、完了" : "、OK待ち"}`,
+    youPay: "支払う",
+    youGet: "受け取る",
+    tokenAddress: "トークンのアドレス",
+    maxChange: "許容する価格変動",
+    swapped: "スワップ済み ✓",
+    notSwapped: "まだスワップしていません",
   },
 
   laptop: {

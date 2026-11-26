@@ -10,7 +10,10 @@ export const RING = { half: 4.4, width: 1.1 };
 /** Straight roads from the ring out to the edge of the island. */
 export const SPOKE_END = 11.6;
 
-export type PlaceId = Persona | "garage";
+/** The landmarks of the On-chain Dojo island (grown-ups only). */
+export type IslandPlaceId = "dojo" | "shrine" | "pagoda" | "market" | "lab";
+/** "dock": the ferry between the night city and the On-chain Dojo island (one on each). */
+export type PlaceId = Persona | "garage" | "dock" | IslandPlaceId;
 
 export interface Place {
   id: PlaceId;
@@ -39,7 +42,24 @@ export const PLACES: readonly Place[] = [
  * (the office tower is the tallest thing in either town).
  */
 const CITY_TAGS: Partial<Record<PlaceId, number>> = { executive: 6.5, parent: 4.3, student: 4.0, business: 3.6, founder: 4.6, garage: 2.3 };
-export const CITY_PLACES: readonly Place[] = PLACES.map((p) => ({ ...p, tag: CITY_TAGS[p.id] ?? p.tag }));
+export const CITY_PLACES: readonly Place[] = [
+  ...PLACES.map((p) => ({ ...p, tag: CITY_TAGS[p.id] ?? p.tag })),
+  // The ferry to the On-chain Dojo, at the end of the east road, its pier reaching off the city's edge.
+  { id: "dock", at: [13.0, 0], turn: Math.PI / 2, clear: 1.7, tag: 2.6 },
+];
+
+/**
+ * The On-chain Dojo island: a coastal village round a central dojo, each landmark a lesson, and a
+ * dock at the front to sail back to the city.
+ */
+export const ISLAND_PLACES: readonly Place[] = [
+  { id: "dojo", at: [0, -0.6], turn: 0, clear: 2.6, tag: 4.9 },
+  { id: "shrine", at: [-6.4, 2.6], turn: Math.PI / 3, clear: 2.2, tag: 3.0 },
+  { id: "pagoda", at: [-5.0, -5.6], turn: Math.PI / 6, clear: 2.0, tag: 5.0 },
+  { id: "market", at: [6.0, 3.4], turn: -Math.PI / 6, clear: 2.6, tag: 2.6 },
+  { id: "lab", at: [5.2, -5.4], turn: -Math.PI / 5, clear: 2.2, tag: 3.6 },
+  { id: "dock", at: [0.6, 8.6], turn: 0, clear: 1.6, tag: 2.0 },
+];
 
 export const placeOf = (id: PlaceId, places: readonly Place[] = PLACES) => places.find((p) => p.id === id)!;
 
@@ -208,7 +228,7 @@ export function cityBlocks(count: number, half: number, seed = 5): CityBlock[] {
     if (Math.abs(x) + w / 2 > half || Math.abs(z) + d / 2 > half) continue;
     if (blocked(x, z, reach + 0.15)) continue;
     // Clear of every lot by the block's own size too, not just its middle.
-    if (PLACES.some((p) => Math.hypot(x - p.at[0], z - p.at[1]) < p.clear + reach)) continue;
+    if (CITY_PLACES.some((p) => Math.hypot(x - p.at[0], z - p.at[1]) < p.clear + reach + (p.id === "dock" ? 1.2 : 0))) continue;
     if (Math.hypot(x - POND.at[0], z - POND.at[1]) < POND.radius + reach + 0.4) continue;
     if (blocks.some((b) => Math.abs(x - b.x) < (w + b.w) / 2 + 0.35 && Math.abs(z - b.z) < (d + b.d) / 2 + 0.35)) continue;
     // Taller toward the back of town, so the front stays open toward the camera.

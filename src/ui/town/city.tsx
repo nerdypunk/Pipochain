@@ -48,7 +48,7 @@ export function Glow({ position, color, size, opacity = 0.7 }: { position: V3; c
 }
 
 /** Colored light spilling on the ground under a lamp or in front of a lit shop. */
-function Pool({ position, color, size, opacity = 0.45 }: { position: V3; color: string; size: number; opacity?: number }) {
+export function Pool({ position, color, size, opacity = 0.45 }: { position: V3; color: string; size: number; opacity?: number }) {
   const map = useMemo(glowTexture, []);
   return (
     <mesh position={position} rotation={[-Math.PI / 2, 0, 0]} raycast={noRaycast} renderOrder={1}>
@@ -103,7 +103,7 @@ function signTexture(text: string, color: string, vertical: boolean) {
 }
 
 /** A neon sign: the word on a dark board, with a halo behind it. `size` is its height. */
-function NeonSign({ text, color, position, rotation = [0, 0, 0], size, vertical = false, board = true }: { text: string; color: string; position: V3; rotation?: V3; size: number; vertical?: boolean; board?: boolean }) {
+export function NeonSign({ text, color, position, rotation = [0, 0, 0], size, vertical = false, board = true }: { text: string; color: string; position: V3; rotation?: V3; size: number; vertical?: boolean; board?: boolean }) {
   const { map, aspect } = useMemo(() => signTexture(text, color, vertical), [text, color, vertical]);
   const w = size * aspect;
   return (
@@ -124,7 +124,7 @@ function NeonSign({ text, color, position, rotation = [0, 0, 0], size, vertical 
 }
 
 /** A bright tube of neon (a thin box that ignores the lighting). */
-function Neon({ size, position, color }: { size: V3; position: V3; color: string }) {
+export function Neon({ size, position, color }: { size: V3; position: V3; color: string }) {
   return (
     <mesh position={position}>
       <boxGeometry args={size} />
@@ -133,7 +133,7 @@ function Neon({ size, position, color }: { size: V3; position: V3; color: string
   );
 }
 
-function Box({ size, position, color = NIGHT.wall, rough = 0.85 }: { size: V3; position: V3; color?: string; rough?: number }) {
+export function Box({ size, position, color = NIGHT.wall, rough = 0.85 }: { size: V3; position: V3; color?: string; rough?: number }) {
   return (
     <mesh position={position}>
       <boxGeometry args={size} />
@@ -162,7 +162,7 @@ const LIT = [NIGHT.window, NIGHT.window, NIGHT.window, "#ffd6f5", "#d4fbff", NIG
  * A grid of windows on one face. `at` is the middle of the face, `turn` faces it (0 = +z, PI/2 = +x).
  * Some are lit, some dark, the same every visit (`seed`). Lit ones ignore the lighting, so they glow.
  */
-function Windows({ at, turn = 0, w, h, cols, rows, pane = [0.26, 0.32], seed, lit = 0.6 }: { at: V3; turn?: number; w: number; h: number; cols: number; rows: number; pane?: [number, number]; seed: number; lit?: number }) {
+export function Windows({ at, turn = 0, w, h, cols, rows, pane = [0.26, 0.32], seed, lit = 0.6 }: { at: V3; turn?: number; w: number; h: number; cols: number; rows: number; pane?: [number, number]; seed: number; lit?: number }) {
   const panes = useMemo(() => {
     const rand = seeded(seed);
     const out: { x: number; y: number; color: string | null }[] = [];
@@ -605,7 +605,8 @@ export function CrossingLights() {
 
 /** Lamps on the road barriers glow a little at night. */
 export function BarrierGlows() {
-  const spots: V3[] = [1, -1].flatMap((s) => [[0, 0.58, s * (SPOKE_END - 0.35)] as V3, [s * (SPOKE_END - 0.35), 0.58, 0] as V3]);
+  // No barrier at the east road's end: the ferry dock is there.
+  const spots: V3[] = [1, -1].flatMap((s) => [[0, 0.58, s * (SPOKE_END - 0.35)] as V3, ...(s === 1 ? [] : [[s * (SPOKE_END - 0.35), 0.58, 0] as V3])]);
   return (
     <group>
       {spots.map((at, i) => (

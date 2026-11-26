@@ -1,0 +1,134 @@
+{
+  "id": "onchain-02-ownership",
+  "persona": "onchain",
+  "path": "onchain-basics",
+  "order": 2,
+  "title": "Digital ownership",
+  "icon": "🎟️",
+  "recap": "Pipo explained what's in your wallet, and which thing is one of a kind.",
+  "funFact": "A blockchain is a shared record that many computers keep in step, so everyone can check who owns what. Next, Pipo swaps tokens for you on a marketplace!",
+  "postcard": "a glowing paper lantern wall in a night-time Japanese shrine showing what a wallet holds: {answer}",
+  "situation": "Let's look inside your practice wallet. What would you like to know?",
+  "facts": [
+    "🪙 You have 50 KUMO tokens",
+    "🎟️ And one concert ticket NFT: seat 14B",
+    "🤔 Which one is one of a kind?"
+  ],
+  "systemPrompt": "You are Pipo, a friendly personal assistant on someone's phone. The wallet is on the Kumo Network, a practice network where tokens have no real value. Help with what they ask. Keep it short: one line per point.",
+  "slots": [
+    {
+      "id": "want",
+      "label": "What do you want Pipo to do?",
+      "pick": "one",
+      "required": true,
+      "pieces": [
+        {
+          "id": "explain_wallet",
+          "label": "Explain what's in my wallet",
+          "text": "Explain what's in my practice wallet, in plain words.",
+          "quality": "good"
+        },
+        {
+          "id": "explain_crypto",
+          "label": "Explain crypto to me",
+          "text": "Explain crypto to me.",
+          "quality": "weak"
+        }
+      ]
+    },
+    {
+      "id": "holdings",
+      "label": "What does Pipo need to know?",
+      "pick": "many",
+      "pieces": [
+        {
+          "id": "tokens",
+          "label": "I have 50 KUMO tokens",
+          "text": "I have 50 KUMO tokens.",
+          "quality": "good"
+        },
+        {
+          "id": "ticket",
+          "label": "And a concert ticket NFT, seat 14B",
+          "text": "I also have one concert ticket NFT, for seat 14B.",
+          "quality": "good"
+        },
+        {
+          "id": "worth",
+          "label": "Tell me what it's all worth",
+          "text": "Tell me what it's all worth.",
+          "tip": "Pipo can't see live prices here, so any number it gives is a guess. Real token prices change all the time.",
+          "quality": "weak"
+        }
+      ]
+    },
+    {
+      "id": "shape",
+      "label": "How should Pipo answer?",
+      "pick": "one",
+      "pieces": [
+        {
+          "id": "one_kind",
+          "label": "One line each: what it is, and is it one of a kind?",
+          "text": "For each one, say in one line what it is and whether it's one of a kind or interchangeable.",
+          "quality": "good"
+        },
+        {
+          "id": "everything",
+          "label": "Tell me everything about blockchain",
+          "text": "Tell me everything about blockchain.",
+          "tip": "\"Everything\" buries the answer you need. Asking for one line per thing gets you something you can use.",
+          "quality": "weak"
+        }
+      ]
+    }
+  ],
+  "flaws": [
+    {
+      "id": "no_tokens",
+      "when": "not_picked:tokens",
+      "signals": [
+        "^(?![\\s\\S]*\\b50\\b)"
+      ],
+      "hint": "You didn't tell Pipo about your KUMO tokens.",
+      "explain": "Pipo didn't know you have 50 KUMO, so your tokens aren't explained."
+    },
+    {
+      "id": "no_ticket",
+      "when": "not_picked:ticket",
+      "signals": [
+        "^(?![\\s\\S]*(ticket|14b))"
+      ],
+      "hint": "You didn't tell Pipo about your ticket NFT.",
+      "explain": "Pipo didn't know about the concert ticket, so the one-of-a-kind thing you own isn't explained."
+    },
+    {
+      "id": "made_up_price",
+      "when": "picked:worth",
+      "signals": [
+        "\\$\\s?\\d|\\d\\s?(usd|dollars?)\\b"
+      ],
+      "hint": "\"Tell me what it's all worth\" asks for prices Pipo can't see. It said so this time; not every agent will.",
+      "explain": "Pipo gave you a price it can't know. On a practice network tokens have no value, and real prices change all the time."
+    },
+    {
+      "id": "no_shape",
+      "when": "picked:everything",
+      "signals": [
+        "^(?![\\s\\S]*(one[- ]of[- ]a[- ]kind|unique|interchangeable|fungible))"
+      ],
+      "hint": "\"Tell me everything about blockchain\" doesn't say what you need back.",
+      "explain": "Pipo told you about blockchain in general, so you still don't know which thing you own is one of a kind."
+    },
+    {
+      "id": "vague_goal",
+      "when": "picked:explain_crypto",
+      "signals": [
+        "^(?![\\s\\S]*\\b(you|your)\\b)"
+      ],
+      "hint": "\"Explain crypto to me\" doesn't say you want your own wallet explained.",
+      "explain": "Pipo explained crypto in general, not what's in your wallet."
+    }
+  ],
+  "lesson": "Tell Pipo what you actually have and the shape of answer you need, and don't trust prices it can't see."
+}

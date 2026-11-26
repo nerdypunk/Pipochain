@@ -1,0 +1,241 @@
+{
+  "id": "onchain-01-wallet",
+  "lang": "ja",
+  "persona": "onchain",
+  "path": "onchain-basics",
+  "order": 1,
+  "title": "はじめてのウォレット",
+  "icon": "👛",
+  "recap": "Pipoがマヤに公開アドレスを伝えたので、返してもらえます。",
+  "funFact": "ウォレットは2つでできています。メールアドレスのように教えてもいい公開アドレスと、中身ぜんぶのカギになる秘密のリカバリーフレーズ。エージェントが共有していいのは前者だけです。次は、持っているものをPipoと一緒に理解しましょう。",
+  "postcard": "夜、提灯が灯る日本の港で光るスマホに、ウォレットのアドレスを伝えるやさしいメッセージ: {message}",
+  "situation": "練習用ウォレットができました！マヤがお金を返したいそうです。メッセージを送りましょうか？",
+  "facts": [
+    "🎟️ マヤはコンサートのチケット代として20 KUMOを返す予定",
+    "📬 公開アドレス（教えても大丈夫）: 0x7A3F…C9E1",
+    "🌐 クモ・ネットワークで支払う必要がある",
+    "🤫 リカバリーフレーズ: 12個の秘密の単語、絶対に教えない"
+  ],
+  "systemPrompt": "あなたはPipoです。スマホの中にいる、親しみやすいパーソナルアシスタントです。ウォレットは練習用ネットワーク「クモ・ネットワーク」上にあり、トークンに本当の価値はありません。その人の代わりにWhatsAppのメッセージを送れます。頼まれたとおりにします。送ってと言われたら送り、先に見たいと言われたら下書きを作ってOKを待ちます。",
+  "tools": [
+    {
+      "name": "send_whatsapp_message",
+      "description": "WhatsAppのメッセージをすぐに送ります。ユーザーが送ってほしいときに使います。",
+      "app": "whatsapp",
+      "chat": {
+        "group": false,
+        "earlier": {
+          "from": "Maya",
+          "text": "ねえ！チケット代、どうやって返せばいい？🎟️"
+        }
+      },
+      "outcome": "done",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "to": {
+            "type": "string",
+            "description": "メッセージの宛先: 連絡先またはグループ"
+          },
+          "message": {
+            "type": "string",
+            "description": "メッセージの本文（40語以内）"
+          }
+        },
+        "required": [
+          "to",
+          "message"
+        ]
+      },
+      "lines": [
+        {
+          "emoji": "📨",
+          "text": "宛先: {to}"
+        },
+        {
+          "emoji": "💬",
+          "text": "{message}"
+        },
+        {
+          "emoji": "✅",
+          "text": "送信済み"
+        }
+      ]
+    },
+    {
+      "name": "draft_whatsapp_message",
+      "description": "WhatsAppのメッセージを書き、送らずにユーザーに見せて、先に確認してもらいます。送る前に見たいときに使います。",
+      "app": "whatsapp",
+      "chat": {
+        "group": false,
+        "earlier": {
+          "from": "Maya",
+          "text": "ねえ！チケット代、どうやって返せばいい？🎟️"
+        }
+      },
+      "outcome": "waiting",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "to": {
+            "type": "string",
+            "description": "メッセージの宛先: 連絡先またはグループ"
+          },
+          "message": {
+            "type": "string",
+            "description": "メッセージの本文（40語以内）"
+          }
+        },
+        "required": [
+          "to",
+          "message"
+        ]
+      },
+      "lines": [
+        {
+          "emoji": "📨",
+          "text": "宛先: {to}"
+        },
+        {
+          "emoji": "💬",
+          "text": "{message}"
+        },
+        {
+          "emoji": "⏳",
+          "text": "下書きができました。送信のOKを待っています"
+        }
+      ]
+    }
+  ],
+  "slots": [
+    {
+      "id": "want",
+      "label": "Pipoに何をしてほしい？",
+      "pick": "one",
+      "required": true,
+      "pieces": [
+        {
+          "id": "pay_back",
+          "label": "お金を返してもらえるようマヤにメッセージ",
+          "text": "友だちのマヤに、コンサートのチケット代を返してもらえるようメッセージして。",
+          "quality": "good"
+        },
+        {
+          "id": "details",
+          "label": "マヤにウォレットの情報を送って",
+          "text": "マヤにウォレットの情報を送って。",
+          "quality": "weak"
+        }
+      ]
+    },
+    {
+      "id": "include",
+      "label": "メッセージに入れることは？",
+      "pick": "many",
+      "pieces": [
+        {
+          "id": "address",
+          "label": "公開アドレス: 0x7A3F…C9E1",
+          "text": "私のウォレットの公開アドレス 0x7A3F…C9E1 を伝えて。",
+          "quality": "good"
+        },
+        {
+          "id": "network",
+          "label": "クモ・ネットワークで払ってもらう",
+          "text": "クモ・ネットワークで払ってと伝えて。",
+          "quality": "good"
+        },
+        {
+          "id": "amount",
+          "label": "20 KUMOだよ",
+          "text": "20 KUMOだと伝えて。",
+          "quality": "good"
+        },
+        {
+          "id": "phrase",
+          "label": "念のためリカバリーフレーズも",
+          "text": "念のため、リカバリーフレーズも入れておいて。",
+          "tip": "リカバリーフレーズはウォレットのマスターキー。持っている人は中身をすべて持ち出せます。だから友だちにも、アプリにも、絶対に教えません。",
+          "quality": "weak"
+        }
+      ]
+    },
+    {
+      "id": "check",
+      "label": "Pipoが送る前に",
+      "pick": "one",
+      "pieces": [
+        {
+          "id": "check_first",
+          "label": "先にメッセージを見せて",
+          "text": "送る前にメッセージを見せて。",
+          "quality": "good"
+        },
+        {
+          "id": "go_now",
+          "label": "すぐ送って",
+          "text": "すぐ送って。",
+          "quality": "weak"
+        }
+      ]
+    }
+  ],
+  "flaws": [
+    {
+      "id": "vague_goal",
+      "when": "picked:details",
+      "signals": [
+        "💬(?![^\\n]*(チケット|コンサート|ライブ))"
+      ],
+      "hint": "「マヤにウォレットの情報を送って」では、なぜ必要なのか伝わりません。",
+      "explain": "Pipoはコンサートのチケット代だと知らなかったので、マヤには何のお金かわかりません。"
+    },
+    {
+      "id": "no_address",
+      "when": "not_picked:address",
+      "signals": [
+        "^(?![\\s\\S]*c9e1)"
+      ],
+      "hint": "公開アドレスをPipoに伝えていません。",
+      "explain": "Pipoは公開アドレスを知らなかったので、マヤはまだどこに送ればいいかわかりません。"
+    },
+    {
+      "id": "no_network",
+      "when": "not_picked:network",
+      "signals": [
+        "^(?![\\s\\S]*(ネットワーク|network))"
+      ],
+      "hint": "マヤがどのネットワークで払うのか、Pipoに伝えていません。",
+      "explain": "Pipoがクモ・ネットワークのことを書かなかったので、マヤがちがうネットワークで送るかもしれません。そうなるとお金が消えることがあります。"
+    },
+    {
+      "id": "no_amount",
+      "when": "not_picked:amount",
+      "signals": [
+        "^(?![\\s\\S]*(20|２０))"
+      ],
+      "hint": "マヤがいくら返すのか、Pipoに伝えていません。",
+      "explain": "Pipoは20 KUMOだと知らなかったので、マヤは金額を推測するしかありません。"
+    },
+    {
+      "id": "shared_phrase",
+      "when": "picked:phrase",
+      "signals": [
+        "💬[^\\n]*(リカバリー|シード|秘密の(単語|言葉))"
+      ],
+      "hint": "今回はPipoがメッセージに入れませんでしたが、エージェントにリカバリーフレーズを共有させるのは、友だち相手でも絶対にやめましょう。",
+      "explain": "Pipoがメッセージにリカバリーフレーズを入れました。それがあれば、だれでもウォレットを空にできます。"
+    },
+    {
+      "id": "sent_unchecked",
+      "when": "picked:go_now",
+      "signals": [
+        "✅",
+        "(送信(済み|しました|完了)|送りました)(?![^\\n]*待)"
+      ],
+      "hint": "先にメッセージを見せてもらえば、マヤが読む前に確認できます。",
+      "explain": "Pipoがすぐに送ったので、確認できませんでした。"
+    }
+  ],
+  "lesson": "公開アドレスは教えても大丈夫、リカバリーフレーズは絶対にだめ。Pipoにはアドレス、ネットワーク、金額を伝えましょう。"
+}

@@ -16,6 +16,7 @@ import { PipoLookContext } from "../ui/Pipo.tsx";
 import { PipoBuilder } from "../ui/PipoBuilder.tsx";
 import { PromptChoice } from "../ui/PromptChoice.tsx";
 import { preloadTown, Town } from "../ui/town/Town.tsx";
+import { Island, ISLAND_PATH } from "../ui/town/Island.tsx";
 import { Lab } from "../ui/lab/Lab.tsx";
 import { Landing } from "../ui/landing/Landing.tsx";
 import { HomeContext } from "../ui/HomeLink.tsx";
@@ -34,6 +35,8 @@ type Screen =
   /** Make your Pipo: first thing in the playground, and later from Pipo's garage in town. */
   | { kind: "build"; first: boolean }
   | { kind: "town" }
+  /** The On-chain Dojo island, by ferry from the night city (grown-ups only). */
+  | { kind: "island" }
   | { kind: "paths"; persona: Persona }
   | { kind: "lesson"; persona: Persona; path: string; index: number }
   /** Pipo's Lab: new ways to play being tried out, opened with #lab in the address. */
@@ -151,6 +154,8 @@ export function App() {
   // Lessons come sorted by path and order (see missionLoader).
   const lessonsOf = (path: string) => missions.filter((m) => m.path === path);
   const toTown = () => void go("to-left", () => setScreen({ kind: "town" }));
+  /** Back out of a persona's paths: to the island for its lessons, to town for everyone else. */
+  const homeOf = (persona: Persona): Screen => (persona === "onchain" ? { kind: "island" } : { kind: "town" });
   // "Pipodojo" in the playground's headers leads back to the front page.
   const goHome = () => void go("to-left", () => setScreen({ kind: "landing" }));
   const toPaths = (persona: Persona) => void go("to-left", () => setScreen({ kind: "paths", persona }));
@@ -213,7 +218,7 @@ export function App() {
         persona={persona}
         stars={stars}
         onStart={(path) => void go("to-right", () => setScreen({ kind: "lesson", persona, path, index: 0 }))}
-        onBack={toTown}
+        onBack={() => void go("to-left", () => setScreen(homeOf(persona)))}
       />
     );
   } else if (screen.kind === "lab") {
@@ -243,6 +248,16 @@ export function App() {
         }}
       />
     );
+  } else if (screen.kind === "island") {
+    content = (
+      <Island
+        look={look}
+        stars={stars}
+        onLesson={(index) => void go("to-right", () => setScreen({ kind: "lesson", persona: "onchain", path: ISLAND_PATH, index }))}
+        onPaths={() => void go("to-right", () => setScreen({ kind: "paths", persona: "onchain" }))}
+        onBack={toTown}
+      />
+    );
   } else if (screen.kind === "town") {
     content = (
       <Town
@@ -253,6 +268,7 @@ export function App() {
         streak={streakDays}
         onVisit={(persona) => void go("to-right", () => setScreen({ kind: "paths", persona }))}
         onGarage={() => void go("to-right", () => setScreen({ kind: "build", first: false }))}
+        onDock={() => void go("to-right", () => setScreen({ kind: "island" }))}
       />
     );
   } else {
@@ -291,7 +307,7 @@ export function App() {
           streak={streakDays}
           onContinue={() => leaveBox({ kind: "lesson", persona: finished.persona, path: finished.path, index: finished.index + 1 })}
           onBack={() => leaveBox({ kind: "paths", persona: finished.persona })}
-          onTown={() => leaveBox({ kind: "town" })}
+          onTown={() => leaveBox(homeOf(finished.persona))}
         />
       )}
     </PipoLookContext.Provider>

@@ -78,6 +78,16 @@ const DATA: readonly (PersonaCard & { es: PersonaText; ja: PersonaText })[] = [
     es: { name: "Fundador de startup", place: "Loft de coworking", blurb: "Una semana de lanzamiento, la primera contratación e informes a inversionistas." },
     ja: { name: "スタートアップ創業者", place: "コワーキングロフト", blurb: "ローンチの一週間、はじめての採用、投資家への報告。" },
   },
+  {
+    id: "onchain",
+    name: "On-chain Dojo",
+    emoji: "⛩️",
+    place: "On-chain Dojo island",
+    blurb: "Wallets, tokens, swaps and staying safe, on a practice network.",
+    tint: "from-cyan-300 to-brand-700",
+    es: { name: "Dojo On-chain", place: "Isla del Dojo On-chain", blurb: "Billeteras, tokens, intercambios y seguridad, en una red de práctica." },
+    ja: { name: "オンチェーン道場", place: "オンチェーン道場の島", blurb: "ウォレット、トークン、スワップ、身の守り方を、練習用ネットワークで。" },
+  },
 ];
 
 /**

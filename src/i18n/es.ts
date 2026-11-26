@@ -212,6 +212,27 @@ export const es: Strings = {
     nightLoading: "Encendiendo las luces de la ciudad…",
   },
 
+  island: {
+    title: "Dojo On-chain",
+    hint: "Haz clic en un lugar para empezar una lección.",
+    practice: "Red de práctica: aquí nada es dinero real y nunca necesitas una billetera ni tokens.",
+    back: "Volver a la ciudad",
+    ferry: "Ferry al Dojo On-chain",
+    ferrySub: "Navega a la isla del Dojo On-chain: billeteras, tokens e intercambios, en una red de práctica.",
+    dock: "Volver a la ciudad",
+    dockSub: "Navega de vuelta a la ciudad de noche.",
+    loading: "Navegando a la isla…",
+    places: "Lugares de la isla",
+    dojo: "Dojo On-chain",
+    dojoSub: "El dojo de Pipo: todas las lecciones de la isla, en orden.",
+    shrine: "Santuario de la Billetera",
+    pagoda: "Pagoda de la Propiedad",
+    market: "Koi Swap",
+    lab: "Laboratorio de Contratos",
+    labSub: "Transacciones, contratos inteligentes y seguridad. Muy pronto.",
+    lessonSub: (n: number, title: string) => `Lección ${n}: ${title}.`,
+  },
+
   paths: {
     backToTown: "Volver al pueblo",
     title: "Elige un camino",
@@ -388,6 +409,14 @@ export const es: Strings = {
       already: "✅ Ya se envió",
       alreadyNote: "Pipo lo envió antes de que pudieras revisarlo.",
     },
+    wallet: {
+      ask: "Pipo preparó este intercambio. ¿Lo hago?",
+      button: "Intercambiar 🔄",
+      working: "Pipo está intercambiando…",
+      approved: "🔄 ¡Intercambiado con tu OK!",
+      already: "✅ Ya intercambiado",
+      alreadyNote: "Pipo lo intercambió antes de que pudieras revisarlo.",
+    },
     listings: {
       ask: "Pipo eligió estos. ¿Los guardo en tu lista?",
       button: "Guardar 🔖",
@@ -475,6 +504,15 @@ export const es: Strings = {
     listingsLabel: (n: number, saved: boolean) => `Lista de guardados en marketplace, ${plural(n, "anuncio", "anuncios")}${saved ? "" : ", esperando tu OK"}`,
     noListings: "Aún no hay nada guardado",
     sellerRating: (rating: string) => `Vendedor con ${rating} estrellas`,
+    wallet: "Billetera",
+    practice: "Red de práctica · sin valor real",
+    walletLabel: (from: string, to: string, done: boolean) => `Intercambio de práctica de ${from} a ${to}${done ? ", hecho" : ", esperando tu OK"}`,
+    youPay: "Pagas",
+    youGet: "Recibes",
+    tokenAddress: "Dirección del token",
+    maxChange: "Cambio de precio máx.",
+    swapped: "Intercambiado ✓",
+    notSwapped: "Todavía sin intercambiar",
   },
 
   laptop: {

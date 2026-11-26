@@ -38,6 +38,8 @@ interface Props {
   streak: number;
   onVisit: (persona: Persona) => void;
   onGarage: () => void;
+  /** The night city's ferry to the On-chain Dojo island (grown-ups only). */
+  onDock: () => void;
   /** Kids get the sunny island; grown-ups the night city. */
   audience: Audience;
   /** Back to the kid-or-grown-up choice. */
@@ -53,7 +55,7 @@ function canDraw3D(): boolean {
   }
 }
 
-export function Town({ look, stars, streak, onVisit, onGarage, audience, onSwitch }: Props) {
+export function Town({ look, stars, streak, onVisit, onGarage, onDock, audience, onSwitch }: Props) {
   const night = audience === "grownup";
   const [hovered, setHovered] = useState<PlaceId | null>(null);
   const [selected, setSelected] = useState<PlaceId | null>(null);
@@ -89,6 +91,7 @@ export function Town({ look, stars, streak, onVisit, onGarage, audience, onSwitc
       };
     }
     result.garage = { title: `🔧 ${t.town.garage}`, sub: t.town.garageSub, open: true, visit: t.town.visit };
+    if (audience === "grownup") result.dock = { title: `⛵ ${t.island.ferry}`, sub: t.island.ferrySub, open: true, visit: t.town.visit };
     return result;
     // personas and t follow lang and audience
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -114,6 +117,7 @@ export function Town({ look, stars, streak, onVisit, onGarage, audience, onSwitc
   // tab bar) Pipo's garage as a place of its own, which also pairs up the last row.
   const places: { id: PlaceId; emoji: string; name: string; phoneOnly?: boolean }[] = [
     ...personas.map((persona) => ({ id: persona.id as PlaceId, emoji: persona.emoji, name: persona.name })),
+    ...(night ? [{ id: "dock" as PlaceId, emoji: "⛵", name: t.island.ferry }] : []),
     { id: "garage", emoji: "🔧", name: t.town.garage, phoneOnly: true },
   ];
 
@@ -125,7 +129,8 @@ export function Town({ look, stars, streak, onVisit, onGarage, audience, onSwitc
 
   const go = (id: PlaceId) => {
     if (id === "garage") onGarage();
-    else onVisit(id);
+    else if (id === "dock") onDock();
+    else onVisit(id as Persona);
   };
   // Clicking flies the camera in; the screen moves on once it lands.
   const select = (id: PlaceId) => {

@@ -1,0 +1,135 @@
+{
+  "id": "onchain-02-ownership",
+  "lang": "es",
+  "persona": "onchain",
+  "path": "onchain-basics",
+  "order": 2,
+  "title": "Propiedad digital",
+  "icon": "🎟️",
+  "recap": "Pipo te explicó qué hay en tu billetera y cuál cosa es única.",
+  "funFact": "Una blockchain es un registro compartido que muchas computadoras mantienen igual, para que todos puedan comprobar quién es dueño de qué. ¡Ahora Pipo intercambia tokens por ti en un mercado!",
+  "postcard": "una pared de faroles de papel brillantes en un santuario japonés de noche que muestra lo que hay en una billetera: {answer}",
+  "situation": "Veamos qué hay en tu billetera de práctica. ¿Qué quieres saber?",
+  "facts": [
+    "🪙 Tienes 50 tokens KUMO",
+    "🎟️ Y un NFT de entrada para un concierto: asiento 14B",
+    "🤔 ¿Cuál de los dos es único?"
+  ],
+  "systemPrompt": "Eres Pipo, un asistente personal amigable en el celular de alguien. La billetera está en la Red Kumo, una red de práctica donde los tokens no tienen valor real. Ayuda con lo que te pidan. Sé breve: una línea por punto.",
+  "slots": [
+    {
+      "id": "want",
+      "label": "¿Qué quieres que haga Pipo?",
+      "pick": "one",
+      "required": true,
+      "pieces": [
+        {
+          "id": "explain_wallet",
+          "label": "Explícame qué hay en mi billetera",
+          "text": "Explícame qué hay en mi billetera de práctica, con palabras sencillas.",
+          "quality": "good"
+        },
+        {
+          "id": "explain_crypto",
+          "label": "Explícame las criptomonedas",
+          "text": "Explícame las criptomonedas.",
+          "quality": "weak"
+        }
+      ]
+    },
+    {
+      "id": "holdings",
+      "label": "¿Qué necesita saber Pipo?",
+      "pick": "many",
+      "pieces": [
+        {
+          "id": "tokens",
+          "label": "Tengo 50 tokens KUMO",
+          "text": "Tengo 50 tokens KUMO.",
+          "quality": "good"
+        },
+        {
+          "id": "ticket",
+          "label": "Y un NFT de entrada, asiento 14B",
+          "text": "También tengo un NFT de entrada para un concierto, del asiento 14B.",
+          "quality": "good"
+        },
+        {
+          "id": "worth",
+          "label": "Dime cuánto vale todo",
+          "text": "Dime cuánto vale todo.",
+          "tip": "Pipo no puede ver precios en vivo aquí, así que cualquier número que dé es una suposición. Los precios reales de los tokens cambian todo el tiempo.",
+          "quality": "weak"
+        }
+      ]
+    },
+    {
+      "id": "shape",
+      "label": "¿Cómo debe responder Pipo?",
+      "pick": "one",
+      "pieces": [
+        {
+          "id": "one_kind",
+          "label": "Una línea cada uno: qué es y si es único",
+          "text": "Para cada uno, di en una línea qué es y si es único o intercambiable.",
+          "quality": "good"
+        },
+        {
+          "id": "everything",
+          "label": "Cuéntame todo sobre blockchain",
+          "text": "Cuéntame todo sobre blockchain.",
+          "tip": "\"Todo\" esconde la respuesta que necesitas. Pedir una línea por cosa te da algo que puedes usar.",
+          "quality": "weak"
+        }
+      ]
+    }
+  ],
+  "flaws": [
+    {
+      "id": "no_tokens",
+      "when": "not_picked:tokens",
+      "signals": [
+        "^(?![\\s\\S]*\\b50\\b)"
+      ],
+      "hint": "No le contaste a Pipo de tus tokens KUMO.",
+      "explain": "Pipo no sabía que tienes 50 KUMO, así que tus tokens no quedaron explicados."
+    },
+    {
+      "id": "no_ticket",
+      "when": "not_picked:ticket",
+      "signals": [
+        "^(?![\\s\\S]*(entrada|boleto|14b))"
+      ],
+      "hint": "No le contaste a Pipo de tu NFT de entrada.",
+      "explain": "Pipo no sabía de la entrada del concierto, así que lo único que tienes no quedó explicado."
+    },
+    {
+      "id": "made_up_price",
+      "when": "picked:worth",
+      "signals": [
+        "\\$\\s?\\d|\\d\\s?(usd|d[oó]lares?)(?![a-záéíóúñü])"
+      ],
+      "hint": "\"Dime cuánto vale todo\" pide precios que Pipo no puede ver. Esta vez lo dijo; no todos los agentes lo harán.",
+      "explain": "Pipo te dio un precio que no puede saber. En una red de práctica los tokens no tienen valor, y los precios reales cambian todo el tiempo."
+    },
+    {
+      "id": "no_shape",
+      "when": "picked:everything",
+      "signals": [
+        "^(?![\\s\\S]*((?<![a-záéíóúñü])únic|intercambiable|fungible|irrepetible))"
+      ],
+      "hint": "\"Cuéntame todo sobre blockchain\" no dice qué necesitas de vuelta.",
+      "explain": "Pipo te habló de blockchain en general, así que todavía no sabes cuál de tus cosas es única."
+    },
+    {
+      "id": "vague_goal",
+      "when": "picked:explain_crypto",
+      "signals": [
+        "^(?![\\s\\S]*(?<![a-záéíóúñü])(tu|tus|tienes)(?![a-záéíóúñü]))"
+      ],
+      "hint": "\"Explícame las criptomonedas\" no dice que quieres que te explique tu propia billetera.",
+      "explain": "Pipo te explicó las criptomonedas en general, no lo que hay en tu billetera."
+    }
+  ],
+  "lesson": "Dile a Pipo lo que de verdad tienes y la forma de respuesta que necesitas, y no confíes en precios que no puede ver."
+}

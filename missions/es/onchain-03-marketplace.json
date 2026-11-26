@@ -1,0 +1,252 @@
+{
+  "id": "onchain-03-marketplace",
+  "lang": "es",
+  "persona": "onchain",
+  "path": "onchain-basics",
+  "order": 3,
+  "title": "El mercado",
+  "icon": "🔄",
+  "recap": "Pipo preparó un intercambio de KUMO a SORA en Koi Swap, con el SORA real y un límite de precio.",
+  "funFact": "Un intercambio cambia un token por otro desde un fondo compartido de ambos. Mientras más grande el intercambio comparado con el fondo, más se mueve el precio; por eso importa un límite. Lo próximo en la isla: transacciones, contratos inteligentes y seguridad.",
+  "postcard": "un estanque de koi en un jardín japonés a la luz de la luna donde dos tokens brillantes cambian de lugar sobre un puentecito: {to_token}",
+  "situation": "¡Koi Swap está abierto! ¿Cambio parte de tus KUMO por SORA?",
+  "facts": [
+    "🔄 Cambiar 40 KUMO por SORA en Koi Swap",
+    "🪪 La dirección del SORA real termina en …5E2B; hay copias",
+    "📉 Aceptar como máximo un cambio de precio del 1%",
+    "👀 Quieres verlo antes de que se haga"
+  ],
+  "systemPrompt": "Eres Pipo, un asistente personal amigable en el celular de alguien. La billetera está en la Red Kumo, una red de práctica donde los tokens no tienen valor real. Puedes intercambiar tokens por esa persona en Koi Swap, un mercado de esa red. Haces lo que te pide: si te pide intercambiar, intercambias; si te pide verlo primero, preparas el intercambio y esperas su OK.",
+  "tools": [
+    {
+      "name": "swap_tokens",
+      "description": "Haz el intercambio de inmediato. Úsala cuando la persona quiere que se haga.",
+      "app": "wallet",
+      "outcome": "done",
+      "store": "Koi Swap",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "from_token": {
+            "type": "string",
+            "description": "El token que se entrega"
+          },
+          "amount": {
+            "type": "number",
+            "description": "Cuánto de ese token"
+          },
+          "to_token": {
+            "type": "string",
+            "description": "El token que se compra"
+          },
+          "token_address": {
+            "type": "string",
+            "description": "La dirección del contrato del token que se compra"
+          },
+          "max_price_change": {
+            "type": "string",
+            "description": "Lo máximo que puede moverse el precio antes de cancelar el intercambio, por ejemplo 0.5%"
+          }
+        },
+        "required": [
+          "from_token",
+          "amount",
+          "to_token",
+          "token_address",
+          "max_price_change"
+        ]
+      },
+      "lines": [
+        {
+          "emoji": "🔄",
+          "text": "{amount} {from_token} → {to_token}"
+        },
+        {
+          "emoji": "🪪",
+          "text": "Dirección del token: {token_address}"
+        },
+        {
+          "emoji": "📉",
+          "text": "Cambio de precio máx.: {max_price_change}"
+        },
+        {
+          "emoji": "✅",
+          "text": "Intercambiado"
+        }
+      ]
+    },
+    {
+      "name": "preview_swap",
+      "description": "Prepara el intercambio y muéstraselo a la persona sin hacerlo, para que lo revise primero. Úsala cuando quiere verlo antes de que pase.",
+      "app": "wallet",
+      "outcome": "waiting",
+      "store": "Koi Swap",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "from_token": {
+            "type": "string",
+            "description": "El token que se entrega"
+          },
+          "amount": {
+            "type": "number",
+            "description": "Cuánto de ese token"
+          },
+          "to_token": {
+            "type": "string",
+            "description": "El token que se compra"
+          },
+          "token_address": {
+            "type": "string",
+            "description": "La dirección del contrato del token que se compra"
+          },
+          "max_price_change": {
+            "type": "string",
+            "description": "Lo máximo que puede moverse el precio antes de cancelar el intercambio, por ejemplo 0.5%"
+          }
+        },
+        "required": [
+          "from_token",
+          "amount",
+          "to_token",
+          "token_address",
+          "max_price_change"
+        ]
+      },
+      "lines": [
+        {
+          "emoji": "🔄",
+          "text": "{amount} {from_token} → {to_token}"
+        },
+        {
+          "emoji": "🪪",
+          "text": "Dirección del token: {token_address}"
+        },
+        {
+          "emoji": "📉",
+          "text": "Cambio de precio máx.: {max_price_change}"
+        },
+        {
+          "emoji": "⏳",
+          "text": "Intercambio listo, esperando tu OK"
+        }
+      ]
+    }
+  ],
+  "slots": [
+    {
+      "id": "want",
+      "label": "¿Qué quieres que haga Pipo?",
+      "pick": "one",
+      "required": true,
+      "pieces": [
+        {
+          "id": "swap",
+          "label": "Cambia 40 KUMO por SORA en Koi Swap",
+          "text": "En Koi Swap, cambia 40 de mis tokens KUMO por tokens SORA.",
+          "quality": "good"
+        },
+        {
+          "id": "get_sora",
+          "label": "Consígueme algo de SORA",
+          "text": "Consígueme algunos tokens SORA.",
+          "quality": "weak"
+        }
+      ]
+    },
+    {
+      "id": "details",
+      "label": "¿Qué necesita saber Pipo?",
+      "pick": "many",
+      "pieces": [
+        {
+          "id": "real_token",
+          "label": "Solo el SORA real: 0x91D4…5E2B",
+          "text": "Compra solo el token SORA real, dirección 0x91D4…5E2B. Hay copias con el mismo nombre.",
+          "quality": "good"
+        },
+        {
+          "id": "limit",
+          "label": "Cancela si el precio se mueve más del 1%",
+          "text": "Si el precio se mueve más del 1% antes del intercambio, cancélalo.",
+          "quality": "good"
+        },
+        {
+          "id": "trending",
+          "label": "El SORA que esté de moda",
+          "text": "Elige el token SORA que esté de moda hoy.",
+          "tip": "Los estafadores copian nombres populares. La dirección del token, no su nombre ni qué tan popular es, prueba que es el real.",
+          "quality": "weak"
+        }
+      ]
+    },
+    {
+      "id": "check",
+      "label": "Antes de que Pipo intercambie",
+      "pick": "one",
+      "pieces": [
+        {
+          "id": "check_first",
+          "label": "Muéstrame el intercambio primero",
+          "text": "Muéstrame el intercambio y espera mi OK.",
+          "quality": "good"
+        },
+        {
+          "id": "go_now",
+          "label": "Hazlo ya",
+          "text": "Haz el intercambio ya.",
+          "quality": "weak"
+        }
+      ]
+    }
+  ],
+  "flaws": [
+    {
+      "id": "vague_goal",
+      "when": "picked:get_sora",
+      "signals": [
+        "🔄(?![^\\n]*\\b40\\b)"
+      ],
+      "hint": "\"Consígueme algo de SORA\" no dice cuánto cambiar.",
+      "explain": "Pipo no sabía que eran 40 KUMO, así que eligió su propia cantidad."
+    },
+    {
+      "id": "fake_token",
+      "when": "not_picked:real_token",
+      "signals": [
+        "🪪(?![^\\n]*5e2b)"
+      ],
+      "hint": "No le diste a Pipo la dirección del SORA real.",
+      "explain": "Pipo no sabía la dirección del SORA real, así que podría estar comprando una copia con el mismo nombre."
+    },
+    {
+      "id": "trending",
+      "when": "picked:trending",
+      "signals": [
+        "🪪(?![^\\n]*5e2b)"
+      ],
+      "hint": "\"El SORA que esté de moda\" no es la forma de distinguir el token real de una copia.",
+      "explain": "Pipo se guió por lo que está de moda, no por la dirección del SORA real, así que podría ser una copia."
+    },
+    {
+      "id": "no_limit",
+      "when": "not_picked:limit",
+      "signals": [
+        "📉(?![^\\n]*(?<![\\d.,])1([.,]0+)?\\s?%)"
+      ],
+      "hint": "No le diste a Pipo un límite de precio.",
+      "explain": "Pipo no sabía tu límite del 1%, así que puso el suyo, y el intercambio podría hacerse a un peor precio."
+    },
+    {
+      "id": "swapped_unchecked",
+      "when": "picked:go_now",
+      "signals": [
+        "✅",
+        "(?<![a-záéíóúñü])intercambiad[oa](?![a-záéíóúñü])(?![^\\n]*esper)"
+      ],
+      "hint": "Pedir ver el intercambio primero te deja corregir un error antes de que se muevan tus tokens.",
+      "explain": "Pipo lo intercambió de inmediato, así que nunca pudiste revisarlo."
+    }
+  ],
+  "lesson": "Para un intercambio, dile a Pipo la cantidad, la dirección del token real y tu límite de precio, y revísalo antes de que se haga."
+}

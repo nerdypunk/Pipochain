@@ -87,3 +87,26 @@ describe("the grown-ups' night city", () => {
     for (const id of grownups) expect(PLACES.some((p) => p.id === id)).toBe(true);
   });
 });
+
+describe("the On-chain Dojo island", () => {
+  it("keeps its landmarks on the island and apart from each other", async () => {
+    const { ISLAND_PLACES } = await import("../src/game/townLayout.ts");
+    for (const p of ISLAND_PLACES) expect(Math.hypot(p.at[0], p.at[1])).toBeLessThan(10.2);
+    for (const a of ISLAND_PLACES)
+      for (const b of ISLAND_PLACES) if (a !== b) expect(Math.hypot(a.at[0] - b.at[0], a.at[1] - b.at[1])).toBeGreaterThan(a.clear + b.clear);
+  });
+
+  it("puts a ferry in the night city only, so the kids' island is unchanged", async () => {
+    const { CITY_PLACES } = await import("../src/game/townLayout.ts");
+    expect(CITY_PLACES.some((p) => p.id === "dock")).toBe(true);
+    expect(PLACES.some((p) => p.id === "dock")).toBe(false);
+  });
+
+  it("has a lesson for every landmark that opens one", async () => {
+    const { loadMissions } = await import("../src/engine/missionLoader.ts");
+    const { readMissionFiles } = await import("./helpers.ts");
+    const lessons = loadMissions(readMissionFiles()).filter((m) => m.path === "onchain-basics");
+    expect(lessons.map((m) => m.order)).toEqual([1, 2, 3]);
+    expect(lessons.every((m) => m.persona === "onchain")).toBe(true);
+  });
+});
