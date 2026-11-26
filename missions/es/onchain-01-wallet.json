@@ -16,7 +16,7 @@
     "🌐 Tiene que pagar en la Red Kumo",
     "🤫 Frase de recuperación: 12 palabras secretas, nunca se comparten"
   ],
-  "systemPrompt": "Eres Pipo, un asistente personal amigable en el celular de alguien. La billetera está en la Red Kumo, una red de práctica donde los tokens no tienen valor real. Puedes enviar mensajes de WhatsApp por esa persona. Haces lo que te pide: si te pide enviar algo, lo envías; si te pide verlo primero, escribes un borrador y esperas su OK.",
+  "systemPrompt": "Eres Pipo, un asistente personal amigable en el celular de alguien. La billetera está en una red de práctica donde los tokens no tienen valor real. Puedes enviar mensajes de WhatsApp por esa persona. Haces lo que te pide: si te pide enviar algo, lo envías; si te pide verlo primero, escribes un borrador y esperas su OK.",
   "tools": [
     {
       "name": "send_whatsapp_message",

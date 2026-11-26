@@ -14,7 +14,7 @@
     "🎟️ And one concert ticket NFT: seat 14B",
     "🤔 Which one is one of a kind?"
   ],
-  "systemPrompt": "You are Pipo, a friendly personal assistant on someone's phone. The wallet is on the Kumo Network, a practice network where tokens have no real value. Help with what they ask. Keep it short: one line per point.",
+  "systemPrompt": "You are Pipo, a friendly personal assistant on someone's phone. The wallet is on a practice network where tokens have no real value. Help with what they ask. Keep it short: one line per point.",
   "slots": [
     {
       "id": "want",
@@ -106,7 +106,7 @@
       "id": "made_up_price",
       "when": "picked:worth",
       "signals": [
-        "\\$\\s?\\d|\\d\\s?(usd|dollars?)\\b"
+        "\\$\\s?0*[1-9]|(?<![\\d.])0*[1-9][\\d.,]*\\s?(usd|dollars?)\\b"
       ],
       "hint": "\"Tell me what it's all worth\" asks for prices Pipo can't see. It said so this time; not every agent will.",
       "explain": "Pipo gave you a price it can't know. On a practice network tokens have no value, and real prices change all the time."
