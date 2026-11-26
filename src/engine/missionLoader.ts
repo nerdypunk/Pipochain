@@ -1,7 +1,5 @@
 import { MissionSchema } from "./schema.ts";
-import type { Mission, Persona } from "./types.ts";
-
-const PERSONA_ORDER: Persona[] = ["business", "student", "parent", "kid", "executive", "founder", "onchain"];
+import type { Mission } from "./types.ts";
 
 /** Validates one mission. Throws an Error that names the file and every problem. */
 export function parseMission(data: unknown, source = "mission"): Mission {
@@ -17,7 +15,7 @@ export function parseMission(data: unknown, source = "mission"): Mission {
 
 /**
  * Validates a set of mission files keyed by path (e.g. from import.meta.glob or fs).
- * File names must match the mission id. Returns missions sorted by persona, path, then order.
+ * File names must match the mission id. Returns missions sorted by path, then order.
  */
 export function loadMissions(files: Record<string, unknown>): Mission[] {
   const missions = Object.entries(files).map(([path, data]) => {
@@ -34,8 +32,5 @@ export function loadMissions(files: Record<string, unknown>): Mission[] {
     seen.add(key);
   }
 
-  return missions.sort(
-    (a, b) =>
-      PERSONA_ORDER.indexOf(a.persona) - PERSONA_ORDER.indexOf(b.persona) || a.path.localeCompare(b.path) || a.order - b.order,
-  );
+  return missions.sort((a, b) => a.path.localeCompare(b.path) || a.order - b.order);
 }

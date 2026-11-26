@@ -1,5 +1,5 @@
 // @ts-nocheck -- third-party React Bits component (added with the shadcn CLI); not held to our strict settings.
-// Pipodojo changes: a fontWeight prop, so the characters can be drawn in a heavier, rounder font;
+// Our changes: a fontWeight prop, so the characters can be drawn in a heavier, rounder font;
 // defaults for dpr and style, so TypeScript sees them as optional; a fresh canvas per mount; and
 // pointerGlow, a soft light that follows the cursor inside the field (letters there light up); and
 // fieldStrength, to dim the drifting light while the cursor light stays as bright.
@@ -193,9 +193,9 @@ void main() {
       scramble = max(scramble, (1.0 - smoothstep(size * 0.6, size, d)) * c.w);
     }
   }
-  // Pipodojo: fieldStrength dims the drifting light (the cursor light below keeps its full strength).
+  // Our change: fieldStrength dims the drifting light (the cursor light below keeps its full strength).
   shape.xy *= uStrength;
-  // Pipodojo: a soft light around the cursor (xy: where, z: radius, w: strength). It brightens the
+  // Our change: a soft light around the cursor (xy: where, z: radius, w: strength). It brightens the
   // field, so the characters there light up and fill in too.
   if (uPointer.w > 0.0) {
     vec2 dp = p - uPointer.xy;
@@ -508,7 +508,7 @@ const GradientASCII = ({
 
   useEffect(() => {
     const container = containerRef.current;
-    // Pipodojo change: a fresh canvas for every mount. Cleanup loses the WebGL context on purpose,
+    // Our change: a fresh canvas for every mount. Cleanup loses the WebGL context on purpose,
     // so reusing the same canvas (React's dev double mount, hot reload) left a dead, white canvas.
     if (!container) return undefined;
     const canvas = document.createElement('canvas');

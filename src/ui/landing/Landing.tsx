@@ -1,11 +1,10 @@
-// The front page, all dark: what Pipodojo is, for whom, and a big "Go to playground" in the middle.
-// Behind the whole page, one field of ASCII letters in Pipodojo's purples (React Bits
-// GradientASCII): its glowing band lights the hero and dims as you scroll on, leaving faint
-// drifting letters behind the sections, and a soft light follows the cursor everywhere. Below the
-// hero: about, for teachers and parents (with the accounts waitlist), for researchers, and contact.
-// The header links scroll to those sections (no address change, so the playground's screens are
-// untouched).
-import { Check, Copy, ExternalLink, Mail, Menu, X } from "lucide-react";
+// The front page, all dark: what Pipochain is, how it keeps you safe, and a big "Go to playground"
+// in the middle. Behind the whole page, one field of ASCII letters in the playground's purples
+// (React Bits GradientASCII): its glowing band lights the hero and dims as you scroll on, leaving
+// faint drifting letters behind the sections, and a soft light follows the cursor everywhere.
+// Below the hero: how it works, safe by design, open and fair, and contact. The header links scroll
+// to those sections (no address change, so the playground's screens are untouched).
+import { ExternalLink, Menu, MessageCircle, X } from "lucide-react";
 import { lazy, Suspense, useEffect, useState, type ReactNode } from "react";
 import { useLang } from "../../i18n/index.tsx";
 import { Button } from "../Button.tsx";
@@ -14,15 +13,14 @@ import { Pipo } from "../Pipo.tsx";
 import { TOUCH } from "../device.ts";
 import { play } from "../../app/sound.ts";
 import { Footer } from "./Footer.tsx";
-import { CONTACT_EMAIL, NIGHT, REPO_URL, scrollToSection, type SectionId } from "./shared.ts";
-import { Waitlist } from "./Waitlist.tsx";
+import { ISSUES_URL, NIGHT, REPO_URL, scrollToSection, type SectionId } from "./shared.ts";
 
 // The letter field is a WebGL canvas, loaded on its own so the page's words show first.
 const GradientASCII = lazy(() => import("@/components/GradientASCII"));
 
 
 /**
- * The component's own look (a glowing band of letters), in Pipodojo's colors: from the band's edge
+ * The component's own look (a glowing band of letters), in the playground's colors: from the band's edge
  * to its brightest middle, violet, lilac white, soft lilac, lavender.
  */
 const FIELD_COLORS = ["#5a46e0", "#f3f2ff", "#d3cfff", "#8c7dfb"];
@@ -65,21 +63,16 @@ export function Landing({ onPlay }: { onPlay: () => void }) {
 
           <Divider />
 
-          <Section id="teachers" title={l.teachers.title} lead={l.teachers.lead}>
-            <Cards items={l.teachers.points} columns="md:grid-cols-2" />
-            <p className="mt-4 rounded-3xl bg-amber-300/10 px-5 py-4 text-center font-bold text-amber-100 ring-1 ring-amber-200/30">💡 {l.teachers.idea}</p>
-            <div className={`${PANEL} mt-4 px-5 py-8 text-center md:px-10 md:py-10`}>
-              <h3 className="text-2xl font-black text-white">👪 {l.accounts.title}</h3>
-              <p className="mx-auto mt-2 mb-6 max-w-xl font-semibold text-brand-100/85">{l.accounts.text}</p>
-              <Waitlist roles={["parent", "teacher"]} />
-            </div>
+          <Section id="safety" title={l.safety.title} lead={l.safety.lead}>
+            <Cards items={l.safety.points} columns="md:grid-cols-2" />
+            <p className="mt-4 rounded-3xl bg-amber-300/10 px-5 py-4 text-center font-bold text-amber-100 ring-1 ring-amber-200/30">⚠️ {l.safety.advice}</p>
           </Section>
 
           <Divider />
 
-          <Section id="researchers" title={l.researchers.title} lead={l.researchers.lead}>
+          <Section id="open" title={l.open.title} lead={l.open.lead}>
             <Cards
-              items={l.researchers.points}
+              items={l.open.points}
               columns="md:grid-cols-3"
               // "See the code on GitHub" sits inside the card about auditing the code.
               extras={[
@@ -90,15 +83,11 @@ export function Landing({ onPlay }: { onPlay: () => void }) {
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-2 text-sm font-extrabold text-white ring-1 ring-white/20 transition hover:bg-white/15 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-brand-300"
                 >
-                  {l.researchers.code}
+                  {l.open.code}
                   <ExternalLink className="h-4 w-4" aria-hidden="true" />
                 </a>,
               ]}
             />
-            <div className={`${PANEL} mt-4 px-5 py-8 text-center md:px-10 md:py-10`}>
-              <h3 className="mx-auto mb-6 max-w-xl text-xl font-black text-white">🔬 {l.researchers.invite}</h3>
-              <Waitlist roles={["researcher"]} />
-            </div>
           </Section>
 
           <Divider />
@@ -167,15 +156,15 @@ function Field() {
   );
 }
 
-/** The site header: Pipodojo, the section links and the language menu. Collapses to a menu on phones. */
+/** The site header: Pipochain, the section links and the language menu. Collapses to a menu on phones. */
 function Header() {
   const { t } = useLang();
   const nav = t.landing.nav;
   const [open, setOpen] = useState(false);
   const links: { id: SectionId; label: string }[] = [
     { id: "about", label: nav.about },
-    { id: "teachers", label: nav.teachers },
-    { id: "researchers", label: nav.researchers },
+    { id: "safety", label: nav.safety },
+    { id: "open", label: nav.open },
     { id: "contact", label: nav.contact },
   ];
   const go = (id: SectionId) => {
@@ -198,7 +187,7 @@ function Header() {
           className="flex items-center gap-2 rounded-xl text-lg font-black text-white focus-visible:outline-3 focus-visible:outline-brand-300"
         >
           <Pipo mood="happy" className="h-8 w-8" />
-          Pipodojo
+          Pipochain
         </a>
         <nav aria-label={nav.label} className="ml-auto hidden lg:block">
           <ul className="flex items-center gap-1">
@@ -335,21 +324,10 @@ function Divider() {
   );
 }
 
-/** hello@pipodojo.com, as a link that opens the mail app and a button that copies the address. */
+/** Questions and ideas go to the project's GitHub issues: no email list, no form, nothing to sign up for. */
 function Contact() {
   const { t } = useLang();
   const contact = t.landing.contact;
-  const [copied, setCopied] = useState(false);
-  const copy = async () => {
-    try {
-      await navigator.clipboard.writeText(CONTACT_EMAIL);
-      play("tap");
-      setCopied(true);
-      window.setTimeout(() => setCopied(false), 2000);
-    } catch {
-      // No clipboard here; the address is on screen to copy by hand.
-    }
-  };
   return (
     <section id="contact" aria-labelledby="contact-title" className={`${PANEL} scroll-mt-24 p-6 text-center md:p-10`}>
       <span className="text-4xl" aria-hidden="true">
@@ -361,20 +339,14 @@ function Contact() {
       <p className="mx-auto mt-3 max-w-xl text-lg font-semibold text-brand-100/90">{contact.lead}</p>
       <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
         <a
-          href={`mailto:${CONTACT_EMAIL}`}
+          href={ISSUES_URL}
+          target="_blank"
+          rel="noopener noreferrer"
           className="inline-flex items-center gap-2 rounded-2xl bg-brand-600 px-5 py-3 text-lg font-black text-white shadow-[0_10px_24px_-10px_rgb(110_92_242/0.8)] transition hover:bg-brand-500 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-brand-300"
         >
-          <Mail className="h-5 w-5" aria-hidden="true" />
-          {CONTACT_EMAIL}
+          <MessageCircle className="h-5 w-5" aria-hidden="true" />
+          {contact.button}
         </a>
-        <button
-          type="button"
-          onClick={() => void copy()}
-          className="inline-flex items-center gap-2 rounded-2xl bg-white/10 px-4 py-3 font-extrabold text-white ring-1 ring-white/20 transition hover:bg-white/15 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-brand-300"
-        >
-          {copied ? <Check className="h-5 w-5" aria-hidden="true" /> : <Copy className="h-5 w-5" aria-hidden="true" />}
-          <span aria-live="polite">{copied ? contact.copied : contact.copy}</span>
-        </button>
       </div>
     </section>
   );

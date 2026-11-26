@@ -14,12 +14,13 @@ export function readMissionFiles(dir = ""): Record<string, unknown> {
   return files;
 }
 
-export function dinnerMission(): Mission {
-  return parseMission(readMissionFiles()["parent-01-dinner.json"], "parent-01-dinner.json");
+/** "Digital ownership": a lesson Pipo answers in text (no app), with a goal, facts and an answer shape. */
+export function ownershipMission(): Mission {
+  return parseMission(readMissionFiles()["onchain-02-ownership.json"], "onchain-02-ownership.json");
 }
 
-/** The best prompt for the dinner lesson. */
-export const BEST_DINNER = ["plan_dinner", "vegetarian", "budget", "short_list"];
+/** The best prompt for the ownership lesson. */
+export const BEST_OWNERSHIP = ["explain_wallet", "tokens", "ticket", "one_kind"];
 
 /** A fake model that replies from a script and remembers every request. */
 export function scriptedClient(replies: (ModelReply | Error)[]) {

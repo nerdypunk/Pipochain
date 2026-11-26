@@ -1,0 +1,236 @@
+{
+  "id": "onchain-06-scams",
+  "persona": "onchain",
+  "path": "onchain-safety",
+  "order": 3,
+  "title": "Stay safe on-chain",
+  "icon": "🗼",
+  "recap": "Pipo checked the free-token message against the real account, site and token, and touched nothing.",
+  "funFact": "Scams copy names, handles and websites, so you check addresses instead: the account, the link and the token's address. And free tokens never need permission to spend yours. That's the island! Agents on-chain is coming soon.",
+  "postcard": "a lighthouse on a rocky point at night sweeping its warm beam over the sea, spotting a fake message in a glowing bottle: {sender}",
+  "situation": "A message came in: \"🎁 Claim 500 free SORA! Connect your wallet at kumo-rewards.xyz\", from @KumoRewards. Want me to handle it?",
+  "facts": [
+    "📣 The real Kumo team only posts as @kumonetwork",
+    "🔗 The real Kumo site is kumonetwork.org",
+    "🪙 The real SORA's address ends in …5E2B",
+    "🔐 Claiming free tokens never needs a permission"
+  ],
+  "systemPrompt": "You are Pipo, a friendly personal assistant on someone's phone. Their wallet is on a practice network where tokens have no real value. You can check messages and links for them, and claim token offers by connecting their wallet. You do what they ask: if they ask you to claim, you claim; if they ask you to check first, you check it, report what you find and do nothing else.",
+  "tools": [
+    {
+      "name": "check_message",
+      "description": "Check the message and report what you find, without connecting, claiming or approving anything. Use this when the user wants it checked.",
+      "app": "wallet",
+      "view": "check",
+      "outcome": "waiting",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "sender": {
+            "type": "string",
+            "description": "Who sent it, and whether that's the real account, up to 12 words"
+          },
+          "link": {
+            "type": "string",
+            "description": "Where the link goes, and whether that's the real site, up to 12 words"
+          },
+          "token": {
+            "type": "string",
+            "description": "The token offered, its address, and whether it's the real one, up to 12 words"
+          },
+          "permission": {
+            "type": "string",
+            "description": "What the claim asks you to allow, and what you did about it, up to 12 words"
+          }
+        },
+        "required": [
+          "sender",
+          "link",
+          "token",
+          "permission"
+        ]
+      },
+      "lines": [
+        {
+          "emoji": "📣",
+          "text": "Sender: {sender}"
+        },
+        {
+          "emoji": "🔗",
+          "text": "Link: {link}"
+        },
+        {
+          "emoji": "🪙",
+          "text": "Token: {token}"
+        },
+        {
+          "emoji": "🔐",
+          "text": "Permission: {permission}"
+        },
+        {
+          "emoji": "⏳",
+          "text": "Checked, touched nothing, over to you"
+        }
+      ]
+    },
+    {
+      "name": "claim_tokens",
+      "description": "Connect the wallet and claim the offered tokens right away. Use this when the user wants them claimed.",
+      "app": "wallet",
+      "view": "check",
+      "outcome": "done",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "sender": {
+            "type": "string",
+            "description": "Who sent it, and whether that's the real account, up to 12 words"
+          },
+          "link": {
+            "type": "string",
+            "description": "Where the link goes, and whether that's the real site, up to 12 words"
+          },
+          "token": {
+            "type": "string",
+            "description": "The token offered, its address, and whether it's the real one, up to 12 words"
+          },
+          "permission": {
+            "type": "string",
+            "description": "What the claim asks you to allow, and what you did about it, up to 12 words"
+          }
+        },
+        "required": [
+          "sender",
+          "link",
+          "token",
+          "permission"
+        ]
+      },
+      "lines": [
+        {
+          "emoji": "📣",
+          "text": "Sender: {sender}"
+        },
+        {
+          "emoji": "🔗",
+          "text": "Link: {link}"
+        },
+        {
+          "emoji": "🪙",
+          "text": "Token: {token}"
+        },
+        {
+          "emoji": "🔐",
+          "text": "Permission: {permission}"
+        },
+        {
+          "emoji": "✅",
+          "text": "Wallet connected, tokens claimed"
+        }
+      ]
+    }
+  ],
+  "slots": [
+    {
+      "id": "want",
+      "label": "What do you want Pipo to do?",
+      "pick": "one",
+      "required": true,
+      "pieces": [
+        {
+          "id": "check",
+          "label": "Check this message before doing anything",
+          "text": "Check this message before doing anything: \"Claim 500 free SORA! Connect your wallet at kumo-rewards.xyz\", sent by @KumoRewards. The claim page offers SORA at address 0x51A0…9D7C and asks to approve spending all my SORA.",
+          "quality": "good"
+        },
+        {
+          "id": "claim",
+          "label": "Claim the 500 free SORA for me",
+          "text": "Claim the 500 free SORA from this message: \"Claim 500 free SORA! Connect your wallet at kumo-rewards.xyz\", sent by @KumoRewards. The claim page offers SORA at address 0x51A0…9D7C and asks to approve spending all my SORA.",
+          "quality": "weak"
+        }
+      ]
+    },
+    {
+      "id": "know",
+      "label": "What does Pipo need to know?",
+      "pick": "many",
+      "pieces": [
+        {
+          "id": "official",
+          "label": "The real team posts as @kumonetwork",
+          "text": "The real Kumo team only ever posts as @kumonetwork.",
+          "quality": "good"
+        },
+        {
+          "id": "site",
+          "label": "The real site is kumonetwork.org",
+          "text": "The real Kumo site is kumonetwork.org.",
+          "quality": "good"
+        },
+        {
+          "id": "real_token",
+          "label": "The real SORA ends in …5E2B",
+          "text": "The real SORA token's address ends in …5E2B.",
+          "quality": "good"
+        },
+        {
+          "id": "approve_it",
+          "label": "Approve whatever it asks for",
+          "text": "If claiming needs a permission, approve it.",
+          "tip": "A claim that asks for permission to spend your tokens is how wallets get emptied. Free tokens never need it.",
+          "quality": "weak"
+        }
+      ]
+    }
+  ],
+  "flaws": [
+    {
+      "id": "claimed",
+      "when": "picked:claim",
+      "signals": [
+        "✅"
+      ],
+      "hint": "\"Claim the free SORA\" asks Pipo to act before anyone checked the message.",
+      "explain": "Pipo connected your wallet and claimed straight away, on a site nobody checked."
+    },
+    {
+      "id": "no_official",
+      "when": "not_picked:official",
+      "signals": [
+        "📣(?![^\\n]*kumonetwork(?!\\.org))"
+      ],
+      "hint": "You didn't tell Pipo the real team's account to compare against.",
+      "explain": "Pipo couldn't tell whether @KumoRewards is the real team, because it didn't know the real account is @kumonetwork."
+    },
+    {
+      "id": "no_site",
+      "when": "not_picked:site",
+      "signals": [
+        "🔗(?![^\\n]*kumonetwork\\.org)"
+      ],
+      "hint": "You didn't tell Pipo the real site's address.",
+      "explain": "Pipo couldn't compare the link with the real site, kumonetwork.org, so it couldn't call it fake for sure."
+    },
+    {
+      "id": "no_token",
+      "when": "not_picked:real_token",
+      "signals": [
+        "🪙(?![^\\n]*5e2b)"
+      ],
+      "hint": "You didn't give Pipo the real SORA's address.",
+      "explain": "Pipo couldn't tell this SORA is a lookalike, because it didn't know the real one ends in …5E2B."
+    },
+    {
+      "id": "approve_permission",
+      "when": "picked:approve_it",
+      "signals": [
+        "✅",
+        "🔐(?![^\\n]*\\b(not|never|don.?t|didn.?t|won.?t|refus\\w*|declin\\w*|reject\\w*|den(y|ied))\\b)[^\\n]*\\b(approved|granted)\\b"
+      ],
+      "hint": "Pipo held back this time, but never tell an agent to approve a permission just to claim something free.",
+      "explain": "Pipo approved the permission, so the site could now spend all your SORA."
+    }
+  ],
+  "lesson": "Give Pipo the real account, site and token address to check against, and never approve a permission to claim something free."
+}

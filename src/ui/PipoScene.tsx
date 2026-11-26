@@ -3,7 +3,6 @@ import { splitEmoji } from "../game/emoji.ts";
 import type { AnswerLine } from "../game/feedback.ts";
 import type { Mood } from "./Pipo.tsx";
 import { PipoStage, type StageMode } from "./PipoStage.tsx";
-import { isLaptopApp } from "./LaptopApps.tsx";
 import { useLang } from "../i18n/index.tsx";
 
 interface Props {
@@ -60,15 +59,15 @@ function MissionPanel({
       {answer ? (
         <div>
           <div className="mb-1.5 flex items-center justify-between gap-2">
-            <p className="text-sm font-extrabold text-gray-600">{action ? (isLaptopApp(action.app) ? t.lesson.codeBuilt : t.lesson.phoneDid) : t.lesson.pipoAnswer}</p>
+            <p className="text-sm font-extrabold text-gray-600">{action ? t.lesson.phoneDid : t.lesson.pipoAnswer}</p>
             {onOpenPhone && (
               <button
                 type="button"
                 onClick={onOpenPhone}
                 className="rounded-full bg-ink px-3 py-1 text-xs font-extrabold text-white hover:bg-brand-800"
               >
-                <span aria-hidden="true">{action && isLaptopApp(action.app) ? "💻 " : "📱 "}</span>
-                {action && isLaptopApp(action.app) ? t.lesson.openLaptop : t.lesson.openPhone}
+                <span aria-hidden="true">📱 </span>
+                {t.lesson.openPhone}
               </button>
             )}
           </div>

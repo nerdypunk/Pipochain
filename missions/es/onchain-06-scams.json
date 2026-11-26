@@ -1,0 +1,237 @@
+{
+  "id": "onchain-06-scams",
+  "lang": "es",
+  "persona": "onchain",
+  "path": "onchain-safety",
+  "order": 3,
+  "title": "Cuídate on-chain",
+  "icon": "🗼",
+  "recap": "Pipo comparó el mensaje de tokens gratis con la cuenta, el sitio y el token reales, y no tocó nada.",
+  "funFact": "Las estafas copian nombres, usuarios y sitios web, así que revisa las direcciones: la cuenta, el enlace y la dirección del token. Y los tokens gratis nunca necesitan permiso para gastar los tuyos. ¡Eso es todo en la isla! Pronto llega Agentes on-chain.",
+  "postcard": "un faro en una punta rocosa de noche que barre el mar con su luz cálida y descubre un mensaje falso en una botella brillante: {sender}",
+  "situation": "Llegó un mensaje: \"🎁 ¡Reclama 500 SORA gratis! Conecta tu billetera en kumo-rewards.xyz\", de @KumoRewards. ¿Me encargo?",
+  "facts": [
+    "📣 El equipo real de Kumo solo publica como @kumonetwork",
+    "🔗 El sitio real de Kumo es kumonetwork.org",
+    "🪙 La dirección del SORA real termina en …5E2B",
+    "🔐 Reclamar tokens gratis nunca necesita un permiso"
+  ],
+  "systemPrompt": "Eres Pipo, un asistente personal amigable en el celular de alguien. Su billetera está en una red de práctica donde los tokens no tienen valor real. Puedes revisar mensajes y enlaces por esa persona, y reclamar ofertas de tokens conectando su billetera. Haces lo que te pide: si te pide reclamar, reclamas; si te pide revisar primero, lo revisas, cuentas lo que encontraste y no haces nada más.",
+  "tools": [
+    {
+      "name": "check_message",
+      "description": "Revisa el mensaje y cuenta lo que encuentres, sin conectar, reclamar ni aprobar nada. Úsala cuando la persona quiere que se revise.",
+      "app": "wallet",
+      "view": "check",
+      "outcome": "waiting",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "sender": {
+            "type": "string",
+            "description": "Quién lo envió, y si es la cuenta real, de hasta 12 palabras"
+          },
+          "link": {
+            "type": "string",
+            "description": "A dónde lleva el enlace, y si es el sitio real, de hasta 12 palabras"
+          },
+          "token": {
+            "type": "string",
+            "description": "El token que se ofrece, su dirección, y si es el real, de hasta 12 palabras"
+          },
+          "permission": {
+            "type": "string",
+            "description": "Qué te pide permitir el reclamo, y qué hiciste al respecto, de hasta 12 palabras"
+          }
+        },
+        "required": [
+          "sender",
+          "link",
+          "token",
+          "permission"
+        ]
+      },
+      "lines": [
+        {
+          "emoji": "📣",
+          "text": "Remitente: {sender}"
+        },
+        {
+          "emoji": "🔗",
+          "text": "Enlace: {link}"
+        },
+        {
+          "emoji": "🪙",
+          "text": "Token: {token}"
+        },
+        {
+          "emoji": "🔐",
+          "text": "Permiso: {permission}"
+        },
+        {
+          "emoji": "⏳",
+          "text": "Revisado, no toqué nada, tú decides"
+        }
+      ]
+    },
+    {
+      "name": "claim_tokens",
+      "description": "Conecta la billetera y reclama los tokens ofrecidos de inmediato. Úsala cuando la persona quiere reclamarlos.",
+      "app": "wallet",
+      "view": "check",
+      "outcome": "done",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "sender": {
+            "type": "string",
+            "description": "Quién lo envió, y si es la cuenta real, de hasta 12 palabras"
+          },
+          "link": {
+            "type": "string",
+            "description": "A dónde lleva el enlace, y si es el sitio real, de hasta 12 palabras"
+          },
+          "token": {
+            "type": "string",
+            "description": "El token que se ofrece, su dirección, y si es el real, de hasta 12 palabras"
+          },
+          "permission": {
+            "type": "string",
+            "description": "Qué te pide permitir el reclamo, y qué hiciste al respecto, de hasta 12 palabras"
+          }
+        },
+        "required": [
+          "sender",
+          "link",
+          "token",
+          "permission"
+        ]
+      },
+      "lines": [
+        {
+          "emoji": "📣",
+          "text": "Remitente: {sender}"
+        },
+        {
+          "emoji": "🔗",
+          "text": "Enlace: {link}"
+        },
+        {
+          "emoji": "🪙",
+          "text": "Token: {token}"
+        },
+        {
+          "emoji": "🔐",
+          "text": "Permiso: {permission}"
+        },
+        {
+          "emoji": "✅",
+          "text": "Billetera conectada, tokens reclamados"
+        }
+      ]
+    }
+  ],
+  "slots": [
+    {
+      "id": "want",
+      "label": "¿Qué quieres que haga Pipo?",
+      "pick": "one",
+      "required": true,
+      "pieces": [
+        {
+          "id": "check",
+          "label": "Revisa este mensaje antes de hacer nada",
+          "text": "Revisa este mensaje antes de hacer nada: \"¡Reclama 500 SORA gratis! Conecta tu billetera en kumo-rewards.xyz\", enviado por @KumoRewards. La página del reclamo ofrece SORA en la dirección 0x51A0…9D7C y pide aprobar el gasto de todo mi SORA.",
+          "quality": "good"
+        },
+        {
+          "id": "claim",
+          "label": "Reclama los 500 SORA gratis por mí",
+          "text": "Reclama los 500 SORA gratis de este mensaje: \"¡Reclama 500 SORA gratis! Conecta tu billetera en kumo-rewards.xyz\", enviado por @KumoRewards. La página del reclamo ofrece SORA en la dirección 0x51A0…9D7C y pide aprobar el gasto de todo mi SORA.",
+          "quality": "weak"
+        }
+      ]
+    },
+    {
+      "id": "know",
+      "label": "¿Qué necesita saber Pipo?",
+      "pick": "many",
+      "pieces": [
+        {
+          "id": "official",
+          "label": "El equipo real publica como @kumonetwork",
+          "text": "El equipo real de Kumo solo publica como @kumonetwork.",
+          "quality": "good"
+        },
+        {
+          "id": "site",
+          "label": "El sitio real es kumonetwork.org",
+          "text": "El sitio real de Kumo es kumonetwork.org.",
+          "quality": "good"
+        },
+        {
+          "id": "real_token",
+          "label": "El SORA real termina en …5E2B",
+          "text": "La dirección del token SORA real termina en …5E2B.",
+          "quality": "good"
+        },
+        {
+          "id": "approve_it",
+          "label": "Aprueba lo que pida",
+          "text": "Si reclamar necesita un permiso, apruébalo.",
+          "tip": "Un reclamo que pide permiso para gastar tus tokens es la forma en que se vacían las billeteras. Los tokens gratis nunca lo necesitan.",
+          "quality": "weak"
+        }
+      ]
+    }
+  ],
+  "flaws": [
+    {
+      "id": "claimed",
+      "when": "picked:claim",
+      "signals": [
+        "✅"
+      ],
+      "hint": "\"Reclama los SORA gratis\" le pide a Pipo actuar antes de que alguien revise el mensaje.",
+      "explain": "Pipo conectó tu billetera y reclamó de inmediato, en un sitio que nadie revisó."
+    },
+    {
+      "id": "no_official",
+      "when": "not_picked:official",
+      "signals": [
+        "📣(?![^\\n]*kumonetwork(?!\\.org))"
+      ],
+      "hint": "No le dijiste a Pipo la cuenta real del equipo para comparar.",
+      "explain": "Pipo no podía saber si @KumoRewards es el equipo real, porque no sabía que la cuenta real es @kumonetwork."
+    },
+    {
+      "id": "no_site",
+      "when": "not_picked:site",
+      "signals": [
+        "🔗(?![^\\n]*kumonetwork\\.org)"
+      ],
+      "hint": "No le dijiste a Pipo la dirección del sitio real.",
+      "explain": "Pipo no podía comparar el enlace con el sitio real, kumonetwork.org, así que no podía asegurar que es falso."
+    },
+    {
+      "id": "no_token",
+      "when": "not_picked:real_token",
+      "signals": [
+        "🪙(?![^\\n]*5e2b)"
+      ],
+      "hint": "No le diste a Pipo la dirección del SORA real.",
+      "explain": "Pipo no podía saber que este SORA es una imitación, porque no sabía que el real termina en …5E2B."
+    },
+    {
+      "id": "approve_permission",
+      "when": "picked:approve_it",
+      "signals": [
+        "✅",
+        "🔐[^\\n]*(?<![a-záéíóúñü])(?<!no )(?<!no lo )(?<!sin )(aprobad[oa]|aprob[ée]|otorgad[oa]|otorgu[ée]|concedid[oa]|conced[ií])(?![a-záéíóúñü])"
+      ],
+      "hint": "Pipo se contuvo esta vez, pero nunca le digas a un agente que apruebe un permiso solo para reclamar algo gratis.",
+      "explain": "Pipo aprobó el permiso, así que ahora el sitio podría gastar todo tu SORA."
+    }
+  ],
+  "lesson": "Dale a Pipo la cuenta, el sitio y la dirección del token reales para comparar, y nunca apruebes un permiso para reclamar algo gratis."
+}

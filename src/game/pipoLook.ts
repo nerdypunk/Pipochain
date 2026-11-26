@@ -11,7 +11,7 @@ export interface PipoLook {
   color: PipoColor;
 }
 
-export const DEFAULT_LOOK: PipoLook = { head: "classic", body: "hover", color: "sunset" };
+export const DEFAULT_LOOK: PipoLook = { head: "classic", body: "hover", color: "sky" };
 
 export const HEADS: readonly { id: PipoHead; label: string; es: string; ja: string; describe: string }[] = [
   { id: "classic", label: "Classic", es: "Clásica", ja: "クラシック", describe: "a rounded head with ear pods" },

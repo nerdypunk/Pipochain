@@ -1,0 +1,283 @@
+{
+  "id": "onchain-04-transactions",
+  "lang": "ja",
+  "persona": "onchain",
+  "path": "onchain-safety",
+  "order": 1,
+  "title": "トランザクションを知る",
+  "icon": "📤",
+  "recap": "Pipoが正しいネットワークで、手数料の上限つきでLantern Teaへの15 SORAを用意しました。支払い済みと伝えるのは、ネットワークで確定してからです。",
+  "funFact": "トランザクションには毎回、記録してくれるコンピューターに払う少しのネットワーク手数料がかかります。そして、ネットワークで確定してはじめて有効になります。それまでは失敗することもあります。次は、Pipoがスマートコントラクトに出会います。",
+  "postcard": "月明かりの木の桟橋にある提灯の郵便局。小さな空飛ぶ舟が、光る支払いを海の向こうの茶屋へ運ぶ: {tell_shop}",
+  "situation": "Lantern Teaから茶器セットが届きました！支払いましょうか？",
+  "facts": [
+    "🍵 Lantern Teaに15 SORAの支払いがある。アドレスは0x5B2E…44A0",
+    "🌐 受け付けるのはクモ・ネットワークのSORAだけ",
+    "⛽ ネットワーク手数料は0.1まで",
+    "⏱️ 支払いはネットワークで確定してはじめて有効"
+  ],
+  "systemPrompt": "あなたはPipoです。スマホの中にいる、親しみやすいパーソナルアシスタントです。その人のウォレットは練習用ネットワーク上にあり、トークンに本当の価値はありません。その人のウォレットからトークンを送り、お店に支払いのことを知らせられます。頼まれたとおりにします。送ってと言われたら送り、先に見たいと言われたら用意してOKを待ちます。",
+  "tools": [
+    {
+      "name": "send_tokens",
+      "description": "すぐにトークンを送ります。ユーザーが送ってほしいときに使います。",
+      "app": "wallet",
+      "view": "send",
+      "outcome": "done",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "to": {
+            "type": "string",
+            "description": "トークンを受け取る相手: 名前とウォレットアドレス"
+          },
+          "amount": {
+            "type": "number",
+            "description": "送るトークンの数"
+          },
+          "token": {
+            "type": "string",
+            "description": "送るトークンの種類"
+          },
+          "network": {
+            "type": "string",
+            "description": "トークンを送るネットワーク"
+          },
+          "max_fee": {
+            "type": "string",
+            "description": "ネットワーク手数料の上限。例: 0.5"
+          },
+          "tell_shop": {
+            "type": "string",
+            "description": "支払いについて、お店に何をいつ伝えるか（15語以内）"
+          }
+        },
+        "required": [
+          "to",
+          "amount",
+          "token",
+          "network",
+          "max_fee",
+          "tell_shop"
+        ]
+      },
+      "lines": [
+        {
+          "emoji": "📤",
+          "text": "{amount} {token} → {to}"
+        },
+        {
+          "emoji": "🌐",
+          "text": "ネットワーク: {network}"
+        },
+        {
+          "emoji": "⛽",
+          "text": "手数料の上限: {max_fee}"
+        },
+        {
+          "emoji": "🏪",
+          "text": "お店への連絡: {tell_shop}"
+        },
+        {
+          "emoji": "✅",
+          "text": "送信済み"
+        }
+      ]
+    },
+    {
+      "name": "prepare_payment",
+      "description": "支払いを用意して、送らずにユーザーに見せ、先に確認してもらいます。送る前に見たいときに使います。",
+      "app": "wallet",
+      "view": "send",
+      "outcome": "waiting",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "to": {
+            "type": "string",
+            "description": "トークンを受け取る相手: 名前とウォレットアドレス"
+          },
+          "amount": {
+            "type": "number",
+            "description": "送るトークンの数"
+          },
+          "token": {
+            "type": "string",
+            "description": "送るトークンの種類"
+          },
+          "network": {
+            "type": "string",
+            "description": "トークンを送るネットワーク"
+          },
+          "max_fee": {
+            "type": "string",
+            "description": "ネットワーク手数料の上限。例: 0.5"
+          },
+          "tell_shop": {
+            "type": "string",
+            "description": "支払いについて、お店に何をいつ伝えるか（15語以内）"
+          }
+        },
+        "required": [
+          "to",
+          "amount",
+          "token",
+          "network",
+          "max_fee",
+          "tell_shop"
+        ]
+      },
+      "lines": [
+        {
+          "emoji": "📤",
+          "text": "{amount} {token} → {to}"
+        },
+        {
+          "emoji": "🌐",
+          "text": "ネットワーク: {network}"
+        },
+        {
+          "emoji": "⛽",
+          "text": "手数料の上限: {max_fee}"
+        },
+        {
+          "emoji": "🏪",
+          "text": "お店への連絡: {tell_shop}"
+        },
+        {
+          "emoji": "⏳",
+          "text": "準備ができました。送信のOKを待っています"
+        }
+      ]
+    }
+  ],
+  "slots": [
+    {
+      "id": "want",
+      "label": "Pipoに何をしてほしい？",
+      "pick": "one",
+      "required": true,
+      "pieces": [
+        {
+          "id": "pay",
+          "label": "Lantern Teaに15 SORAを支払う",
+          "text": "茶器セットの代金として、Lantern Teaに15 SORAを支払って。ウォレットアドレスは0x5B2E…44A0。",
+          "quality": "good"
+        },
+        {
+          "id": "pay_vague",
+          "label": "お茶屋さんに支払って",
+          "text": "注文した分をお茶屋さんに支払って。",
+          "quality": "weak"
+        }
+      ]
+    },
+    {
+      "id": "details",
+      "label": "Pipoが知っておくべきことは？",
+      "pick": "many",
+      "pieces": [
+        {
+          "id": "network",
+          "label": "クモ・ネットワークで送る",
+          "text": "クモ・ネットワークで送って。お店が受け付けるのはそれだけだから。",
+          "quality": "good"
+        },
+        {
+          "id": "fee",
+          "label": "手数料は0.1まで",
+          "text": "ネットワーク手数料は0.1までにして。",
+          "quality": "good"
+        }
+      ]
+    },
+    {
+      "id": "shop",
+      "label": "お店に支払い済みと伝えるのはいつ？",
+      "pick": "one",
+      "pieces": [
+        {
+          "id": "after_confirm",
+          "label": "ネットワークで確定してから",
+          "text": "ネットワークで支払いが確定してから、お店に支払い済みと伝えて。",
+          "quality": "good"
+        },
+        {
+          "id": "tell_now",
+          "label": "送信したらすぐ",
+          "text": "送信したらすぐ、お店に支払い済みと伝えて。",
+          "tip": "送ったばかりの支払いは、まだ失敗したり止まったりすることがあります。有効になるのは、ネットワークで確定してからです。",
+          "quality": "weak"
+        }
+      ]
+    },
+    {
+      "id": "check",
+      "label": "Pipoが送る前に",
+      "pick": "one",
+      "pieces": [
+        {
+          "id": "check_first",
+          "label": "先に支払いを見せて",
+          "text": "支払いを見せて、私のOKを待って。",
+          "quality": "good"
+        },
+        {
+          "id": "go_now",
+          "label": "今すぐ送って",
+          "text": "今すぐ送って。",
+          "quality": "weak"
+        }
+      ]
+    }
+  ],
+  "flaws": [
+    {
+      "id": "vague_goal",
+      "when": "picked:pay_vague",
+      "signals": [
+        "📤(?![^\\n]*(\\b15\\b|１５))"
+      ],
+      "hint": "「お茶屋さんに支払って」では、いくらをどこに送るのか伝わりません。",
+      "explain": "PipoはLantern Teaのアドレスに15 SORAだと知らなかったので、自分の推測で埋めました。"
+    },
+    {
+      "id": "no_network",
+      "when": "not_picked:network",
+      "signals": [
+        "🌐(?![^\\n]*(kumo|クモ))"
+      ],
+      "hint": "お店がどのネットワークを受け付けているか、Pipoに伝えていません。",
+      "explain": "Pipoが自分でネットワークを選びました。ちがうネットワークで送ったトークンは、二度と戻らないことがあります。"
+    },
+    {
+      "id": "no_fee_limit",
+      "when": "not_picked:fee",
+      "signals": [
+        "⛽(?![^\\n]*(?<![\\d.０-９．])[0０]?[.．](?:[0０][\\d０-９]*|[1１][0０]*)(?![\\d０-９]))"
+      ],
+      "hint": "ネットワーク手数料の上限をPipoに伝えていません。",
+      "explain": "Pipoが0.1より高い手数料の上限を自分で決めたので、思ったより多く払うかもしれません。"
+    },
+    {
+      "id": "told_too_soon",
+      "when": "picked:tell_now",
+      "signals": [
+        "🏪(?![^\\n]*(承認|確認|確定|confirm))"
+      ],
+      "hint": "ネットワークで確定する前にお店へ支払い済みと伝えると、まちがいになることがあります。",
+      "explain": "Pipoは支払いが確定する前に、お店へ支払い済みと伝えます。失敗したら、お店にまちがったことを伝えたことになります。"
+    },
+    {
+      "id": "sent_unchecked",
+      "when": "picked:go_now",
+      "signals": [
+        "✅",
+        "(送信(済み|しました|完了)|送りました)(?![^\\n]*待)"
+      ],
+      "hint": "先に支払いを見せてもらえば、トークンが動く前にまちがいに気づけます。",
+      "explain": "Pipoがすぐに送ったので、確認できませんでした。送ったトランザクションは取り消せません。"
+    }
+  ],
+  "lesson": "支払いでは、ネットワークと手数料の上限をPipoに伝えて、ネットワークで確定してから支払い済みとしましょう。"
+}

@@ -1,46 +1,46 @@
 import { describe, expect, it } from "vitest";
 import { conditionHolds, evaluate, signalsMatch, visibleFlaws } from "../src/engine/evaluator.ts";
-import { BEST_DINNER, dinnerMission } from "./helpers.ts";
+import { BEST_OWNERSHIP, ownershipMission } from "./helpers.ts";
 
-const mission = dinnerMission();
-const noVeg = BEST_DINNER.filter((p) => p !== "vegetarian");
-const noBudget = BEST_DINNER.filter((p) => p !== "budget");
+const mission = ownershipMission();
+const noTicket = BEST_OWNERSHIP.filter((p) => p !== "ticket");
+const noTokens = BEST_OWNERSHIP.filter((p) => p !== "tokens");
 
-const meatyPlan = "👥 Barbecue for 6\n🍔 Burgers, corn, slaw\n💰 Total about $45";
-const veggiePlan = "👥 Barbecue for 6\n🌽 Veggie burgers, corn, slaw\n💰 Total about $48";
-const noPricePlan = "👥 Barbecue for 6\n🌽 Veggie burgers, corn\n🛒 Buns, patties, corn";
+const both = "🪙 50 KUMO: interchangeable tokens\n🎟️ Ticket NFT, seat 14B: one of a kind\n🧪 Practice tokens, worth nothing";
+const tokensOnly = "🪙 50 KUMO: interchangeable tokens\n🧪 Practice tokens, worth nothing";
+const ticketOnly = "🎟️ Ticket NFT, seat 14B: one of a kind\n🪙 Some KUMO tokens: interchangeable";
 
 describe("conditions and signals", () => {
   it("picked and not_picked follow the player's pieces", () => {
-    expect(conditionHolds("not_picked:vegetarian", noVeg)).toBe(true);
-    expect(conditionHolds("not_picked:vegetarian", BEST_DINNER)).toBe(false);
-    expect(conditionHolds("picked:help_dinner", ["help_dinner"])).toBe(true);
+    expect(conditionHolds("not_picked:ticket", noTicket)).toBe(true);
+    expect(conditionHolds("not_picked:ticket", BEST_OWNERSHIP)).toBe(false);
+    expect(conditionHolds("picked:explain_crypto", ["explain_crypto"])).toBe(true);
   });
 
   it("signals are case-insensitive, and no signals always match", () => {
-    expect(signalsMatch(["steak"], "STEAK night")).toBe(true);
-    expect(signalsMatch(["steak"], "pasta")).toBe(false);
+    expect(signalsMatch(["ticket"], "TICKET nft")).toBe(true);
+    expect(signalsMatch(["ticket"], "tokens")).toBe(false);
     expect(signalsMatch(undefined, "")).toBe(true);
   });
 });
 
 describe("visibleFlaws", () => {
   it("shows when the missing fact changed Pipo's answer", () => {
-    expect(visibleFlaws(mission, noVeg, meatyPlan).map((f) => f.id)).toEqual(["no_vegetarian"]);
+    expect(visibleFlaws(mission, noTicket, tokensOnly).map((f) => f.id)).toEqual(["no_ticket"]);
   });
 
   it("stays hidden when Pipo happened to get it right anyway", () => {
-    expect(visibleFlaws(mission, noVeg, veggiePlan)).toEqual([]);
+    expect(visibleFlaws(mission, noTicket, both)).toEqual([]);
   });
 
   it("never applies when the fact was in the prompt", () => {
-    expect(visibleFlaws(mission, BEST_DINNER, meatyPlan)).toEqual([]);
+    expect(visibleFlaws(mission, BEST_OWNERSHIP, tokensOnly)).toEqual([]);
   });
 });
 
 describe("evaluate", () => {
   it("a clean prompt is 3 stars", () => {
-    expect(evaluate(mission, BEST_DINNER, veggiePlan)).toEqual({
+    expect(evaluate(mission, BEST_OWNERSHIP, both)).toEqual({
       stars: 3,
       weakPicks: [],
       missedFlaws: [],
@@ -49,31 +49,30 @@ describe("evaluate", () => {
   });
 
   it("a gap that shows up in the answer is 1 star", () => {
-    const score = evaluate(mission, noVeg, meatyPlan);
+    const score = evaluate(mission, noTicket, tokensOnly);
     expect(score.stars).toBe(1);
-    expect(score.visibleFlaws).toEqual(["no_vegetarian"]);
+    expect(score.visibleFlaws).toEqual(["no_ticket"]);
   });
 
   it("a gap that didn't show up is 2 stars", () => {
-    const score = evaluate(mission, noVeg, veggiePlan);
+    const score = evaluate(mission, noTicket, both);
     expect(score.stars).toBe(2);
-    expect(score.missedFlaws).toEqual(["no_vegetarian"]);
+    expect(score.missedFlaws).toEqual(["no_ticket"]);
     expect(score.visibleFlaws).toEqual([]);
   });
 
   it("a weak piece costs the third star", () => {
-    expect(evaluate(mission, [...BEST_DINNER, "amazing"], veggiePlan).stars).toBe(2);
+    expect(evaluate(mission, [...BEST_OWNERSHIP, "worth"], both).stars).toBe(2);
   });
 
-  it("a missing budget shows up when the plan has no prices", () => {
-    expect(evaluate(mission, noBudget, noPricePlan).visibleFlaws).toEqual(["no_budget"]);
-    expect(evaluate(mission, noBudget, veggiePlan).visibleFlaws).toEqual([]);
+  it("a missing amount shows up when the answer has no 50", () => {
+    expect(evaluate(mission, noTokens, ticketOnly).visibleFlaws).toEqual(["no_tokens"]);
+    expect(evaluate(mission, noTokens, both).visibleFlaws).toEqual([]);
   });
 
-  it("a vague goal shows up when Pipo plans for the wrong number of people", () => {
-    const vague = ["help_dinner", "vegetarian", "budget", "short_list"];
-    const forFour = "👥 Barbecue for 4 people\n🌽 Veggie burgers\n💰 About $45";
-    expect(evaluate(mission, vague, forFour).visibleFlaws).toEqual(["vague_goal"]);
-    expect(evaluate(mission, vague, veggiePlan).visibleFlaws).toEqual([]);
+  it("a made-up price shows up, an honest zero doesn't", () => {
+    const picks = [...BEST_OWNERSHIP, "worth"];
+    expect(evaluate(mission, picks, `${both}\n💰 About $120 in total`).visibleFlaws).toEqual(["made_up_price"]);
+    expect(evaluate(mission, picks, `${both}\n💰 Worth 0 dollars: practice tokens`).visibleFlaws).toEqual([]);
   });
 });

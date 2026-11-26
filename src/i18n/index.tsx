@@ -19,7 +19,7 @@ export const LANGS: readonly { id: Lang; short: string; name: string }[] = [
 
 const isLang = (value: unknown): value is Lang => LANGS.some((l) => l.id === value);
 
-const KEY = "pipodojo.lang";
+const KEY = "pipochain.lang";
 
 export function initialLang(): Lang {
   try {

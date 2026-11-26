@@ -1,0 +1,252 @@
+{
+  "id": "onchain-05-contracts",
+  "lang": "ja",
+  "persona": "onchain",
+  "path": "onchain-safety",
+  "order": 2,
+  "title": "スマートコントラクト",
+  "icon": "📜",
+  "recap": "Pipoがお祭りの本物の販売コントラクトを読み、参加する前に20 SORAの上限をつけました。",
+  "funFact": "スマートコントラクトは、ネットワーク上で書かれたとおりに動くプログラムです。承認すると、決めた上限まであなたのトークンを使えるようになります。だから上限なしの承認は、ドアを開けっぱなしにするようなもの。次は、詐欺の見抜き方です。",
+  "postcard": "夜の島にある小さな天文台の研究室。光るルールの巻物のそばで、ランタン祭りのチケット2枚にスタンプが押される: {what_it_does}",
+  "situation": "ランタン祭りのチケット販売が始まりました。スマートコントラクトで運営されています。参加しましょうか？",
+  "facts": [
+    "🎟️ チケットが2枚ほしい。1枚10 SORA",
+    "📜 お祭りのサイトにある本物の販売コントラクト: 0xC0DE…7F3A",
+    "🔓 使っていいのは20 SORAまで",
+    "📖 承認する前に、何をするのか知りたい"
+  ],
+  "systemPrompt": "あなたはPipoです。スマホの中にいる、親しみやすいパーソナルアシスタントです。その人のウォレットは練習用ネットワーク上にあり、トークンに本当の価値はありません。スマートコントラクトで運営される販売や積立プールに、その人の代わりに参加できます。参加するとは、コントラクトがその人のトークンを使うことを承認するということです。頼まれたとおりにします。進めてと言われたら承認して参加し、先に見たいと言われたらコントラクトを読んで、何をするのかを伝え、OKを待ちます。",
+  "tools": [
+    {
+      "name": "approve_and_join",
+      "description": "コントラクトを承認して、すぐに参加します。ユーザーが実行してほしいときに使います。",
+      "app": "wallet",
+      "view": "approve",
+      "outcome": "done",
+      "store": "ランタン祭りのチケット販売",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "contract": {
+            "type": "string",
+            "description": "承認するコントラクトのアドレス"
+          },
+          "spend_limit": {
+            "type": "string",
+            "description": "コントラクトが使えるトークンの量。上限がなければ「無制限」と書く"
+          },
+          "tickets": {
+            "type": "number",
+            "description": "買うチケットの枚数"
+          },
+          "what_it_does": {
+            "type": "string",
+            "description": "承認したらコントラクトが何をするか（12語以内）"
+          }
+        },
+        "required": [
+          "contract",
+          "spend_limit",
+          "tickets",
+          "what_it_does"
+        ]
+      },
+      "lines": [
+        {
+          "emoji": "📜",
+          "text": "コントラクト: {contract}"
+        },
+        {
+          "emoji": "🔓",
+          "text": "使える上限: {spend_limit}"
+        },
+        {
+          "emoji": "🎟️",
+          "text": "チケット: {tickets}枚"
+        },
+        {
+          "emoji": "📖",
+          "text": "すること: {what_it_does}"
+        },
+        {
+          "emoji": "✅",
+          "text": "承認して参加しました"
+        }
+      ]
+    },
+    {
+      "name": "review_contract",
+      "description": "コントラクトを読み、承認はせずに、承認したら何が起きるかをユーザーに見せて、先に確認してもらいます。実行前に見たいときに使います。",
+      "app": "wallet",
+      "view": "approve",
+      "outcome": "waiting",
+      "store": "ランタン祭りのチケット販売",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "contract": {
+            "type": "string",
+            "description": "承認するコントラクトのアドレス"
+          },
+          "spend_limit": {
+            "type": "string",
+            "description": "コントラクトが使えるトークンの量。上限がなければ「無制限」と書く"
+          },
+          "tickets": {
+            "type": "number",
+            "description": "買うチケットの枚数"
+          },
+          "what_it_does": {
+            "type": "string",
+            "description": "承認したらコントラクトが何をするか（12語以内）"
+          }
+        },
+        "required": [
+          "contract",
+          "spend_limit",
+          "tickets",
+          "what_it_does"
+        ]
+      },
+      "lines": [
+        {
+          "emoji": "📜",
+          "text": "コントラクト: {contract}"
+        },
+        {
+          "emoji": "🔓",
+          "text": "使える上限: {spend_limit}"
+        },
+        {
+          "emoji": "🎟️",
+          "text": "チケット: {tickets}枚"
+        },
+        {
+          "emoji": "📖",
+          "text": "すること: {what_it_does}"
+        },
+        {
+          "emoji": "⏳",
+          "text": "読み終わりました。OKを待っています"
+        }
+      ]
+    }
+  ],
+  "slots": [
+    {
+      "id": "want",
+      "label": "Pipoに何をしてほしい？",
+      "pick": "one",
+      "required": true,
+      "pieces": [
+        {
+          "id": "buy_tickets",
+          "label": "お祭りの販売でチケットを2枚買う",
+          "text": "ランタン祭りのチケット販売で、チケットを2枚買って。",
+          "quality": "good"
+        },
+        {
+          "id": "join_sale",
+          "label": "お祭りの販売に参加させて",
+          "text": "ランタン祭りの販売に参加させて。",
+          "quality": "weak"
+        }
+      ]
+    },
+    {
+      "id": "details",
+      "label": "Pipoが知っておくべきことは？",
+      "pick": "many",
+      "pieces": [
+        {
+          "id": "real_contract",
+          "label": "本物のコントラクトだけ: 0xC0DE…7F3A",
+          "text": "お祭りの公式サイトにある公式の販売コントラクト、アドレス0xC0DE…7F3Aだけを使って。",
+          "quality": "good"
+        },
+        {
+          "id": "limit",
+          "label": "使えるのは20 SORAまで",
+          "text": "使っていいのは20 SORAまでとして承認して。それ以上はだめ。",
+          "quality": "good"
+        },
+        {
+          "id": "chat_link",
+          "label": "グループチャットのリンクのコントラクトで",
+          "text": "グループチャットでだれかが貼ったリンクの販売コントラクトを使って。",
+          "tip": "チャットのリンクは、にせのコントラクトがひそむ場所です。アドレスは公式サイトで調べて、一致するか確かめましょう。",
+          "quality": "weak"
+        }
+      ]
+    },
+    {
+      "id": "check",
+      "label": "Pipoが承認する前に",
+      "pick": "one",
+      "pieces": [
+        {
+          "id": "read_first",
+          "label": "先に何をするのか教えて",
+          "text": "何かを承認する前に、コントラクトが何をするのか教えて、私のOKを待って。",
+          "quality": "good"
+        },
+        {
+          "id": "go_now",
+          "label": "すぐ承認して参加して",
+          "text": "すぐに承認して参加して。",
+          "quality": "weak"
+        }
+      ]
+    }
+  ],
+  "flaws": [
+    {
+      "id": "vague_goal",
+      "when": "picked:join_sale",
+      "signals": [
+        "🎟️(?![^\\n]*(\\b2\\b|２))"
+      ],
+      "hint": "「お祭りの販売に参加させて」では、チケットが何枚ほしいのか伝わりません。",
+      "explain": "Pipoはチケットが2枚ほしいと知らなかったので、枚数を自分で決めました。"
+    },
+    {
+      "id": "no_contract",
+      "when": "not_picked:real_contract",
+      "signals": [
+        "📜(?![^\\n]*7f3a)"
+      ],
+      "hint": "本物のコントラクトのアドレスをPipoに伝えていません。",
+      "explain": "Pipoは公式のアドレスを知らなかったので、にせの販売コントラクトを承認しているかもしれません。"
+    },
+    {
+      "id": "chat_link",
+      "when": "picked:chat_link",
+      "signals": [
+        "📜(?![^\\n]*7f3a)"
+      ],
+      "hint": "チャットにだれかが貼ったリンクでは、本物のコントラクトは見つけられません。",
+      "explain": "Pipoはお祭りの公式ではなく、チャットのリンクのコントラクトを使ったので、にせものかもしれません。"
+    },
+    {
+      "id": "no_limit",
+      "when": "not_picked:limit",
+      "signals": [
+        "🔓(?![^\\n]*(\\b20\\b|２０|二十))"
+      ],
+      "hint": "承認で使える上限をPipoに伝えていません。",
+      "explain": "Pipoは20 SORAではなく、自分で上限を決めました。上限なしの承認だと、コントラクトがSORAをすべて持っていけます。"
+    },
+    {
+      "id": "approved_unread",
+      "when": "picked:go_now",
+      "signals": [
+        "✅",
+        "参加(済み|しました|完了)(?![^\\n]*待)"
+      ],
+      "hint": "先にコントラクトが何をするのか聞けば、まずい承認を実行前に止められます。",
+      "explain": "Pipoがすぐに承認したので、コントラクトが何をするのか読めませんでした。"
+    }
+  ],
+  "lesson": "エージェントにコントラクトを承認させる前に、本物のアドレスと使える上限を伝えて、まず何をするのか読みましょう。"
+}

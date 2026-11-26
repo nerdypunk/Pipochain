@@ -7,16 +7,16 @@ function req(url: string, headers: Record<string, string> = {}) {
 
 describe("fromOurPage", () => {
   it("allows the site's own page and localhost dev", () => {
-    expect(fromOurPage(req("https://pipodojo.pages.dev/api/chat", { origin: "https://pipodojo.pages.dev" }))).toBe(true);
-    expect(fromOurPage(req("https://abc123.pipodojo.pages.dev/api/chat", { origin: "https://abc123.pipodojo.pages.dev" }))).toBe(true);
+    expect(fromOurPage(req("https://pipochain.pages.dev/api/chat", { origin: "https://pipochain.pages.dev" }))).toBe(true);
+    expect(fromOurPage(req("https://abc123.pipochain.pages.dev/api/chat", { origin: "https://abc123.pipochain.pages.dev" }))).toBe(true);
     expect(fromOurPage(req("http://127.0.0.1:8788/api/chat", { origin: "http://localhost:5173" }))).toBe(true);
   });
 
   it("refuses other sites, a missing origin and localhost pretending on the live site", () => {
-    expect(fromOurPage(req("https://pipodojo.pages.dev/api/chat", { origin: "https://evil.example" }))).toBe(false);
-    expect(fromOurPage(req("https://pipodojo.pages.dev/api/chat"))).toBe(false);
-    expect(fromOurPage(req("https://pipodojo.pages.dev/api/chat", { origin: "http://localhost:5173" }))).toBe(false);
-    expect(fromOurPage(req("https://pipodojo.pages.dev/api/chat", { origin: "null" }))).toBe(false);
+    expect(fromOurPage(req("https://pipochain.pages.dev/api/chat", { origin: "https://evil.example" }))).toBe(false);
+    expect(fromOurPage(req("https://pipochain.pages.dev/api/chat"))).toBe(false);
+    expect(fromOurPage(req("https://pipochain.pages.dev/api/chat", { origin: "http://localhost:5173" }))).toBe(false);
+    expect(fromOurPage(req("https://pipochain.pages.dev/api/chat", { origin: "null" }))).toBe(false);
   });
 });
 
@@ -36,7 +36,7 @@ describe("createLimiter", () => {
 });
 
 describe("guard", () => {
-  const site = "https://pipodojo.pages.dev";
+  const site = "https://pipochain.pages.dev";
   const call = (path: string, ip = "1.2.3.4", origin = site) =>
     req(`${site}${path}`, { origin, "cf-connecting-ip": ip });
 

@@ -1,32 +1,64 @@
-// The On-chain Dojo island (grown-ups only): a separate place, reached by the ferry from the night
-// city. Each landmark opens a lesson; the dojo opens the island's paths; the dock sails back. The
-// lessons run on a practice network: no wallet, no tokens and no real money, ever.
+// The On-chain Dojo island: Pipochain's home. A 3D island where each landmark opens a lesson and
+// the dojo opens every path. The buttons along the bottom do the same as clicking the island, for
+// keyboards and screen readers, and stand in for it if a browser can't draw 3D. The lessons run on
+// a practice network, and the screen says so at all times: no wallet, no tokens, no real money.
 import { lazy, Suspense, useCallback, useEffect, useMemo, useState } from "react";
 import { missionsIn } from "../../app/missions.ts";
 import { hover, play } from "../../app/sound.ts";
+import { pathsOf } from "../../game/paths.ts";
 import { ISLAND_PLACES, type PlaceId } from "../../game/townLayout.ts";
 import type { PipoLook } from "../../game/pipoLook.ts";
 import { useLang } from "../../i18n/index.tsx";
+import { useGoHome } from "../HomeLink.tsx";
 import { LangSwitch } from "../LangSwitch.tsx";
 import { Pipo } from "../Pipo.tsx";
 import { SoundButton } from "../SoundButton.tsx";
+import { PhoneTabBar } from "./PhoneTabBar.tsx";
 import type { PlaceTag } from "./TownCanvas.tsx";
 
-const TownCanvas = lazy(() => import("./TownCanvas.tsx"));
+const REPO_URL = "https://github.com/nerdypunk/Pipochain";
+const SITE_URL = "https://nerdypunk.dev";
 
-/** The path the island's landmarks belong to; each landmark is one of its lessons, in order. */
-export const ISLAND_PATH = "onchain-basics";
-const LESSON_AT: Partial<Record<PlaceId, number>> = { shrine: 0, pagoda: 1, market: 2 };
+const loadCanvas = () => import("./TownCanvas.tsx");
+const TownCanvas = lazy(loadCanvas);
+
+/** Starts downloading the 3D island early (e.g. while the player picks a look), so it opens at once. */
+export function preloadIsland() {
+  void loadCanvas().catch(() => {});
+}
+
+/** Which lesson each landmark opens: its path and its place in that path (0-based). */
+export const LESSON_AT: Partial<Record<PlaceId, { path: string; index: number }>> = {
+  shrine: { path: "onchain-basics", index: 0 },
+  pagoda: { path: "onchain-basics", index: 1 },
+  market: { path: "onchain-basics", index: 2 },
+  post: { path: "onchain-safety", index: 0 },
+  lab: { path: "onchain-safety", index: 1 },
+  lighthouse: { path: "onchain-safety", index: 2 },
+};
+
+const EMOJI: Record<PlaceId, string> = {
+  dojo: "⛩️",
+  shrine: "👛",
+  pagoda: "🏯",
+  market: "🎏",
+  post: "📮",
+  lab: "📜",
+  lighthouse: "🗼",
+};
 
 interface Props {
   look: PipoLook;
+  /** Best stars per lesson id this visit. */
   stars: Readonly<Record<string, number>>;
-  /** Start one of the island path's lessons (0-based). */
-  onLesson: (index: number) => void;
-  /** The island's path cards (the dojo, and the lab's lessons still to come). */
+  /** Days in a row (0 if the streak has lapsed). */
+  streak: number;
+  /** Start a lesson: its path, and its place in that path (0-based). */
+  onLesson: (path: string, index: number) => void;
+  /** Every path, as cards (the dojo). */
   onPaths: () => void;
-  /** Sail back to the night city. */
-  onBack: () => void;
+  /** Change how your Pipo looks. */
+  onGarage: () => void;
 }
 
 function canDraw3D(): boolean {
@@ -38,60 +70,64 @@ function canDraw3D(): boolean {
   }
 }
 
-export function Island({ look, stars, onLesson, onPaths, onBack }: Props) {
+export function Island({ look, stars, streak, onLesson, onPaths, onGarage }: Props) {
   const { lang, t } = useLang();
+  const goHome = useGoHome();
   const [hovered, setHovered] = useState<PlaceId | null>(null);
   const [selected, setSelected] = useState<PlaceId | null>(null);
   const [has3D] = useState(canDraw3D);
   const [still] = useState(() => window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  // The 3D landmarks set a pointer cursor on hover; never leave it behind.
   useEffect(() => () => void (document.body.style.cursor = ""), []);
-  const lessons = useMemo(() => missionsIn(lang).filter((m) => m.path === ISLAND_PATH), [lang]);
+  const lessons = useMemo(() => missionsIn(lang), [lang]);
+  const total = Object.values(stars).reduce((sum, s) => sum + s, 0);
   const earned = lessons.reduce((sum, m) => sum + (stars[m.id] ?? 0), 0);
+  // Whole paths finished (for the phone's progress card).
+  const pathsDone = pathsOf("onchain", lang).filter((path) => {
+    const inPath = lessons.filter((m) => m.path === path.id);
+    return inPath.length > 0 && inPath.every((m) => (stars[m.id] ?? 0) > 0);
+  }).length;
 
-  const names: Record<string, { emoji: string; name: string }> = {
-    dojo: { emoji: "⛩️", name: t.island.dojo },
-    shrine: { emoji: "👛", name: t.island.shrine },
-    pagoda: { emoji: "🏯", name: t.island.pagoda },
-    market: { emoji: "🎏", name: t.island.market },
-    lab: { emoji: "🔭", name: t.island.lab },
-    dock: { emoji: "⛵", name: t.island.dock },
+  const names: Record<PlaceId, string> = {
+    dojo: t.island.dojo,
+    shrine: t.island.shrine,
+    pagoda: t.island.pagoda,
+    market: t.island.market,
+    post: t.island.post,
+    lab: t.island.lab,
+    lighthouse: t.island.lighthouse,
+  };
+  const lessonAt = (id: PlaceId) => {
+    const at = LESSON_AT[id];
+    if (!at) return undefined;
+    const lesson = lessons.filter((m) => m.path === at.path)[at.index];
+    return lesson && { ...at, lesson };
   };
 
   const tags = useMemo(() => {
     const result = {} as Record<PlaceId, PlaceTag>;
     for (const place of ISLAND_PLACES) {
-      const { emoji, name } = names[place.id]!;
-      const index = LESSON_AT[place.id];
-      const lesson = index === undefined ? undefined : lessons[index];
-      const sub =
-        place.id === "dojo"
-          ? t.island.dojoSub
-          : place.id === "lab"
-            ? t.island.labSub
-            : place.id === "dock"
-              ? t.island.dockSub
-              : lesson
-                ? t.island.lessonSub(index! + 1, lesson.title)
-                : "";
+      const at = lessonAt(place.id);
+      const sub = place.id === "dojo" ? t.island.dojoSub : at ? t.island.lessonSub(at.lesson.title) : t.island.soon;
       const progress =
         place.id === "dojo" && lessons.length
           ? `★ ${earned}/${lessons.length * 3}`
-          : lesson && stars[lesson.id]
-            ? "★".repeat(stars[lesson.id]!)
+          : at && stars[at.lesson.id]
+            ? "★".repeat(stars[at.lesson.id]!)
             : undefined;
-      result[place.id] = { title: `${emoji} ${name}`, sub, open: true, visit: t.town.visit, ...(progress ? { progress } : {}) };
+      result[place.id] = { title: `${EMOJI[place.id]} ${names[place.id]}`, sub, open: true, visit: t.island.visit, ...(progress ? { progress } : {}) };
     }
     return result;
-    // names follow t
+    // names and lessonAt follow lang
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [lang, lessons, stars, earned]);
 
   const go = (id: PlaceId) => {
-    if (id === "dock") return onBack();
-    const index = LESSON_AT[id];
-    if (index !== undefined && lessons[index]) onLesson(index);
+    const at = lessonAt(id);
+    if (at) onLesson(at.path, at.index);
     else onPaths();
   };
+  // Clicking flies the camera in; the screen moves on once it lands.
   const select = (id: PlaceId) => {
     if (selected) return;
     play("fly");
@@ -104,6 +140,7 @@ export function Island({ look, stars, onLesson, onPaths, onBack }: Props) {
     // go only changes with the screen
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [selected]);
+  // A soft chime when the mouse moves onto a landmark, a different note for each.
   const hoverPlace = (id: PlaceId | null) => {
     if (id && id !== hovered) hover(ISLAND_PLACES.findIndex((p) => p.id === id));
     setHovered(id);
@@ -121,18 +158,7 @@ export function Island({ look, stars, onLesson, onPaths, onBack }: Props) {
           }
         >
           <div className="absolute inset-0">
-            <TownCanvas
-              look={look}
-              tags={tags}
-              hovered={hovered}
-              onHover={hoverPlace}
-              soonLabel={t.town.moreIslands}
-              selected={selected}
-              onSelect={select}
-              onArrive={arrive}
-              still={still}
-              onchain
-            />
+            <TownCanvas look={look} tags={tags} hovered={hovered} onHover={hoverPlace} selected={selected} onSelect={select} onArrive={arrive} still={still} />
           </div>
         </Suspense>
       ) : (
@@ -141,38 +167,74 @@ export function Island({ look, stars, onLesson, onPaths, onBack }: Props) {
         </div>
       )}
 
+      {/* Top: the way home and the title, then (wider screens) streak, stars, garage, language and sound */}
       <header className="pointer-events-none absolute inset-x-0 top-0 z-[45] flex items-start justify-between gap-2 p-3 md:gap-3 md:p-6">
-        <div className="pointer-events-none flex min-w-0 flex-col items-start gap-2" data-town-header>
-          <button
-            type="button"
-            onClick={() => {
-              play("tap");
-              onBack();
-            }}
-            className="pointer-events-auto flex items-center gap-1.5 rounded-xl border-b-4 border-brand-800 bg-brand-600 py-1 pr-3 pl-2 text-sm font-black whitespace-nowrap text-white shadow-[0_8px_18px_-8px_rgb(45_36_112/0.6)] transition hover:bg-brand-700 active:translate-y-0.5 active:border-b-2 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-brand-500 motion-reduce:transition-none md:py-1.5 md:text-base"
-          >
-            <span aria-hidden="true" className="text-lg leading-none">
-              ‹
-            </span>
-            ⛵ {t.island.back}
-          </button>
+        <div data-town-header className="pointer-events-none flex min-w-0 flex-col items-start gap-2">
+          {goHome && (
+            <button
+              type="button"
+              onClick={() => {
+                play("tap");
+                goHome();
+              }}
+              className="pointer-events-auto flex items-center gap-1.5 rounded-xl border-b-4 border-brand-800 bg-brand-600 py-1 pr-3 pl-2 text-sm font-black whitespace-nowrap text-white shadow-[0_8px_18px_-8px_rgb(45_36_112/0.6)] transition hover:bg-brand-700 active:translate-y-0.5 active:border-b-2 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-brand-500 motion-reduce:transition-none md:py-1.5 md:text-base"
+            >
+              <span aria-hidden="true" className="text-lg leading-none">
+                ‹
+              </span>
+              {t.island.backHome}
+            </button>
+          )}
           <div className="glass pointer-events-auto max-w-sm min-w-0 rounded-2xl px-3 py-2 md:px-4 md:py-2.5">
             <h1 className="text-lg leading-tight font-black text-ink md:text-2xl">⛩️ {t.island.title}</h1>
             <p className="hidden text-sm font-semibold text-gray-600 sm:block">{t.island.hint}</p>
           </div>
         </div>
-        <div className="pointer-events-auto flex shrink-0 flex-row items-center gap-2">
+        {/* From sm up, one row of buttons. Phones have the tab bar along the bottom instead (PhoneTabBar). */}
+        <div data-town-buttons className="pointer-events-auto flex shrink-0 flex-row items-center gap-2 max-sm:hidden">
+          <span className="chip flex items-center gap-1 rounded-full px-3 py-2 text-sm font-black" title={t.island.streakTitle}>
+            <span aria-hidden="true">🔥</span>
+            {streak} <span className="sr-only">{t.island.streak}</span>
+          </span>
+          <span className="chip flex items-center gap-1.5 rounded-full px-3 py-2 text-sm font-black">
+            <span className="text-amber-300" aria-hidden="true">
+              ★
+            </span>
+            {total} <span className="sr-only">{t.island.stars}</span>
+          </span>
+          <button
+            type="button"
+            onClick={() => {
+              play("tap");
+              onGarage();
+            }}
+            className="chip flex items-center gap-1.5 rounded-full px-3 py-2 text-sm font-extrabold transition hover:bg-brand-700 active:translate-y-px focus-visible:outline-3 focus-visible:outline-white md:px-4"
+            aria-label={t.island.garage}
+          >
+            <span aria-hidden="true">🔧</span>
+            <span className="hidden sm:inline">{t.island.garage}</span>
+          </button>
           <LangSwitch />
           <SoundButton />
         </div>
       </header>
 
-      <nav className="absolute inset-x-0 bottom-0 z-[45] flex flex-col items-center gap-2 p-3 md:p-6" aria-label={t.island.places}>
-        <div className="pointer-events-none absolute inset-x-0 -top-10 bottom-0 -z-10 bg-gradient-to-t from-[#0b0a24] via-[#0b0a24]/80 to-transparent" aria-hidden="true" />
-        <div className="grid w-full max-w-sm grid-cols-2 gap-2 max-sm:gap-1.5 sm:flex sm:w-auto sm:max-w-none sm:flex-wrap sm:justify-center">
+      <PhoneTabBar streak={streak} stars={total} pathsDone={pathsDone} onGarage={onGarage} />
+
+      {/* Bottom: the same landmarks as buttons, the practice-network notice, and who powers Pipo.
+          On phones they sit just above the tab bar. */}
+      <nav
+        className="absolute inset-x-0 bottom-0 z-[45] flex flex-col items-center gap-2 p-3 max-sm:bottom-[calc(4rem+env(safe-area-inset-bottom))] max-sm:gap-1.5 max-sm:pb-2 md:p-6"
+        aria-label={t.island.places}
+      >
+        {/* A soft fade behind the buttons, rising from the screen's bottom edge to just above them. */}
+        <div
+          className="pointer-events-none absolute inset-x-0 -top-10 bottom-0 -z-10 bg-gradient-to-t from-[#0b0a24] via-[#0b0a24]/80 to-transparent max-sm:-bottom-[calc(4rem+env(safe-area-inset-bottom))]"
+          aria-hidden="true"
+        />
+        <div className="grid w-full max-w-sm grid-cols-2 gap-2 max-sm:gap-1.5 sm:flex sm:w-auto sm:max-w-3xl sm:flex-wrap sm:justify-center">
           {ISLAND_PLACES.map((place) => {
             const on = hovered === place.id;
-            const { emoji, name } = names[place.id]!;
             return (
               <button
                 key={place.id}
@@ -182,7 +244,7 @@ export function Island({ look, stars, onLesson, onPaths, onBack }: Props) {
                 onMouseLeave={() => !selected && setHovered(null)}
                 onFocus={() => !selected && setHovered(place.id)}
                 onBlur={() => !selected && setHovered(null)}
-                className={`flex min-h-13 min-w-0 items-center gap-2 rounded-2xl border-b-4 py-2 pr-2.5 pl-2 text-left text-sm leading-tight font-extrabold shadow-[0_10px_24px_-12px_rgb(45_36_112/0.55)] transition-[background-color,color,border-color,transform] duration-150 active:translate-y-0.5 active:border-b-2 max-sm:min-h-10 max-sm:gap-1.5 max-sm:rounded-xl max-sm:border-b-[3px] max-sm:py-1 max-sm:text-[13px] motion-reduce:transition-none sm:pr-3.5 ${
+                className={`${place.id === "dojo" ? "max-sm:col-span-2" : ""} flex min-h-13 min-w-0 items-center gap-2 rounded-2xl border-b-4 py-2 pr-2.5 pl-2 text-left text-sm leading-tight font-extrabold shadow-[0_10px_24px_-12px_rgb(45_36_112/0.55)] transition-[background-color,color,border-color,transform] duration-150 active:translate-y-0.5 active:border-b-2 max-sm:min-h-10 max-sm:gap-1.5 max-sm:rounded-xl max-sm:border-b-[3px] max-sm:py-1 max-sm:text-[13px] motion-reduce:transition-none sm:pr-3.5 ${
                   on ? "border-brand-800 bg-brand-600 text-white" : "border-brand-200 bg-white text-ink"
                 }`}
               >
@@ -190,9 +252,14 @@ export function Island({ look, stars, onLesson, onPaths, onBack }: Props) {
                   className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl text-xl max-sm:h-7 max-sm:w-7 max-sm:rounded-lg max-sm:text-base ${on ? "bg-white/20" : "bg-brand-50"}`}
                   aria-hidden="true"
                 >
-                  {emoji}
+                  {EMOJI[place.id]}
                 </span>
-                <span className="min-w-0 flex-1">{name}</span>
+                <span className="min-w-0 flex-1">{names[place.id]}</span>
+                {tags[place.id].progress && place.id !== "dojo" && (
+                  <span className={`text-xs ${on ? "text-amber-200" : "text-amber-500"}`} aria-label={t.common.starsOf(tags[place.id].progress!.length)}>
+                    {tags[place.id].progress}
+                  </span>
+                )}
                 <span className={`text-lg leading-none max-sm:text-base ${on ? "text-white/80" : "text-brand-400"}`} aria-hidden="true">
                   ›
                 </span>
@@ -201,9 +268,48 @@ export function Island({ look, stars, onLesson, onPaths, onBack }: Props) {
           })}
         </div>
         {/* Always on screen: what this island is, and what it never asks for. */}
-        <p className="rounded-2xl bg-white/85 px-3.5 py-1.5 text-center text-xs font-extrabold text-brand-800 ring-1 ring-white sm:rounded-full">
-          🧪 {t.island.practice}
+        <p className="rounded-2xl bg-cyan-50 px-3.5 py-1.5 text-center text-xs font-extrabold text-cyan-900 ring-1 ring-cyan-200 max-sm:py-1 max-sm:text-[11px] sm:rounded-full">
+          🧪 {t.common.practice}
         </p>
+        <div className="flex flex-col items-center gap-1 rounded-2xl bg-white/85 px-3.5 py-2 text-xs font-extrabold text-brand-800 ring-1 ring-white max-sm:hidden sm:flex-row sm:gap-2 sm:rounded-full sm:py-1">
+          <p className="inline-flex items-center gap-1.5">
+            <span className="w-4 text-center" aria-hidden="true">
+              ⚡
+            </span>
+            {t.common.poweredBy}
+          </p>
+          <span className="hidden text-brand-300 sm:inline" aria-hidden="true">
+            ·
+          </span>
+          <p className="inline-flex items-center gap-1.5">
+            <span className="w-4 text-center" aria-hidden="true">
+              💻
+            </span>
+            {t.common.openSourceAuthorFirst ? (
+              // Japanese puts the maker first, with no spaces.
+              <span>
+                <a href={SITE_URL} target="_blank" rel="noopener noreferrer" className="text-brand-700 underline underline-offset-2 hover:text-brand-900">
+                  nerdypunk.dev
+                </a>
+                {t.common.openSourceBy}
+                <a href={REPO_URL} target="_blank" rel="noopener noreferrer" className="text-brand-700 underline underline-offset-2 hover:text-brand-900">
+                  {t.common.openSourceLink}
+                </a>
+              </span>
+            ) : (
+              <span>
+                {t.common.openSourceA}{" "}
+                <a href={REPO_URL} target="_blank" rel="noopener noreferrer" className="text-brand-700 underline underline-offset-2 hover:text-brand-900">
+                  {t.common.openSourceLink}
+                </a>{" "}
+                {t.common.openSourceBy}{" "}
+                <a href={SITE_URL} target="_blank" rel="noopener noreferrer" className="text-brand-700 underline underline-offset-2 hover:text-brand-900">
+                  nerdypunk.dev
+                </a>
+              </span>
+            )}
+          </p>
+        </div>
       </nav>
     </div>
   );

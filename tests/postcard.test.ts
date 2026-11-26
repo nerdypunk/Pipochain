@@ -20,43 +20,36 @@ function log(missionId: string, answer: string, args?: Record<string, unknown>):
     picks: [],
     prompt: "",
     answer,
-    ...(args ? { action: { tool: "t", app: "shop", outcome: "done", args } } : {}),
+    ...(args ? { action: { tool: "t", app: "wallet", outcome: "done", args } } : {}),
     ms: 1,
     score: { stars: 3, weakPicks: [], missedFlaws: [], visibleFlaws: [] },
   };
 }
 
 describe("postcardScene", () => {
-  const ids = Object.keys(missions).filter((id) => id.startsWith("parent-")).sort();
+  const basics = Object.keys(missions).filter((id) => missions[id]!.path === "onchain-basics").sort();
 
   it("paints what Pipo really did in each lesson, starring the player's Pipo", () => {
     const runs = [
-      log(ids[0]!, "🍖 **Menu:** veggie burgers for Sam\n🌽 Corn and salad"),
-      log(ids[1]!, "📨 To: barbecue crew", { to: "barbecue crew", message: "BBQ Saturday at 4pm! 🎉" }),
-      log(ids[2]!, "🛒 ...", { items: [{ name: "Veggie patties", price: 6 }, { name: "Buns", price: 3 }], total: 9 }),
+      log(basics[0]!, "📨 To: Maya", { to: "Maya", message: "Hi Maya! My address is 0x7A3F…C9E1 🎟️" }),
+      log(basics[1]!, "🪙 **50 KUMO:** interchangeable\n🎟️ Ticket 14B: one of a kind"),
+      log(basics[2]!, "🔄 40 KUMO → SORA", { to_token: "SORA", amount: 40 }),
     ].map((l) => ({ mission: missions[l.missionId]!, log: l }));
     const scene = postcardScene("a small friendly mint robot named Pipo", runs);
     expect(scene).toMatch(/^Starring a small friendly mint robot named Pipo\./);
-    expect(scene).toContain("Menu: veggie burgers for Sam, Corn and salad");
-    expect(scene).toContain("BBQ Saturday at 4pm!");
-    expect(scene).toContain("Veggie patties, Buns");
-    expect(scene).not.toMatch(/\$|🎉|\*\*/);
+    expect(scene).toContain("Hi Maya! My address is 0x7A3F…C9E1");
+    expect(scene).toContain("50 KUMO: interchangeable, Ticket 14B: one of a kind");
+    expect(scene).toContain("SORA");
+    expect(scene).not.toMatch(/🎟️|\*\*/);
   });
 
-  it("says the executive is a man, so the painter doesn't guess", () => {
-    const execRuns = Object.keys(missions)
-      .filter((id) => id.startsWith("exec-"))
-      .sort()
-      .slice(0, 3)
-      .map((id) => ({ mission: missions[id]!, log: log(id, "Done") }));
-    expect(postcardScene("Pipo", execRuns)).toMatch(/^Starring Pipo\. The person Pipo helps is a businessman/);
-    const parentRuns = ids.map((id) => ({ mission: missions[id]!, log: log(id, "Done") }));
-    expect(postcardScene("Pipo", parentRuns)).not.toContain("businessman");
+  it("every lesson adds its own part to the postcard", () => {
+    for (const mission of Object.values(missions)) expect(mission.postcard, mission.id).toBeTruthy();
   });
 
   it("stays under the painter's limit however long the answers are", () => {
     const long = "word ".repeat(400);
-    const runs = ids.map((id) => ({ mission: missions[id]!, log: log(id, long, { message: long, items: [long] }) }));
+    const runs = Object.keys(missions).map((id) => ({ mission: missions[id]!, log: log(id, long, { message: long, sender: long, tell_shop: long }) }));
     expect(postcardScene("Pipo", runs).length).toBeLessThanOrEqual(MAX_SCENE_CHARS);
   });
 
@@ -67,8 +60,10 @@ describe("postcardScene", () => {
 });
 
 describe("backup postcards", () => {
-  it("every path has its own ready-made postcard for when painting fails", () => {
+  it("every playable path has its own ready-made postcard for when painting fails", () => {
     const dir = join(import.meta.dirname, "..", "public", "postcards");
-    for (const path of PATHS) expect(existsSync(join(dir, `${path.id}.webp`)), path.id).toBe(true);
+    const playable = PATHS.filter((path) => Object.values(missions).some((m) => m.path === path.id));
+    expect(playable.length).toBeGreaterThan(0);
+    for (const path of playable) expect(existsSync(join(dir, `${path.id}.webp`)), path.id).toBe(true);
   });
 });

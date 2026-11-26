@@ -5,7 +5,7 @@ const files = import.meta.glob("../../missions/*.json", { eager: true, import: "
 const spanishFiles = import.meta.glob("../../missions/es/*.json", { eager: true, import: "default" });
 const japaneseFiles = import.meta.glob("../../missions/ja/*.json", { eager: true, import: "default" });
 
-/** All English missions, validated at load. Sorted by persona, path, then order. */
+/** All English missions, validated at load. Sorted by path, then order. */
 export const missions = loadMissions(files);
 
 const byId = (list: Mission[]) => new Map(list.map((m) => [m.id, m]));

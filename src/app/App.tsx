@@ -1,11 +1,10 @@
 import { useEffect, useRef, useState } from "react";
 import { postcardScene } from "../engine/postcard.ts";
-import type { Persona, RunLog } from "../engine/types.ts";
+import type { RunLog } from "../engine/types.ts";
 import { pathById } from "../game/paths.ts";
 import { DEFAULT_LOOK, describeLook, parseLook, type PipoLook } from "../game/pipoLook.ts";
 import { currentDays, dayKey, parseStreak, playedOn, type Streak } from "../game/streak.ts";
-import type { Audience } from "../game/personas.ts";
-import { AudiencePicker } from "../ui/AudiencePicker.tsx";
+import { AgeNotice } from "../ui/AgeNotice.tsx";
 import { Backdrop } from "../ui/Backdrop.tsx";
 import { DesktopNote } from "../ui/DesktopNote.tsx";
 import { LessonComplete } from "../ui/LessonComplete.tsx";
@@ -15,46 +14,37 @@ import { PathPicker } from "../ui/PathPicker.tsx";
 import { PipoLookContext } from "../ui/Pipo.tsx";
 import { PipoBuilder } from "../ui/PipoBuilder.tsx";
 import { PromptChoice } from "../ui/PromptChoice.tsx";
-import { preloadTown, Town } from "../ui/town/Town.tsx";
-import { Island, ISLAND_PATH } from "../ui/town/Island.tsx";
-import { Lab } from "../ui/lab/Lab.tsx";
+import { Island, preloadIsland } from "../ui/town/Island.tsx";
 import { Landing } from "../ui/landing/Landing.tsx";
 import { HomeContext } from "../ui/HomeLink.tsx";
 import { initialLang, LangContext, saveLang, type Lang } from "../i18n/index.tsx";
 import { loadJapaneseFont } from "./japaneseFont.ts";
-import { reportLesson } from "./leaderboard.ts";
 import { missionsIn } from "./missions.ts";
 import { paintPostcard, type Postcard } from "./postcard.ts";
 import { cueMusic, installAudioUnlock, installHoverSounds } from "./sound.ts";
 
 type Screen =
-  /** The front page: what Pipodojo is, and the way into the playground. */
+  /** The front page: what Pipochain is, and the way into the playground. */
   | { kind: "landing" }
-  /** Kid or grown-up: right after "Go to the playground", and later from the town's switch button. */
-  | { kind: "audience"; fromTown: boolean }
-  /** Make your Pipo: first thing in the playground, and later from Pipo's garage in town. */
+  /** The 18+ notice, right after "Go to the playground" (once per device). */
+  | { kind: "age" }
+  /** Make your Pipo: first thing in the playground, and later from Pipo's garage. */
   | { kind: "build"; first: boolean }
-  | { kind: "town" }
-  /** The On-chain Dojo island, by ferry from the night city (grown-ups only). */
+  /** The On-chain Dojo island: home. */
   | { kind: "island" }
-  | { kind: "paths"; persona: Persona }
-  | { kind: "lesson"; persona: Persona; path: string; index: number }
-  /** Pipo's Lab: new ways to play being tried out, opened with #lab in the address. */
-  | { kind: "lab" };
+  | { kind: "paths" }
+  | { kind: "lesson"; path: string; index: number };
 
-const isLabLink = () => window.location.hash === "#lab";
+const LOOK_KEY = "pipochain.look";
+const STREAK_KEY = "pipochain.streak";
+const ADULT_KEY = "pipochain.adult";
 
-const LOOK_KEY = "pipodojo.look";
-const STREAK_KEY = "pipodojo.streak";
-const AUDIENCE_KEY = "pipodojo.audience";
-
-/** Kid or grown-up, as last picked on this device (null before the first pick or without storage). */
-function loadAudience(): Audience | null {
+/** Whether this device already said OK to the 18+ notice (false without storage). */
+function loadAdult(): boolean {
   try {
-    const raw = localStorage.getItem(AUDIENCE_KEY);
-    return raw === "kid" || raw === "grownup" ? raw : null;
+    return localStorage.getItem(ADULT_KEY) === "yes";
   } catch {
-    return null;
+    return false;
   }
 }
 
@@ -80,39 +70,31 @@ function loadLook(): PipoLook {
 
 /** The lesson just finished, shown in a box on the dark sweep panel until the player moves on. */
 interface Finished {
-  persona: Persona;
   path: string;
   index: number;
   log: RunLog;
 }
 
 /**
- * The front page, then make your Pipo, then Pipodojo Town, then a persona's paths, then that
- * path's lessons in order. Screens change behind a dark full-page sweep: forward left to right, back right to left.
- * After a lesson the sweep stops halfway, covering the page, and the lesson complete box sits
- * on it; Continue sweeps it away into the next lesson.
+ * The front page, then the 18+ notice, then make your Pipo, then the On-chain Dojo island. Each
+ * landmark opens a lesson; the dojo opens every path. Screens change behind a dark full-page
+ * sweep: forward left to right, back right to left. After a lesson the sweep stops halfway,
+ * covering the page, and the lesson complete box sits on it; Continue sweeps it away into the next
+ * lesson.
  */
 export function App() {
-  const [screen, setScreen] = useState<Screen>(() => (isLabLink() ? { kind: "lab" } : { kind: "landing" }));
-  // Typing #lab into the address while playing opens the Lab too.
-  useEffect(() => {
-    const open = () => isLabLink() && setScreen({ kind: "lab" });
-    window.addEventListener("hashchange", open);
-    return () => window.removeEventListener("hashchange", open);
-  }, []);
+  const [screen, setScreen] = useState<Screen>({ kind: "landing" });
   const [finished, setFinished] = useState<Finished | null>(null);
   // Best stars per lesson, for this visit.
   const [stars, setStars] = useState<Record<string, number>>({});
   const [look, setLook] = useState<PipoLook>(loadLook);
-  const [audience, setAudience] = useState<Audience | null>(loadAudience);
-  const grownup = audience === "grownup";
-  // Grown-ups' screens get the night look (see index.css: [data-audience="grownup"]). The front page
-  // and the kid-or-grown-up choice keep their own look.
-  const themed = grownup && screen.kind !== "landing" && screen.kind !== "audience";
+  const [adult, setAdult] = useState(loadAdult);
+  // Every screen past the front page gets the night look (see index.css: [data-night]).
+  const night = screen.kind !== "landing";
   useEffect(() => {
-    if (themed) document.documentElement.dataset["audience"] = "grownup";
-    else delete document.documentElement.dataset["audience"];
-  }, [themed]);
+    if (night) document.documentElement.dataset["night"] = "";
+    else delete document.documentElement.dataset["night"];
+  }, [night]);
   // The latest run of each lesson this visit, and the postcard painted from them at the end of a path.
   const runs = useRef<Record<string, RunLog>>({});
   const [postcard, setPostcard] = useState<Postcard | null>(null);
@@ -132,13 +114,13 @@ export function App() {
   }, [lang]);
   const missions = missionsIn(lang);
 
-  // Fetch the 3D town while the player is still picking a look.
-  useEffect(preloadTown, []);
-  // Wake the audio on the first tap. The music waits for "Let's go to town" (or any screen past
-  // making your Pipo, like the Lab), then fades in. The front page stays quiet.
+  // Fetch the 3D island while the player is still reading the notice or picking a look.
+  useEffect(preloadIsland, []);
+  // Wake the audio on the first tap. The music waits for the island (or any screen past making
+  // your Pipo), then fades in. The front page stays quiet.
   useEffect(installAudioUnlock, []);
   useEffect(installHoverSounds, []);
-  const firstScreen = screen.kind === "landing" || (screen.kind === "audience" && !screen.fromTown) || (screen.kind === "build" && screen.first);
+  const firstScreen = screen.kind === "landing" || screen.kind === "age" || (screen.kind === "build" && screen.first);
   useEffect(() => {
     if (!firstScreen) cueMusic();
   }, [firstScreen]);
@@ -153,14 +135,11 @@ export function App() {
 
   // Lessons come sorted by path and order (see missionLoader).
   const lessonsOf = (path: string) => missions.filter((m) => m.path === path);
-  const toTown = () => void go("to-left", () => setScreen({ kind: "town" }));
-  /** Back out of a persona's paths: to the island for its lessons, to town for everyone else. */
-  const homeOf = (persona: Persona): Screen => (persona === "onchain" ? { kind: "island" } : { kind: "town" });
-  // "Pipodojo" in the playground's headers leads back to the front page.
+  const toIsland = () => void go("to-left", () => setScreen({ kind: "island" }));
+  // "Pipochain" in the playground's headers leads back to the front page.
   const goHome = () => void go("to-left", () => setScreen({ kind: "landing" }));
-  const toPaths = (persona: Persona) => void go("to-left", () => setScreen({ kind: "paths", persona }));
 
-  const finish = async (persona: Persona, path: string, index: number, log: RunLog) => {
+  const finish = async (path: string, index: number, log: RunLog) => {
     // Finishing a lesson keeps the day streak going.
     setStreak((prev) => {
       const next = playedOn(prev, dayKey(new Date()));
@@ -173,8 +152,6 @@ export function App() {
     });
     setStars((s) => ({ ...s, [log.missionId]: Math.max(s[log.missionId] ?? 0, log.score.stars) }));
     runs.current[log.missionId] = log;
-    // Today's leaderboard: this lesson's stars count for the player's country.
-    void reportLesson(log.missionId, log.score.stars);
     const lessons = lessonsOf(path);
     if (index === lessons.length - 1) {
       // Last lesson: Pipo starts painting now, while the box and the gift come up.
@@ -188,7 +165,7 @@ export function App() {
         if (ticket === painting.current) setPostcard(ready);
       });
     }
-    if (await cover("to-right")) setFinished({ persona, path, index, log });
+    if (await cover("to-right")) setFinished({ path, index, log });
   };
 
   const leaveBox = (next: Screen) => {
@@ -200,51 +177,39 @@ export function App() {
   const lessons = screen.kind === "lesson" ? lessonsOf(screen.path) : [];
   const mission = screen.kind === "lesson" ? lessons[screen.index] : undefined;
   if (screen.kind === "lesson" && mission) {
-    const { persona, path, index } = screen;
+    const { path, index } = screen;
     content = (
       <MissionPlayer
         key={`${mission.id}-${lang}`}
         mission={mission}
         lesson={{ number: index + 1, total: lessons.length }}
-        onFinish={(log) => void finish(persona, path, index, log)}
-        onBack={() => toPaths(persona)}
+        onFinish={(log) => void finish(path, index, log)}
+        onBack={toIsland}
         picker={pathById(path)?.mode === "pick" ? (props) => <PromptChoice mission={mission} {...props} /> : undefined}
       />
     );
   } else if (screen.kind === "paths") {
-    const { persona } = screen;
     content = (
       <PathPicker
-        persona={persona}
+        persona="onchain"
         stars={stars}
-        onStart={(path) => void go("to-right", () => setScreen({ kind: "lesson", persona, path, index: 0 }))}
-        onBack={() => void go("to-left", () => setScreen(homeOf(persona)))}
-      />
-    );
-  } else if (screen.kind === "lab") {
-    content = (
-      <Lab
-        onExit={() => {
-          history.replaceState(null, "", window.location.pathname + window.location.search);
-          toTown();
-        }}
+        onStart={(path) => void go("to-right", () => setScreen({ kind: "lesson", path, index: 0 }))}
+        onBack={toIsland}
       />
     );
   } else if (screen.kind === "landing") {
-    content = <Landing onPlay={() => void go("to-right", () => setScreen({ kind: "audience", fromTown: false }))} />;
-  } else if (screen.kind === "audience") {
-    const { fromTown } = screen;
+    content = <Landing onPlay={() => void go("to-right", () => setScreen(adult ? { kind: "island" } : { kind: "age" }))} />;
+  } else if (screen.kind === "age") {
     content = (
-      <AudiencePicker
-        current={audience}
-        onPick={(picked) => {
-          setAudience(picked);
+      <AgeNotice
+        onAgree={() => {
+          setAdult(true);
           try {
-            localStorage.setItem(AUDIENCE_KEY, picked);
+            localStorage.setItem(ADULT_KEY, "yes");
           } catch {
-            // Not remembered this time.
+            // Not remembered this time: the notice shows again next visit.
           }
-          void go("to-right", () => setScreen(fromTown ? { kind: "town" } : { kind: "build", first: true }));
+          void go("to-right", () => setScreen({ kind: "build", first: true }));
         }}
       />
     );
@@ -253,22 +218,10 @@ export function App() {
       <Island
         look={look}
         stars={stars}
-        onLesson={(index) => void go("to-right", () => setScreen({ kind: "lesson", persona: "onchain", path: ISLAND_PATH, index }))}
-        onPaths={() => void go("to-right", () => setScreen({ kind: "paths", persona: "onchain" }))}
-        onBack={toTown}
-      />
-    );
-  } else if (screen.kind === "town") {
-    content = (
-      <Town
-        look={look}
-        audience={audience ?? "kid"}
-        onSwitch={() => void go("to-left", () => setScreen({ kind: "audience", fromTown: true }))}
-        stars={stars}
         streak={streakDays}
-        onVisit={(persona) => void go("to-right", () => setScreen({ kind: "paths", persona }))}
+        onLesson={(path, index) => void go("to-right", () => setScreen({ kind: "lesson", path, index }))}
+        onPaths={() => void go("to-right", () => setScreen({ kind: "paths" }))}
         onGarage={() => void go("to-right", () => setScreen({ kind: "build", first: false }))}
-        onDock={() => void go("to-right", () => setScreen({ kind: "island" }))}
       />
     );
   } else {
@@ -280,7 +233,7 @@ export function App() {
         first={first}
         onDone={() => {
           cueMusic();
-          void go(first ? "to-right" : "to-left", () => setScreen({ kind: "town" }));
+          void go(first ? "to-right" : "to-left", () => setScreen({ kind: "island" }));
         }}
       />
     );
@@ -291,7 +244,7 @@ export function App() {
     <HomeContext.Provider value={goHome}>
     <PipoLookContext.Provider value={look}>
       {/* The front page has its own dark backgrounds that cover this one completely. */}
-      <Backdrop paused={screen.kind === "landing"} night={themed} />
+      <Backdrop paused={screen.kind === "landing"} night={night} />
       <div className="swup-transition-main" data-screen={screen.kind}>{content}</div>
       <TransitionOverlay direction={direction} />
       {screen.kind !== "landing" && <DesktopNote />}
@@ -305,9 +258,9 @@ export function App() {
           postcard={postcard}
           brag={pathById(finished.path, lang)?.brag ?? ""}
           streak={streakDays}
-          onContinue={() => leaveBox({ kind: "lesson", persona: finished.persona, path: finished.path, index: finished.index + 1 })}
-          onBack={() => leaveBox({ kind: "paths", persona: finished.persona })}
-          onTown={() => leaveBox(homeOf(finished.persona))}
+          onContinue={() => leaveBox({ kind: "lesson", path: finished.path, index: finished.index + 1 })}
+          onBack={() => leaveBox({ kind: "paths" })}
+          onTown={() => leaveBox({ kind: "island" })}
         />
       )}
     </PipoLookContext.Provider>

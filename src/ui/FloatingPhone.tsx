@@ -7,7 +7,6 @@ import { motion, useMotionTemplate, useReducedMotion, useSpring } from "motion/r
 import { useRef, type PointerEvent } from "react";
 import { readable } from "../engine/actions.ts";
 import type { PipoAction } from "../engine/types.ts";
-import { isLaptopApp, LaptopScreen } from "./LaptopApps.tsx";
 import { PhoneScreen } from "./PhoneMockup.tsx";
 import { play, type Sfx } from "../app/sound.ts";
 import { useLang, type Strings } from "../i18n/index.tsx";
@@ -33,8 +32,6 @@ const SPRING = { stiffness: 150, damping: 20, mass: 0.6 };
 export function FloatingPhone({ action, flags, status, open, onOpen, onClose, onApprove }: Props) {
   const still = useReducedMotion();
   const { t } = useLang();
-  // The young coder's lessons use Pipo Code on a laptop instead of a phone.
-  const laptop = isLaptopApp(action.app);
   const bounds = useRef<HTMLDivElement>(null);
   const dragging = useRef(false);
   const rotateX = useSpring(0, SPRING);
@@ -70,7 +67,7 @@ export function FloatingPhone({ action, flags, status, open, onOpen, onClose, on
         animate={{ scale: 1, opacity: 1 }}
         className="fixed bottom-[calc(1rem+env(safe-area-inset-bottom))] left-[calc(50%-80px)] z-40 flex items-center gap-2 rounded-full bg-ink px-4 py-3 font-extrabold text-white shadow-[0_12px_30px_-8px_rgb(27_22_64/0.7)] md:top-24 md:right-8 md:bottom-auto md:left-auto min-[1700px]:right-auto min-[1700px]:left-[calc(50%+576px)]"
       >
-        <span aria-hidden="true">{laptop ? "💻" : "📱"}</span> {laptop ? t.device.laptop : t.device.phone}
+        <span aria-hidden="true">📱</span> {t.device.phone}
         {status === "review" && <span className="h-2.5 w-2.5 animate-pulse rounded-full bg-amber-300 motion-reduce:animate-none" />}
       </motion.button>
     );
@@ -100,43 +97,19 @@ export function FloatingPhone({ action, flags, status, open, onOpen, onClose, on
         style={{ rotateX, rotateY, transformPerspective: 1600 }}
         onPointerMove={tilt}
         onPointerLeave={untilt}
-        className={`fixed bottom-[calc(0.75rem+env(safe-area-inset-bottom))] z-50 cursor-grab touch-none md:top-20 md:bottom-auto md:left-auto ${
-          laptop
-            ? "left-[calc(50%-170px)] h-[min(400px,calc(100dvh-1.5rem))] w-[340px] md:right-[max(2rem,calc(50%-576px-460px))] md:h-[min(420px,calc(100dvh-14rem))] md:w-[460px]"
-            : "left-[calc(50%-136px)] h-[min(568px,calc(100dvh-1.5rem))] w-[272px] md:right-[max(2rem,calc(50%-576px-272px))] md:h-[min(568px,calc(100dvh-18rem))]"
-        }`}
+        className="fixed bottom-[calc(0.75rem+env(safe-area-inset-bottom))] z-50 cursor-grab touch-none md:top-20 md:bottom-auto md:left-auto left-[calc(50%-136px)] h-[min(568px,calc(100dvh-1.5rem))] w-[272px] md:right-[max(2rem,calc(50%-576px-272px))] md:h-[min(568px,calc(100dvh-18rem))]"
         role="dialog"
-        aria-label={laptop ? t.device.laptop : t.device.phone}
+        aria-label={t.device.phone}
       >
         <button
           type="button"
           onClick={onClose}
-          aria-label={laptop ? t.device.putLaptopAway : t.device.putPhoneAway}
+          aria-label={t.device.putPhoneAway}
           className="absolute -top-3 -left-3 z-10 flex h-8 w-8 items-center justify-center rounded-full bg-white text-lg font-black text-ink shadow-md hover:bg-brand-50"
         >
           <span aria-hidden="true">–</span>
         </button>
 
-        {laptop ? (
-          // Pipo's laptop: a screen with Pipo Code, the footer under it, and a keyboard base
-          <div className="flex h-full flex-col drop-shadow-[0_40px_50px_rgb(27_22_64/0.55)]">
-            <div className="flex min-h-0 flex-1 flex-col rounded-t-[22px] bg-ink p-[8px] pb-1">
-              <div className="relative flex min-h-0 flex-1 flex-col overflow-hidden rounded-[14px] bg-white">
-                <div className="min-h-0 flex-1">
-                  <LaptopScreen action={action} flags={flags} />
-                </div>
-                <div className="shrink-0">
-                  <PhoneFooter action={action} flags={flags} status={status} onApprove={onApprove} onLater={onClose} />
-                </div>
-                {!still && <motion.div className="pointer-events-none absolute inset-0" style={{ background: glare }} aria-hidden="true" />}
-              </div>
-            </div>
-            <div className="relative -mx-4 h-4 rounded-b-[18px] bg-gradient-to-b from-[#d9d4ff] to-[#b2a9ff]" aria-hidden="true">
-              <span className="absolute top-0 left-1/2 h-1.5 w-16 -translate-x-1/2 rounded-b-lg bg-[#9d92e8]" />
-            </div>
-          </div>
-        ) : (
-          <>
         {/* Side buttons, for a real phone silhouette */}
         <span className="absolute top-24 -left-[3px] h-10 w-[3px] rounded-l bg-ink" aria-hidden="true" />
         <span className="absolute top-28 -right-[3px] h-16 w-[3px] rounded-r bg-ink" aria-hidden="true" />
@@ -165,8 +138,6 @@ export function FloatingPhone({ action, flags, status, open, onOpen, onClose, on
             {!still && <motion.div className="pointer-events-none absolute inset-0" style={{ background: glare }} aria-hidden="true" />}
           </div>
         </div>
-          </>
-        )}
       </motion.div>
     </>
   );
@@ -209,38 +180,8 @@ function footerCopy(action: PipoAction, t: Strings) {
       };
     case "wallet":
       return {
-        ...d.wallet,
+        ...d.wallet[action.view ?? "swap"],
         tone: "bg-[#1b1850] hover:bg-[#2a2670]",
-      };
-    case "site":
-      return {
-        ask: action.args.problem === undefined ? d.site.askBuild : d.site.askFix,
-        button: d.site.button,
-        working: d.site.working,
-        approved: d.site.approved,
-        already: d.site.already,
-        alreadyNote: d.site.alreadyNote,
-        tone: "bg-orange-500 hover:bg-orange-600",
-      };
-    case "game":
-      return {
-        ask: action.args.items === undefined ? d.game.askLevel : d.game.askShop,
-        button: d.game.button,
-        working: d.game.working,
-        approved: d.game.approved,
-        already: d.game.already,
-        alreadyNote: d.game.alreadyNote,
-        tone: "bg-violet-600 hover:bg-violet-700",
-      };
-    case "chart":
-      return {
-        ask: action.args.steps === undefined ? d.chart.askChart : d.chart.askDiagram,
-        button: action.args.steps === undefined ? d.chart.buttonChart : d.chart.buttonDiagram,
-        working: d.chart.working,
-        approved: d.chart.approved,
-        already: action.args.steps === undefined ? d.chart.alreadyChart : d.chart.alreadyDiagram,
-        alreadyNote: d.chart.alreadyNote,
-        tone: "bg-emerald-600 hover:bg-emerald-700",
       };
     default:
       return {
@@ -333,9 +274,6 @@ const DONE_SOUND: Record<PipoAction["app"], Sfx> = {
   form: "send",
   listings: "add",
   wallet: "add",
-  site: "publish",
-  game: "publish",
-  chart: "add",
 };
 
 export function celebrate(app: PipoAction["app"]) {

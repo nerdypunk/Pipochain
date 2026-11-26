@@ -5,7 +5,7 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState, type RefObje
 import { useLang } from "../i18n/index.tsx";
 import { Button } from "./Button.tsx";
 
-const KEY = "pipodojo.tutorial";
+const KEY = "pipochain.tutorial";
 /** Space between the spotlight and what it lights, and between the card and the screen edge. */
 const PAD = 8;
 const EDGE = 12;

@@ -1,13 +1,12 @@
 // The front page's footer. Pipo, the tagline and the links on the page's own dark, then a scene
-// drawn in code (SVG): Pipodojo Town at night, floating on its island like in the playground: the
-// office tower, the college, the café, the house and the treehouse with their windows lit, the
-// sakura shrine glowing in the middle, little islands still under construction, a moon and
-// twinkling stars, and Pipo flying across the sky. The credits sit below it, on the dark.
+// drawn in code (SVG): the On-chain Dojo island at night, floating on its little sea like in the
+// playground: the dojo with its ring of light-blocks, the torii, the pagoda, the koi market and the
+// lighthouse, a moon and twinkling stars, and Pipo flying across the sky. The credits sit below it.
 // All static shapes plus a few CSS animations, so it costs next to nothing to draw.
 import { ExternalLink } from "lucide-react";
 import { useLang } from "../../i18n/index.tsx";
 import { Pipo } from "../Pipo.tsx";
-import { CONTACT_EMAIL, NIGHT, REPO_URL, type SectionId } from "./shared.ts";
+import { ISSUES_URL, NIGHT, REPO_URL, type SectionId } from "./shared.ts";
 
 const SITE_URL = "https://nerdypunk.dev";
 const PRIVACY_URL = `${REPO_URL}#privacy`;
@@ -54,15 +53,13 @@ export function Footer({ onPlay, onSection }: Props) {
           <div>
             <p className="flex items-center gap-2.5 text-2xl font-black">
               <Pipo mood="happy" className="h-10 w-10" />
-              Pipodojo
+              Pipochain
             </p>
             <p className="mt-4 max-w-sm text-lg leading-snug font-semibold text-brand-100">{f.tagline}</p>
-            <a href={`mailto:${CONTACT_EMAIL}`} className={`${LINK} mt-5 inline-block text-white underline decoration-white/30 underline-offset-4`}>
-              {CONTACT_EMAIL}
-            </a>
+            <p className="mt-4 inline-block rounded-full bg-cyan-300/10 px-3 py-1 text-sm font-extrabold text-cyan-200 ring-1 ring-cyan-200/30">🧪 {t.common.practice}</p>
           </div>
-          <nav aria-label={f.pipodojo}>
-            <h2 className="mb-4 font-black">{f.pipodojo}</h2>
+          <nav aria-label={f.site}>
+            <h2 className="mb-4 font-black">{f.site}</h2>
             <ul className="space-y-3">
               <li>
                 <button type="button" onClick={onPlay} className={LINK}>
@@ -70,8 +67,8 @@ export function Footer({ onPlay, onSection }: Props) {
                 </button>
               </li>
               <li>{section("about", nav.about)}</li>
-              <li>{section("teachers", nav.teachers)}</li>
-              <li>{section("researchers", nav.researchers)}</li>
+              <li>{section("safety", nav.safety)}</li>
+              <li>{section("open", nav.open)}</li>
             </ul>
           </nav>
           <nav aria-label={f.project}>
@@ -84,18 +81,18 @@ export function Footer({ onPlay, onSection }: Props) {
           <nav aria-label={f.involved}>
             <h2 className="mb-4 font-black">{f.involved}</h2>
             <ul className="space-y-3">
-              <li>{section("teachers", f.waitlist)}</li>
+              <li>{external(ISSUES_URL, f.ideas)}</li>
               <li>{section("contact", nav.contact)}</li>
             </ul>
           </nav>
         </div>
 
-        {/* Pipodojo Town at night, with Pipo flying over it */}
+        {/* The island at night, with Pipo flying over it */}
         <div className="relative mx-auto max-w-6xl" aria-hidden="true">
-          <TownAtNight />
+          <IslandAtNight />
           <div className="absolute top-[9%] left-[74%] w-[7%] min-w-9">
             <div className="pipo-float">
-              <Pipo mood="happy" className="h-auto w-full drop-shadow-[0_0_20px_rgb(255_150_90/0.6)]" />
+              <Pipo mood="happy" className="h-auto w-full drop-shadow-[0_0_20px_rgb(79_243_255/0.55)]" />
             </div>
           </div>
         </div>
@@ -103,7 +100,7 @@ export function Footer({ onPlay, onSection }: Props) {
         {/* Credits, on the dark below the scene */}
         <div className="px-6 pt-2 pb-8 text-center text-sm font-semibold text-brand-200">
           <p>
-            © {new Date().getFullYear()} Pipodojo ·{" "}
+            © {new Date().getFullYear()} Pipochain ·{" "}
             {t.common.openSourceAuthorFirst ? (
               <>
                 <a href={SITE_URL} target="_blank" rel="noopener noreferrer" className={CREDIT}>
@@ -128,6 +125,7 @@ export function Footer({ onPlay, onSection }: Props) {
             )}{" "}
             · {f.powered}
           </p>
+          <p className="mt-2 text-xs text-brand-200/80">{f.notAdvice}</p>
         </div>
       </div>
     </footer>
@@ -140,191 +138,155 @@ const STARS: [number, number, number, number][] = Array.from({ length: 46 }, (_,
   return [r(1) * 1200, 14 + r(2) * 170, 0.8 + r(3) * 1.4, r(4) * 4];
 });
 
-/** Window lights: amber when someone's home, dim when not. */
-const LIT = "#ffd27a";
-const DARK_WINDOW = "#2b2560";
+const VERMILION = "#e2533f";
+const ROOF = "#4a4f86";
+const PLASTER = "#e9e4f5";
+const WOOD = "#8a5a44";
+const CYAN = "#4ff3ff";
+const MAGENTA = "#ff4fd8";
+const WARM = "#ffe6bf";
+
+/** A curved Japanese roof seen from the front: a wide flared trapezoid. */
+function Roof({ x, y, w, h, color = ROOF }: { x: number; y: number; w: number; h: number; color?: string }) {
+  return <path d={`M${x - w / 2 - 10} ${y} Q${x} ${y - h * 0.35} ${x + w / 2 + 10} ${y} L${x + w / 2 - w * 0.2} ${y - h} L${x - w / 2 + w * 0.2} ${y - h} Z`} fill={color} />;
+}
 
 /**
- * Pipodojo Town at night: the floating island and its places, back to front. Drawn in a 1200 x 470
- * box that scales with the footer.
+ * The On-chain Dojo island at night: the floating island and its landmarks, back to front. Drawn in
+ * a 1200 x 470 box that scales with the footer.
  */
-function TownAtNight() {
+function IslandAtNight() {
+  const blocks = Array.from({ length: 7 }, (_, i) => {
+    const a = (i / 7) * Math.PI * 2;
+    return { x: 600 + Math.cos(a) * 62, y: 150 + Math.sin(a) * 14 };
+  });
   return (
     <svg viewBox="0 0 1200 470" className="block h-auto w-full">
       <defs>
-        <radialGradient id="town-halo" cx="0.5" cy="0.62" r="0.5">
-          <stop offset="0" stopColor="#6e5cf2" stopOpacity="0.38" />
-          <stop offset="1" stopColor="#6e5cf2" stopOpacity="0" />
+        <radialGradient id="isle-halo" cx="0.5" cy="0.62" r="0.5">
+          <stop offset="0" stopColor="#4ff3ff" stopOpacity="0.22" />
+          <stop offset="1" stopColor="#4ff3ff" stopOpacity="0" />
         </radialGradient>
-        <linearGradient id="town-rock" x1="0" y1="0" x2="0" y2="1">
+        <linearGradient id="isle-rock" x1="0" y1="0" x2="0" y2="1">
           <stop offset="0" stopColor="#3a3277" />
           <stop offset="1" stopColor="#1f1a4c" />
         </linearGradient>
-        <linearGradient id="town-grass" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#3f5a9a" />
-          <stop offset="1" stopColor="#2c3a78" />
+        <linearGradient id="isle-sea" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#2a6f9e" />
+          <stop offset="1" stopColor="#1f4f7a" />
         </linearGradient>
-        <radialGradient id="town-sakura-glow" cx="0.5" cy="0.5" r="0.5">
-          <stop offset="0" stopColor="#ff9ec7" stopOpacity="0.5" />
-          <stop offset="1" stopColor="#ff9ec7" stopOpacity="0" />
-        </radialGradient>
-        <radialGradient id="town-warm-glow" cx="0.5" cy="0.5" r="0.5">
-          <stop offset="0" stopColor="#ffd27a" stopOpacity="0.45" />
+        <radialGradient id="isle-warm" cx="0.5" cy="0.5" r="0.5">
+          <stop offset="0" stopColor="#ffd27a" stopOpacity="0.5" />
           <stop offset="1" stopColor="#ffd27a" stopOpacity="0" />
         </radialGradient>
       </defs>
 
-      {/* The night sky's glow around the island, the stars and the moon */}
-      <ellipse cx="600" cy="300" rx="560" ry="210" fill="url(#town-halo)" />
+      {/* Sky: stars and the moon */}
       {STARS.map(([x, y, r, delay], i) => (
-        <circle key={i} className="twinkle" cx={x} cy={y} r={r} fill="#f3f2ff" style={{ animationDelay: `${delay}s` }} />
+        <circle key={i} cx={x} cy={y} r={r} fill="#fff" className="twinkle" style={{ animationDelay: `${delay}s` }} />
       ))}
-      <g transform="translate(150 70)">
-        <circle r="26" fill="#f3f2ff" />
-        <circle cx="11" cy="-7" r="23" fill={NIGHT} />
-      </g>
+      <circle cx="170" cy="78" r="30" fill="#fff4d6" />
+      <circle cx="170" cy="78" r="56" fill="#fff4d6" opacity="0.08" />
+      <ellipse cx="600" cy="300" rx="560" ry="190" fill="url(#isle-halo)" />
 
-      {/* Pipo's trail across the sky, from the left to where Pipo is flying */}
-      <path d="M560 150 C660 92 760 70 870 74" stroke="#ffb27a" strokeWidth="2.5" strokeDasharray="2 11" strokeLinecap="round" fill="none" opacity="0.55" />
+      {/* The floating sea and its rocky underside */}
+      <path d="M210 330 Q600 470 990 330 L940 360 Q600 520 260 360 Z" fill="url(#isle-rock)" />
+      <ellipse cx="600" cy="330" rx="390" ry="74" fill="url(#isle-sea)" />
+      <ellipse cx="600" cy="330" rx="390" ry="74" fill="none" stroke="#b84fff" strokeWidth="2" opacity="0.8" />
+      {/* Beach and grass */}
+      <ellipse cx="600" cy="318" rx="300" ry="52" fill="#d9c9a3" />
+      <ellipse cx="600" cy="312" rx="280" ry="46" fill="#5fae6e" />
 
-      {/* The little islands still under construction */}
-      <g transform="translate(110 215)">
-        <path d="M-58 0 C-40 -10 40 -10 58 0 L30 24 L0 40 L-28 22 Z" fill="url(#town-rock)" />
-        <path d="M-58 0 C-40 -10 40 -10 58 0 C30 6 -30 6 -58 0 Z" fill="url(#town-grass)" />
-        {/* a tiny crane */}
-        <path d="M-14 -4 V-58 M-14 -58 H32 M-14 -50 L4 -58 M28 -58 V-36" stroke="#ffb27a" strokeWidth="3" fill="none" strokeLinecap="round" />
-        <rect x="20" y="-36" width="16" height="10" rx="2" fill="#ffd27a" />
-      </g>
-      <g transform="translate(1095 190)">
-        <path d="M-48 0 C-32 -9 32 -9 48 0 L24 20 L0 34 L-22 18 Z" fill="url(#town-rock)" />
-        <path d="M-48 0 C-32 -9 32 -9 48 0 C24 5 -24 5 -48 0 Z" fill="url(#town-grass)" />
-        <rect x="-18" y="-22" width="22" height="18" rx="3" fill="#ffb27a" opacity="0.85" />
-        <rect x="8" y="-14" width="14" height="10" rx="2" fill="#d3cfff" opacity="0.8" />
-      </g>
-
-      {/* The island: rocky underside, then the grass on top */}
-      <path
-        d="M215 330 C250 296 950 296 985 330 C1000 346 965 360 935 372 L870 400 L810 428 L735 455 L660 470 L600 476 L540 466 L465 448 L395 424 L330 398 L268 372 C238 360 200 346 215 330 Z"
-        fill="url(#town-rock)"
-      />
-      {/* Light strata in the rock */}
-      <path d="M300 372 C420 392 520 398 600 398 C700 398 800 388 900 370 M380 420 C470 436 540 440 600 440 C680 440 740 430 820 412" stroke="#4a3f92" strokeWidth="3" fill="none" opacity="0.6" />
-      <path d="M215 330 C250 296 950 296 985 330 C955 350 245 350 215 330 Z" fill="url(#town-grass)" />
-
-      {/* Office tower */}
-      <g transform="translate(270 0)">
-        <rect x="0" y="168" width="58" height="160" rx="4" fill="#3b3486" />
-        <rect x="24" y="148" width="4" height="22" fill="#8c7dfb" />
-        <circle className="twinkle" cx="26" cy="146" r="4" fill="#ff6b7d" />
-        {Array.from({ length: 6 }, (_, row) =>
-          Array.from({ length: 3 }, (_, col) => (
-            <rect
-              key={`${row}-${col}`}
-              x={8 + col * 16}
-              y={180 + row * 22}
-              width="10"
-              height="12"
-              rx="2"
-              fill={(row * 3 + col) % 4 === 1 ? DARK_WINDOW : LIT}
-            />
-          )),
-        )}
-      </g>
-
-      {/* College: columns, a pediment and a clock */}
-      <g transform="translate(360 0)">
-        <rect x="0" y="262" width="118" height="66" rx="3" fill="#4a3f8f" />
-        <path d="M-8 264 L59 228 L126 264 Z" fill="#6e5cf2" />
-        <circle cx="59" cy="250" r="8" fill="#f3f2ff" />
-        <path d="M59 245 V250 L63 252" stroke="#3b2d96" strokeWidth="2" fill="none" strokeLinecap="round" />
-        {[14, 38, 74, 98].map((x) => (
-          <rect key={x} x={x} y="270" width="7" height="50" rx="2" fill="#b2a9ff" opacity="0.7" />
-        ))}
-        <rect x="49" y="292" width="20" height="36" rx="10" fill={LIT} />
-      </g>
-
-      {/* The sakura shrine on its mound, in the middle */}
-      <circle cx="600" cy="230" r="110" fill="url(#town-sakura-glow)" />
-      <path d="M520 320 C550 290 650 290 680 320 Z" fill="#33437f" />
-      <path d="M598 300 C596 272 600 256 592 240 M598 276 C610 266 622 260 632 256 M596 266 C584 258 572 256 562 258" stroke="#3a2848" strokeWidth="7" fill="none" strokeLinecap="round" />
-      {(
-        [
-          [600, 226, 30, "#ff9ec7"],
-          [570, 240, 24, "#f7b8dc"],
-          [632, 238, 26, "#f7b8dc"],
-          [584, 206, 22, "#ffc2e0"],
-          [618, 208, 22, "#ff9ec7"],
-          [550, 256, 16, "#ff9ec7"],
-          [650, 256, 17, "#ffc2e0"],
-          [602, 250, 20, "#e88bbf"],
-        ] as [number, number, number, string][]
-      ).map(([x, y, r, c], i) => (
-        <circle key={i} cx={x} cy={y} r={r} fill={c} />
+      {/* Back: the lighthouse with its beam */}
+      <path d="M900 140 L1180 90 L1180 170 Z" fill="#fff2b0" opacity="0.12" />
+      <path d="M872 296 L880 150 L900 150 L908 296 Z" fill={PLASTER} />
+      {[170, 210, 250].map((y) => (
+        <rect key={y} x={874 + (y - 150) * 0.03} y={y} width={32 - (y - 150) * 0.06} height="18" fill={VERMILION} />
       ))}
-      <g transform="translate(600 290)" fill="#e0475b">
-        <rect x="-30" y="-6" width="60" height="6" rx="3" />
-        <rect x="-24" y="4" width="48" height="4" rx="2" />
-        <rect x="-19" y="-4" width="5" height="30" rx="2" />
-        <rect x="14" y="-4" width="5" height="30" rx="2" />
-        <rect x="-33" y="-10" width="66" height="5" rx="2.5" fill="#9c2f40" />
-      </g>
+      <rect x="878" y="128" width="24" height="22" rx="3" fill="#fff1c4" />
+      <circle cx="890" cy="139" r="26" fill="#ffe08a" opacity="0.25" />
+      <path d="M872 130 L890 112 L908 130 Z" fill={ROOF} />
 
-      {/* Café: a striped awning and a warm window */}
-      <g transform="translate(700 0)">
-        <circle cx="45" cy="300" r="60" fill="url(#town-warm-glow)" />
-        <rect x="0" y="270" width="92" height="58" rx="4" fill="#5a3f86" />
-        <path d="M-6 268 H98 L92 284 H0 Z" fill="#ff9ec7" />
-        {[0, 1, 2, 3, 4].map((i) => (
-          <path key={i} d={`M${4 + i * 20} 268 H${14 + i * 20} L${12 + i * 20} 284 H${2 + i * 20} Z`} fill="#fff1f7" />
-        ))}
-        <rect x="10" y="292" width="44" height="26" rx="4" fill={LIT} />
-        <rect x="62" y="292" width="20" height="36" rx="3" fill="#ffb27a" />
-        <circle cx="30" cy="262" r="5" fill="#ffd27a" />
-      </g>
+      {/* Left: the pagoda */}
+      {[0, 1, 2].map((i) => {
+        const w = 70 - i * 14;
+        const y = 290 - i * 46;
+        return (
+          <g key={i}>
+            <rect x={350 - w / 2} y={y - 34} width={w} height="34" fill={i === 0 ? VERMILION : PLASTER} />
+            <rect x={350 - w * 0.2} y={y - 26} width={w * 0.4} height="16" fill={WARM} />
+            <Roof x={350} y={y - 32} w={w} h={16} />
+          </g>
+        );
+      })}
+      <rect x="348" y="130" width="4" height="26" fill="#c9b37a" />
+      <circle cx="350" cy="128" r="5" fill={CYAN} />
 
-      {/* House: a pitched roof, a chimney and a lit window */}
-      <g transform="translate(815 0)">
-        <rect x="0" y="276" width="72" height="52" rx="3" fill="#47407f" />
-        <path d="M-8 280 L36 244 L80 280 Z" fill="#8c7dfb" />
-        <rect x="52" y="250" width="10" height="18" fill="#3b3486" />
-        <rect x="12" y="290" width="20" height="18" rx="3" fill={LIT} />
-        <rect x="44" y="296" width="16" height="32" rx="3" fill="#2b2560" />
-      </g>
+      {/* Middle: the dojo, its two roofs and the ring of light-blocks */}
+      <rect x="540" y="296" width="120" height="12" fill="#a6a9c9" />
+      <rect x="548" y="248" width="104" height="48" fill={PLASTER} />
+      <rect x="566" y="258" width="68" height="30" fill={WARM} />
+      {[583, 600, 617].map((x) => (
+        <rect key={x} x={x} y="258" width="2" height="30" fill="#5e3b30" />
+      ))}
+      <Roof x={600} y={250} w={120} h={26} />
+      <rect x="572" y="206" width="56" height="20" fill={PLASTER} />
+      <Roof x={600} y={208} w={76} h={22} />
+      <ellipse cx="600" cy="150" rx="62" ry="14" fill="none" stroke="#9ff7ff" strokeWidth="1.5" opacity="0.6" />
+      {blocks.map((b, i) => (
+        <rect key={i} x={b.x - 6} y={b.y - 6} width="12" height="12" rx="2" fill={i % 2 ? CYAN : "#b9a4ff"} />
+      ))}
+      <circle cx="600" cy="150" r="70" fill="#4ff3ff" opacity="0.08" />
+      <circle cx="600" cy="280" r="70" fill="url(#isle-warm)" />
 
-      {/* Treehouse: a tree with a little lit house in its branches */}
-      <g transform="translate(905 0)">
-        <rect x="26" y="236" width="12" height="92" rx="4" fill="#3a2848" />
-        <circle cx="32" cy="216" r="40" fill="#2f4f86" />
-        <circle cx="8" cy="230" r="22" fill="#2a4478" />
-        <circle cx="58" cy="226" r="24" fill="#2a4478" />
-        <rect x="12" y="246" width="40" height="28" rx="3" fill="#7a5ab0" />
-        <path d="M8 248 L32 230 L56 248 Z" fill="#b2a9ff" />
-        <rect x="22" y="254" width="12" height="10" rx="2" fill={LIT} />
-        <path d="M46 276 V322 M54 276 V322 M46 286 H54 M46 298 H54 M46 310 H54" stroke="#ffb27a" strokeWidth="2" opacity="0.8" />
-      </g>
+      {/* Front left: the torii */}
+      <rect x="452" y="290" width="7" height="44" fill={VERMILION} />
+      <rect x="497" y="290" width="7" height="44" fill={VERMILION} />
+      <rect x="442" y="284" width="72" height="8" fill={VERMILION} />
+      <rect x="438" y="279" width="80" height="5" fill="#2d2a45" />
+      <rect x="452" y="298" width="52" height="4" fill={VERMILION} />
 
-      {/* Little trees and lamps along the edges */}
-      {(
-        [
-          [236, 324, 12],
-          [254, 320, 9],
-          [490, 318, 10],
-          [690, 318, 9],
-          [968, 326, 11],
-        ] as [number, number, number][]
-      ).map(([x, y, r], i) => (
-        <g key={i} fill="#2f4f86">
-          <circle cx={x} cy={y - r} r={r} />
-          <circle cx={x + r * 0.7} cy={y - r * 0.5} r={r * 0.7} />
+      {/* Right: Koi Swap's stalls round the pond */}
+      <ellipse cx="760" cy="320" rx="44" ry="10" fill="#1f6a8c" />
+      <ellipse cx="748" cy="320" rx="8" ry="3" fill={CYAN} />
+      <ellipse cx="772" cy="320" rx="8" ry="3" fill={MAGENTA} />
+      {[
+        [712, "#c04fb0"],
+        [808, "#3fb8c9"],
+      ].map(([x, color]) => (
+        <g key={x as number}>
+          <rect x={(x as number) - 22} y="282" width="44" height="22" fill={WOOD} />
+          <path d={`M${(x as number) - 28} 284 L${(x as number) + 28} 284 L${(x as number) + 22} 266 L${(x as number) - 22} 266 Z`} fill={color as string} />
+          <circle cx={(x as number) + 14} cy="292" r="4" fill="#ffb36b" />
         </g>
       ))}
-      {[345, 505, 680, 800].map((x) => (
+
+      {/* Pines and lanterns */}
+      {[
+        [270, 312],
+        [430, 336],
+        [690, 340],
+        [960, 312],
+        [840, 338],
+      ].map(([x, y], i) => (
+        <g key={i}>
+          <rect x={x! - 2} y={y! - 10} width="4" height="10" fill="#5e3b30" />
+          <path d={`M${x! - 14} ${y! - 8} L${x} ${y! - 40} L${x! + 14} ${y! - 8} Z`} fill={i % 2 ? "#3f8a63" : "#357a57"} />
+        </g>
+      ))}
+      {[520, 680].map((x) => (
         <g key={x}>
-          <circle cx={x} cy="304" r="9" fill="url(#town-warm-glow)" />
-          <rect x={x - 1} y="306" width="2" height="18" fill="#8c7dfb" />
-          <circle cx={x} cy="304" r="3" fill={LIT} />
+          <rect x={x - 3} y="318" width="6" height="12" fill="#a6a9c9" />
+          <rect x={x - 6} y="310" width="12" height="9" fill="#ffe2a8" />
+          <circle cx={x} cy="314" r="12" fill="#ffe2a8" opacity="0.25" />
         </g>
       ))}
+
+      {/* A sky-boat with a lantern, drifting off the front */}
+      <path d="M560 380 Q600 400 640 380 Z" fill={WOOD} />
+      <rect x="598" y="344" width="3" height="36" fill="#5e3b30" />
+      <path d="M601 348 L626 374 L601 374 Z" fill="#efe9ff" />
+      <circle cx="568" cy="378" r="4" fill="#ffc46b" />
     </svg>
   );
 }

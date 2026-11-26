@@ -95,16 +95,17 @@ export function PathPicker({ persona, stars, onStart, onBack }: Props) {
             ‹
           </span>
           <span aria-hidden="true" className="text-xl leading-none">
-            🏘️
+            ⛩️
           </span>
-          {t.paths.backToTown}
+          {t.paths.backToIsland}
         </button>
         <Pipo mood="happy" className="h-16 w-16 drop-shadow-[0_6px_16px_rgba(45,36,112,0.35)]" />
-        <p className="text-sm font-black tracking-wide text-brand-700 uppercase grownup:text-fuchsia-300">
-          {who.emoji} {who.place} · {who.name}
+        <p className="text-sm font-black tracking-wide text-brand-700 uppercase night:text-cyan-300">
+          {who.emoji} {who.place}
         </p>
-        <h1 className="text-3xl font-black text-ink md:text-4xl grownup:text-white">{t.paths.title}</h1>
-        <p className="font-semibold text-gray-600 grownup:text-indigo-200">{t.paths.intro}</p>
+        <h1 className="text-3xl font-black text-ink md:text-4xl night:text-white">{t.paths.title}</h1>
+        <p className="font-semibold text-gray-600 night:text-indigo-200">{t.paths.intro}</p>
+        <p className="mt-2 inline-block rounded-full bg-cyan-50 px-3 py-0.5 text-xs font-extrabold text-cyan-900 ring-1 ring-cyan-200">🧪 {t.common.practice}</p>
       </header>
 
       <div ref={wrapper} className="relative">

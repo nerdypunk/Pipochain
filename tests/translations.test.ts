@@ -43,6 +43,7 @@ function shape(m: Mission) {
     tools: (m.tools ?? []).map((t) => ({
       name: t.name,
       app: t.app,
+      view: t.view,
       outcome: t.outcome,
       store: !!t.store,
       whenLabel: !!t.whenLabel,

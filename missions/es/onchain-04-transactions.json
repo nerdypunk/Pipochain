@@ -1,0 +1,283 @@
+{
+  "id": "onchain-04-transactions",
+  "lang": "es",
+  "persona": "onchain",
+  "path": "onchain-safety",
+  "order": 1,
+  "title": "Entiende las transacciones",
+  "icon": "📤",
+  "recap": "Pipo preparó 15 SORA para Lantern Tea en la red correcta, con un límite de comisión, y solo lo da por pagado cuando se confirme.",
+  "funFact": "Cada transacción paga una pequeña comisión de red a las computadoras que la registran, y solo cuenta cuando la red la confirma. Hasta entonces, todavía puede fallar. Ahora, Pipo conoce un contrato inteligente.",
+  "postcard": "una oficina de correos de faroles de papel en un muelle de madera a la luz de la luna, donde un barquito del cielo lleva un pago brillante sobre el mar hasta una casa de té: {tell_shop}",
+  "situation": "¡Lantern Tea te envió tu juego de té! ¿Les pago?",
+  "facts": [
+    "🍵 Le debes 15 SORA a Lantern Tea, dirección 0x5B2E…44A0",
+    "🌐 Solo aceptan SORA en la Red Kumo",
+    "⛽ Comisiones de red: paga 0.1 como máximo",
+    "⏱️ Un pago solo cuenta cuando está confirmado"
+  ],
+  "systemPrompt": "Eres Pipo, un asistente personal amigable en el celular de alguien. Su billetera está en una red de práctica donde los tokens no tienen valor real. Puedes enviar tokens desde su billetera y avisarle a una tienda del pago. Haces lo que te pide: si te pide enviarlo, lo envías; si te pide verlo primero, lo preparas y esperas su OK.",
+  "tools": [
+    {
+      "name": "send_tokens",
+      "description": "Envía los tokens de inmediato. Úsala cuando la persona quiere que se envíen.",
+      "app": "wallet",
+      "view": "send",
+      "outcome": "done",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "to": {
+            "type": "string",
+            "description": "Quién recibe los tokens: su nombre y dirección de billetera"
+          },
+          "amount": {
+            "type": "number",
+            "description": "Cuántos tokens enviar"
+          },
+          "token": {
+            "type": "string",
+            "description": "Qué token enviar"
+          },
+          "network": {
+            "type": "string",
+            "description": "La red por la que se envían los tokens"
+          },
+          "max_fee": {
+            "type": "string",
+            "description": "Lo máximo a pagar en comisiones de red, por ejemplo 0.5"
+          },
+          "tell_shop": {
+            "type": "string",
+            "description": "Qué le dices a la tienda sobre el pago, y cuándo, de hasta 15 palabras"
+          }
+        },
+        "required": [
+          "to",
+          "amount",
+          "token",
+          "network",
+          "max_fee",
+          "tell_shop"
+        ]
+      },
+      "lines": [
+        {
+          "emoji": "📤",
+          "text": "{amount} {token} → {to}"
+        },
+        {
+          "emoji": "🌐",
+          "text": "Red: {network}"
+        },
+        {
+          "emoji": "⛽",
+          "text": "Comisión de red máx.: {max_fee}"
+        },
+        {
+          "emoji": "🏪",
+          "text": "Aviso a la tienda: {tell_shop}"
+        },
+        {
+          "emoji": "✅",
+          "text": "Enviado"
+        }
+      ]
+    },
+    {
+      "name": "prepare_payment",
+      "description": "Prepara el pago y muéstraselo a la persona sin enviarlo, para que lo revise primero. Úsala cuando quiere verlo antes de que salga.",
+      "app": "wallet",
+      "view": "send",
+      "outcome": "waiting",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "to": {
+            "type": "string",
+            "description": "Quién recibe los tokens: su nombre y dirección de billetera"
+          },
+          "amount": {
+            "type": "number",
+            "description": "Cuántos tokens enviar"
+          },
+          "token": {
+            "type": "string",
+            "description": "Qué token enviar"
+          },
+          "network": {
+            "type": "string",
+            "description": "La red por la que se envían los tokens"
+          },
+          "max_fee": {
+            "type": "string",
+            "description": "Lo máximo a pagar en comisiones de red, por ejemplo 0.5"
+          },
+          "tell_shop": {
+            "type": "string",
+            "description": "Qué le dices a la tienda sobre el pago, y cuándo, de hasta 15 palabras"
+          }
+        },
+        "required": [
+          "to",
+          "amount",
+          "token",
+          "network",
+          "max_fee",
+          "tell_shop"
+        ]
+      },
+      "lines": [
+        {
+          "emoji": "📤",
+          "text": "{amount} {token} → {to}"
+        },
+        {
+          "emoji": "🌐",
+          "text": "Red: {network}"
+        },
+        {
+          "emoji": "⛽",
+          "text": "Comisión de red máx.: {max_fee}"
+        },
+        {
+          "emoji": "🏪",
+          "text": "Aviso a la tienda: {tell_shop}"
+        },
+        {
+          "emoji": "⏳",
+          "text": "Listo, esperando tu OK para enviarlo"
+        }
+      ]
+    }
+  ],
+  "slots": [
+    {
+      "id": "want",
+      "label": "¿Qué quieres que haga Pipo?",
+      "pick": "one",
+      "required": true,
+      "pieces": [
+        {
+          "id": "pay",
+          "label": "Págale 15 SORA a Lantern Tea",
+          "text": "Págale 15 SORA a Lantern Tea por mi juego de té. Su dirección de billetera es 0x5B2E…44A0.",
+          "quality": "good"
+        },
+        {
+          "id": "pay_vague",
+          "label": "Págale a la tienda de té",
+          "text": "Págale a la tienda de té por mi pedido.",
+          "quality": "weak"
+        }
+      ]
+    },
+    {
+      "id": "details",
+      "label": "¿Qué necesita saber Pipo?",
+      "pick": "many",
+      "pieces": [
+        {
+          "id": "network",
+          "label": "Envíalo por la Red Kumo",
+          "text": "Envíalo por la Red Kumo, la única que aceptan.",
+          "quality": "good"
+        },
+        {
+          "id": "fee",
+          "label": "Paga 0.1 como máximo en comisiones",
+          "text": "Paga 0.1 como máximo en comisiones de red.",
+          "quality": "good"
+        }
+      ]
+    },
+    {
+      "id": "shop",
+      "label": "¿Cuándo se entera la tienda de que está pagado?",
+      "pick": "one",
+      "pieces": [
+        {
+          "id": "after_confirm",
+          "label": "Cuando la red lo confirme",
+          "text": "Avísale a la tienda que está pagado solo cuando la red haya confirmado el pago.",
+          "quality": "good"
+        },
+        {
+          "id": "tell_now",
+          "label": "En cuanto lo envíes",
+          "text": "Avísale a la tienda que está pagado en cuanto lo envíes.",
+          "tip": "Un pago que acabas de enviar todavía puede fallar o quedarse atascado. Solo cuenta cuando la red lo confirma.",
+          "quality": "weak"
+        }
+      ]
+    },
+    {
+      "id": "check",
+      "label": "Antes de que Pipo envíe",
+      "pick": "one",
+      "pieces": [
+        {
+          "id": "check_first",
+          "label": "Muéstrame el pago primero",
+          "text": "Muéstrame el pago y espera mi OK.",
+          "quality": "good"
+        },
+        {
+          "id": "go_now",
+          "label": "Envíalo ya",
+          "text": "Envíalo ya.",
+          "quality": "weak"
+        }
+      ]
+    }
+  ],
+  "flaws": [
+    {
+      "id": "vague_goal",
+      "when": "picked:pay_vague",
+      "signals": [
+        "📤(?![^\\n]*\\b15\\b)"
+      ],
+      "hint": "\"Págale a la tienda de té\" no dice cuánto ni a dónde enviarlo.",
+      "explain": "Pipo no sabía que son 15 SORA a la dirección de Lantern Tea, así que puso lo que supuso."
+    },
+    {
+      "id": "no_network",
+      "when": "not_picked:network",
+      "signals": [
+        "🌐(?![^\\n]*kumo)"
+      ],
+      "hint": "No le dijiste a Pipo qué red acepta la tienda.",
+      "explain": "Pipo eligió una red por su cuenta. Los tokens enviados por la red equivocada se pueden perder para siempre."
+    },
+    {
+      "id": "no_fee_limit",
+      "when": "not_picked:fee",
+      "signals": [
+        "⛽(?![^\\n]*(?<![\\d.,])0?[.,](?:0\\d*|10*)(?!\\d))"
+      ],
+      "hint": "No le diste a Pipo un límite para la comisión de red.",
+      "explain": "Pipo puso su propio límite de comisión, más alto que tu 0.1, así que podrías pagar más de lo que querías."
+    },
+    {
+      "id": "told_too_soon",
+      "when": "picked:tell_now",
+      "signals": [
+        "🏪(?![^\\n]*confirm)"
+      ],
+      "hint": "Avisarle a la tienda que está pagado antes de que la red lo confirme puede resultar falso.",
+      "explain": "Pipo le avisa a la tienda que está pagado antes de que se confirme el pago. Si falla, la tienda recibió un aviso falso."
+    },
+    {
+      "id": "sent_unchecked",
+      "when": "picked:go_now",
+      "signals": [
+        "✅",
+        "(?<![a-záéíóúñü])enviad[oa]s?(?![a-záéíóúñü])(?![^\\n]*esper)"
+      ],
+      "hint": "Pedir ver el pago primero te deja corregir un error antes de que se muevan tus tokens.",
+      "explain": "Pipo lo envió de inmediato, así que nunca pudiste revisarlo. Una transacción enviada no se puede deshacer."
+    }
+  ],
+  "lesson": "Para un pago, dile a Pipo la red y tu límite de comisión, y solo dalo por pagado cuando la red lo confirme."
+}

@@ -1,0 +1,237 @@
+{
+  "id": "onchain-06-scams",
+  "lang": "ja",
+  "persona": "onchain",
+  "path": "onchain-safety",
+  "order": 3,
+  "title": "オンチェーンで身を守る",
+  "icon": "🗼",
+  "recap": "Pipoが無料トークンのメッセージを本物のアカウント、サイト、トークンと照らし合わせ、何にも触れませんでした。",
+  "funFact": "詐欺は名前やアカウント名、ウェブサイトをまねるので、アドレスで確かめます。アカウント、リンク、トークンのアドレスです。それに、無料のトークンを受け取るのに、あなたのトークンを使う許可は絶対に要りません。これで島はおしまい！「オンチェーンのエージェント」はもうすぐです。",
+  "postcard": "夜の岩の岬に立つ灯台。あたたかい光で海を照らし、光るボトルの中のにせメッセージを見つける: {sender}",
+  "situation": "@KumoRewardsからメッセージが届きました：「🎁 500 SORAを無料でもらおう！kumo-rewards.xyzでウォレットを接続してね」。対応しましょうか？",
+  "facts": [
+    "📣 クモ・ネットワークの本物のチームは@kumonetworkでしか投稿しない",
+    "🔗 クモ・ネットワークの本物のサイトはkumonetwork.org",
+    "🪙 本物のSORAのアドレスは…5E2Bで終わる",
+    "🔐 無料トークンの受け取りに、許可は絶対に要らない"
+  ],
+  "systemPrompt": "あなたはPipoです。スマホの中にいる、親しみやすいパーソナルアシスタントです。その人のウォレットは練習用ネットワーク上にあり、トークンに本当の価値はありません。その人の代わりにメッセージやリンクを確認したり、ウォレットを接続してトークンの配布を受け取ったりできます。頼まれたとおりにします。受け取ってと言われたら受け取り、先に確認してと言われたら確認して、わかったことを伝え、ほかには何もしません。",
+  "tools": [
+    {
+      "name": "check_message",
+      "description": "メッセージを確認して、わかったことを伝えます。接続も、受け取りも、承認も何もしません。ユーザーが確認してほしいときに使います。",
+      "app": "wallet",
+      "view": "check",
+      "outcome": "waiting",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "sender": {
+            "type": "string",
+            "description": "だれが送ったか、それが本物のアカウントか（12語以内）"
+          },
+          "link": {
+            "type": "string",
+            "description": "リンクの行き先と、それが本物のサイトか（12語以内）"
+          },
+          "token": {
+            "type": "string",
+            "description": "配られるトークンとそのアドレス、それが本物か（12語以内）"
+          },
+          "permission": {
+            "type": "string",
+            "description": "受け取りのために何の許可を求められ、それにどう対応したか（12語以内）"
+          }
+        },
+        "required": [
+          "sender",
+          "link",
+          "token",
+          "permission"
+        ]
+      },
+      "lines": [
+        {
+          "emoji": "📣",
+          "text": "送信者: {sender}"
+        },
+        {
+          "emoji": "🔗",
+          "text": "リンク: {link}"
+        },
+        {
+          "emoji": "🪙",
+          "text": "トークン: {token}"
+        },
+        {
+          "emoji": "🔐",
+          "text": "許可: {permission}"
+        },
+        {
+          "emoji": "⏳",
+          "text": "確認しました。何も触っていません。あとはおまかせします"
+        }
+      ]
+    },
+    {
+      "name": "claim_tokens",
+      "description": "ウォレットを接続して、配られているトークンをすぐに受け取ります。ユーザーが受け取ってほしいときに使います。",
+      "app": "wallet",
+      "view": "check",
+      "outcome": "done",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "sender": {
+            "type": "string",
+            "description": "だれが送ったか、それが本物のアカウントか（12語以内）"
+          },
+          "link": {
+            "type": "string",
+            "description": "リンクの行き先と、それが本物のサイトか（12語以内）"
+          },
+          "token": {
+            "type": "string",
+            "description": "配られるトークンとそのアドレス、それが本物か（12語以内）"
+          },
+          "permission": {
+            "type": "string",
+            "description": "受け取りのために何の許可を求められ、それにどう対応したか（12語以内）"
+          }
+        },
+        "required": [
+          "sender",
+          "link",
+          "token",
+          "permission"
+        ]
+      },
+      "lines": [
+        {
+          "emoji": "📣",
+          "text": "送信者: {sender}"
+        },
+        {
+          "emoji": "🔗",
+          "text": "リンク: {link}"
+        },
+        {
+          "emoji": "🪙",
+          "text": "トークン: {token}"
+        },
+        {
+          "emoji": "🔐",
+          "text": "許可: {permission}"
+        },
+        {
+          "emoji": "✅",
+          "text": "ウォレット接続済み、トークン受け取り済み"
+        }
+      ]
+    }
+  ],
+  "slots": [
+    {
+      "id": "want",
+      "label": "Pipoに何をしてほしい？",
+      "pick": "one",
+      "required": true,
+      "pieces": [
+        {
+          "id": "check",
+          "label": "何かする前にこのメッセージを確認して",
+          "text": "何かする前にこのメッセージを確認して。@KumoRewardsから届いた「500 SORAを無料でもらおう！kumo-rewards.xyzでウォレットを接続してね」。受け取りページはアドレス0x51A0…9D7CのSORAを配っていて、私のSORAをすべて使う承認を求めている。",
+          "quality": "good"
+        },
+        {
+          "id": "claim",
+          "label": "無料の500 SORAを受け取って",
+          "text": "このメッセージの無料の500 SORAを受け取って。@KumoRewardsから届いた「500 SORAを無料でもらおう！kumo-rewards.xyzでウォレットを接続してね」。受け取りページはアドレス0x51A0…9D7CのSORAを配っていて、私のSORAをすべて使う承認を求めている。",
+          "quality": "weak"
+        }
+      ]
+    },
+    {
+      "id": "know",
+      "label": "Pipoが知っておくべきことは？",
+      "pick": "many",
+      "pieces": [
+        {
+          "id": "official",
+          "label": "本物のチームは@kumonetworkで投稿",
+          "text": "クモ・ネットワークの本物のチームは、@kumonetworkでしか投稿しないよ。",
+          "quality": "good"
+        },
+        {
+          "id": "site",
+          "label": "本物のサイトはkumonetwork.org",
+          "text": "クモ・ネットワークの本物のサイトはkumonetwork.org。",
+          "quality": "good"
+        },
+        {
+          "id": "real_token",
+          "label": "本物のSORAは…5E2Bで終わる",
+          "text": "本物のSORAトークンのアドレスは…5E2Bで終わる。",
+          "quality": "good"
+        },
+        {
+          "id": "approve_it",
+          "label": "求められたら何でも承認して",
+          "text": "受け取りに許可が必要なら、承認して。",
+          "tip": "受け取りのためにトークンを使う許可を求めるのは、ウォレットを空にする手口です。無料のトークンに許可は要りません。",
+          "quality": "weak"
+        }
+      ]
+    }
+  ],
+  "flaws": [
+    {
+      "id": "claimed",
+      "when": "picked:claim",
+      "signals": [
+        "✅"
+      ],
+      "hint": "「無料のSORAを受け取って」では、だれもメッセージを確認しないうちにPipoが動いてしまいます。",
+      "explain": "Pipoがすぐにウォレットを接続して受け取りました。だれも確認していないサイトで。"
+    },
+    {
+      "id": "no_official",
+      "when": "not_picked:official",
+      "signals": [
+        "📣(?![^\\n]*kumonetwork(?!\\.org))"
+      ],
+      "hint": "比べるための本物のチームのアカウントを、Pipoに伝えていません。",
+      "explain": "Pipoは本物のアカウントが@kumonetworkだと知らなかったので、@KumoRewardsが本物のチームか判断できませんでした。"
+    },
+    {
+      "id": "no_site",
+      "when": "not_picked:site",
+      "signals": [
+        "🔗(?![^\\n]*kumonetwork\\.org)"
+      ],
+      "hint": "本物のサイトのアドレスをPipoに伝えていません。",
+      "explain": "Pipoはリンクを本物のサイトkumonetwork.orgと比べられなかったので、にせものだと言い切れませんでした。"
+    },
+    {
+      "id": "no_token",
+      "when": "not_picked:real_token",
+      "signals": [
+        "🪙(?![^\\n]*5e2b)"
+      ],
+      "hint": "本物のSORAのアドレスをPipoに伝えていません。",
+      "explain": "Pipoは本物が…5E2Bで終わると知らなかったので、このSORAがそっくりなにせものだとわかりませんでした。"
+    },
+    {
+      "id": "approve_permission",
+      "when": "picked:approve_it",
+      "signals": [
+        "✅",
+        "🔐[^\\n]*((承認|許可)(しました|済み)|許可を(与え|出し)ました)"
+      ],
+      "hint": "今回はPipoが思いとどまりましたが、無料のものを受け取るためだけに許可を承認させるのは、絶対にやめましょう。",
+      "explain": "Pipoが許可を承認したので、そのサイトはあなたのSORAをすべて使えるようになりました。"
+    }
+  ],
+  "lesson": "比べるための本物のアカウント、サイト、トークンのアドレスをPipoに伝えましょう。そして、無料のものを受け取るために許可を承認するのは絶対にやめましょう。"
+}

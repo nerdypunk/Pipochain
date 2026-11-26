@@ -1,6 +1,5 @@
-// On phones the town reads like an app: a tab bar along the bottom (like Twitter's) instead of a
-// grid of small buttons in the header. You (your streak and stars), today's ranking, the language
-// and the sound. Wider screens keep the header buttons, so this only shows below `sm`.
+// On phones the island reads like an app: a tab bar along the bottom instead of a grid of small
+// buttons in the header. You (your streak and stars), Pipo's garage, the language and the sound. Wider screens keep the header buttons, so this only shows below `sm`.
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { play } from "../../app/sound.ts";
 import { useLang } from "../../i18n/index.tsx";
@@ -17,16 +16,16 @@ interface Props {
   streak: number;
   stars: number;
   pathsDone: number;
-  onRanking: () => void;
+  onGarage: () => void;
 }
 
-export function PhoneTabBar({ streak, stars, pathsDone, onRanking }: Props) {
+export function PhoneTabBar({ streak, stars, pathsDone, onGarage }: Props) {
   const { t } = useLang();
   const [showMe, setShowMe] = useState(false);
   return (
     <>
       <nav
-        aria-label={t.town.tabs}
+        aria-label={t.island.tabs}
         className="fixed inset-x-0 bottom-0 z-[46] flex h-[calc(4rem+env(safe-area-inset-bottom))] items-start gap-1 border-t border-brand-100 bg-white/95 px-2 pt-1.5 pb-[env(safe-area-inset-bottom)] shadow-[0_-8px_24px_-12px_rgb(45_36_112/0.35)] sm:hidden"
       >
         <button
@@ -41,23 +40,21 @@ export function PhoneTabBar({ streak, stars, pathsDone, onRanking }: Props) {
           className={`${TAB} ${showMe ? "text-brand-600" : ""}`}
         >
           <UserIcon />
-          {t.town.tabYou}
+          {t.island.tabYou}
         </button>
         <button
           type="button"
-          aria-haspopup="dialog"
-          data-board-toggle=""
           onClick={() => {
             play("tap");
-            onRanking();
+            onGarage();
           }}
           className={TAB}
         >
-          <TrophyIcon />
-          {t.town.tabRanking}
+          <WrenchIcon />
+          {t.island.tabGarage}
         </button>
         <LangSwitch tab={<GlobeIcon />} className={TAB} />
-        <SoundButton tab={t.town.tabSound} className={TAB} />
+        <SoundButton tab={t.island.tabSound} className={TAB} />
       </nav>
       {showMe && <MeSheet streak={streak} stars={stars} pathsDone={pathsDone} onClose={() => setShowMe(false)} />}
     </>
@@ -65,7 +62,7 @@ export function PhoneTabBar({ streak, stars, pathsDone, onRanking }: Props) {
 }
 
 /** Your progress on this device, in a card just above the tab bar. */
-function MeSheet({ streak, stars, pathsDone, onClose }: Omit<Props, "onRanking"> & { onClose: () => void }) {
+function MeSheet({ streak, stars, pathsDone, onClose }: Omit<Props, "onGarage"> & { onClose: () => void }) {
   const { t } = useLang();
   const close = useRef<HTMLButtonElement>(null);
   const panel = useRef<HTMLElement>(null);
@@ -78,9 +75,9 @@ function MeSheet({ streak, stars, pathsDone, onClose }: Omit<Props, "onRanking">
   }, [onClose]);
 
   const tiles = [
-    { icon: "🔥", value: streak, label: t.town.streak },
-    { icon: "★", value: stars, label: t.town.stars },
-    { icon: "🏅", value: pathsDone, label: t.town.mePaths },
+    { icon: "🔥", value: streak, label: t.island.streak },
+    { icon: "★", value: stars, label: t.island.stars },
+    { icon: "🏅", value: pathsDone, label: t.island.mePaths },
   ];
   return (
     <div className="pointer-events-none fixed inset-0 z-[55]">
@@ -93,7 +90,7 @@ function MeSheet({ streak, stars, pathsDone, onClose }: Omit<Props, "onRanking">
         <div className="flex items-center gap-3">
           <Pipo mood="happy" className="h-12 w-12 shrink-0" />
           <h2 id="me-title" className="flex-1 text-lg font-black text-ink">
-            {t.town.meTitle}
+            {t.island.meTitle}
           </h2>
           <button
             ref={close}
@@ -116,7 +113,7 @@ function MeSheet({ streak, stars, pathsDone, onClose }: Omit<Props, "onRanking">
             </li>
           ))}
         </ul>
-        <p className="mt-3 text-center text-[11px] font-semibold text-gray-500">{t.town.meNote}</p>
+        <p className="mt-3 text-center text-[11px] font-semibold text-gray-500">{t.island.meNote}</p>
       </section>
     </div>
   );
@@ -139,12 +136,10 @@ function UserIcon() {
   );
 }
 
-function TrophyIcon() {
+function WrenchIcon() {
   return (
     <Icon>
-      <path d="M8 4h8v5a4 4 0 0 1-8 0V4Z" />
-      <path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4" />
-      <path d="M12 13v4M9 21h6M10 17h4" />
+      <path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L4 17l3 3 5.3-5.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4 2.5-2.5Z" />
     </Icon>
   );
 }

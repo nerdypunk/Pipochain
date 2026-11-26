@@ -1,34 +1,17 @@
-// Cloudflare Worker config. Workers Builds runs `npm run build` then `npx wrangler deploy` on every
-// push to main. The key is a secret set in the dashboard (MODEL_API_KEY), never in this file.
+// Cloudflare Worker config. Deploy with `npm run build` then `npx wrangler deploy` (or connect
+// Workers Builds to the GitHub repo). The key is a secret (MODEL_API_KEY), never in this file:
+//   npx wrangler secret put MODEL_API_KEY
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "pipodojo",
+  "name": "pipochain",
   "main": "worker/index.js",
   "compatibility_date": "2026-10-01",
   "assets": {
     "directory": "./dist",
-    // Only the API and the waitlist dashboard run code; the game itself is plain files.
-    "run_worker_first": ["/api/*", "/admin", "/admin/*"]
-  },
-  // The waitlist dashboard (/admin, functions/admin) sits behind a Cloudflare Access login and checks
-  // it again itself against these two settings. Neither is a secret: they only say which Access login
-  // to trust (the team's sign-in domain and the Access application's audience tag). Without them,
-  // /admin lets nobody in.
-  "vars": {
-    "ACCESS_TEAM_DOMAIN": "crimson-dawn-5c34.cloudflareaccess.com",
-    "ACCESS_AUD": "96033b922576fbda758bda3d8760fcf54840cce856542db0a4eda26c4221c8d5"
+    // Only the API runs code; the playground itself is plain files.
+    "run_worker_first": ["/api/*"]
   },
   "observability": { "enabled": true },
-  // Today's leaderboard (functions/api/leaderboard.js): daily star totals per country, and
-  // one-time receipts for real answers. No personal data. The tables are made on first use.
-  "d1_databases": [
-    { "binding": "DB", "database_name": "pipodojo-leaderboard", "database_id": "bcb2faf7-0684-4710-951e-e8651141be2c" }
-  ],
-  // The daily waitlist digest (functions/api/digest.js): sent through Cloudflare Email Service by
-  // this binding, every morning at 13:00 UTC (7am in Honduras). The address it goes to is a secret
-  // (DIGEST_TO), and so is the key for sending it by hand (DIGEST_KEY).
-  "send_email": [{ "name": "DIGEST" }],
-  "triggers": { "crons": ["0 13 * * *"] },
   // Deploys keep any variables set in the dashboard instead of wiping them (secrets always stay).
   "keep_vars": true
 }

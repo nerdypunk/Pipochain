@@ -4,39 +4,31 @@ import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { drawShareCard, type ShareInfo } from "./shareCard.ts";
-import { fetchCountry } from "../app/leaderboard.ts";
-import { countryName } from "../game/countries.ts";
 import { useLang } from "../i18n/index.tsx";
 
 interface Props {
   open: boolean;
   /** Everything for the card. `postcard` is null while Muse Image is still painting. */
-  info: Omit<ShareInfo, "site" | "words" | "country">;
+  info: Omit<ShareInfo, "site" | "words">;
   painting: boolean;
   onClose: () => void;
 }
 
-/** How long the card waits to learn the player's country before drawing without it. */
-const COUNTRY_WAIT_MS = 2500;
-
-const site = () => (/^(localhost|127\.|\[::1\])/.test(window.location.hostname) ? "Pipodojo" : window.location.host);
+const site = () => (/^(localhost|127\.|\[::1\])/.test(window.location.hostname) ? "Pipochain" : window.location.host);
 
 export function ShareSheet({ open, info, painting, onClose }: Props) {
   const still = useReducedMotion();
   const [card, setCard] = useState<{ blob: Blob; url: string } | null>(null);
   const [note, setNote] = useState<string | null>(null);
   const { lang, t } = useLang();
-  const text = t.share.caption(info.brag, site() === "Pipodojo" ? "" : window.location.origin);
+  const text = t.share.caption(info.brag, site() === "Pipochain" ? "" : window.location.origin);
 
   // Draw the card when the sheet opens (and again once the postcard is ready).
   useEffect(() => {
     if (!open || painting) return;
     let canceled = false;
     let url = "";
-    // The player's country goes on the card too; if it takes too long, the card goes without it.
-    const code = Promise.race([fetchCountry(), new Promise<null>((done) => setTimeout(() => done(null), COUNTRY_WAIT_MS))]);
-    void code
-      .then((c) => drawShareCard({ ...info, country: c ? { code: c, name: countryName(c, lang) } : null, site: site(), words: t.card }))
+    void drawShareCard({ ...info, site: site(), words: t.card })
       .then((blob) => {
         if (canceled) return;
         url = URL.createObjectURL(blob);
@@ -63,7 +55,7 @@ export function ShareSheet({ open, info, painting, onClose }: Props) {
   const share = async () => {
     if (!file) return;
     try {
-      await navigator.share({ files: [file], title: "Pipodojo", text });
+      await navigator.share({ files: [file], title: "Pipochain", text });
     } catch {
       // Closed the share menu: nothing to do.
     }

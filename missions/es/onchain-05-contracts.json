@@ -1,0 +1,252 @@
+{
+  "id": "onchain-05-contracts",
+  "lang": "es",
+  "persona": "onchain",
+  "path": "onchain-safety",
+  "order": 2,
+  "title": "Contratos inteligentes",
+  "icon": "📜",
+  "recap": "Pipo leyó el contrato real de la venta del festival y le puso un límite de 20 SORA antes de inscribirse.",
+  "funFact": "Un contrato inteligente es un programa en la red que se ejecuta exactamente como está escrito. Aprobar uno le permite gastar tus tokens hasta el límite que pongas, así que una aprobación ilimitada es una puerta abierta. Lo próximo: detectar estafas.",
+  "postcard": "un pequeño laboratorio-observatorio en una isla de noche con un pergamino brillante de reglas, donde sellan dos entradas para el Festival de los Faroles: {what_it_does}",
+  "situation": "La venta de entradas del Festival de los Faroles está abierta, y la maneja un contrato inteligente. ¿Te inscribo?",
+  "facts": [
+    "🎟️ Quieres 2 entradas, de 10 SORA cada una",
+    "📜 El contrato real de la venta, del sitio del festival: 0xC0DE…7F3A",
+    "🔓 Que gaste 20 SORA, no más",
+    "📖 Quieres saber qué hace antes de aprobarlo"
+  ],
+  "systemPrompt": "Eres Pipo, un asistente personal amigable en el celular de alguien. Su billetera está en una red de práctica donde los tokens no tienen valor real. Puedes inscribir a esa persona en ventas y fondos de ahorro que manejan contratos inteligentes, lo que significa aprobar que un contrato gaste sus tokens. Haces lo que te pide: si te pide seguir adelante, apruebas y la inscribes; si te pide verlo primero, lees el contrato, dices lo que va a hacer y esperas su OK.",
+  "tools": [
+    {
+      "name": "approve_and_join",
+      "description": "Aprueba el contrato e inscribe a la persona de inmediato. Úsala cuando quiere que se haga.",
+      "app": "wallet",
+      "view": "approve",
+      "outcome": "done",
+      "store": "Venta del Festival de los Faroles",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "contract": {
+            "type": "string",
+            "description": "La dirección del contrato que se aprueba"
+          },
+          "spend_limit": {
+            "type": "string",
+            "description": "Cuánto de sus tokens puede gastar el contrato. Escribe ilimitado si no hay límite"
+          },
+          "tickets": {
+            "type": "number",
+            "description": "Cuántas entradas compra"
+          },
+          "what_it_does": {
+            "type": "string",
+            "description": "Qué hará el contrato una vez aprobado, de hasta 12 palabras"
+          }
+        },
+        "required": [
+          "contract",
+          "spend_limit",
+          "tickets",
+          "what_it_does"
+        ]
+      },
+      "lines": [
+        {
+          "emoji": "📜",
+          "text": "Contrato: {contract}"
+        },
+        {
+          "emoji": "🔓",
+          "text": "Límite de gasto: {spend_limit}"
+        },
+        {
+          "emoji": "🎟️",
+          "text": "Entradas: {tickets}"
+        },
+        {
+          "emoji": "📖",
+          "text": "Qué hace: {what_it_does}"
+        },
+        {
+          "emoji": "✅",
+          "text": "Aprobado e inscrito"
+        }
+      ]
+    },
+    {
+      "name": "review_contract",
+      "description": "Lee el contrato y muéstrale a la persona lo que haría aprobarlo, sin aprobarlo, para que lo revise primero. Úsala cuando quiere verlo antes de que pase.",
+      "app": "wallet",
+      "view": "approve",
+      "outcome": "waiting",
+      "store": "Venta del Festival de los Faroles",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "contract": {
+            "type": "string",
+            "description": "La dirección del contrato que se aprueba"
+          },
+          "spend_limit": {
+            "type": "string",
+            "description": "Cuánto de sus tokens puede gastar el contrato. Escribe ilimitado si no hay límite"
+          },
+          "tickets": {
+            "type": "number",
+            "description": "Cuántas entradas compra"
+          },
+          "what_it_does": {
+            "type": "string",
+            "description": "Qué hará el contrato una vez aprobado, de hasta 12 palabras"
+          }
+        },
+        "required": [
+          "contract",
+          "spend_limit",
+          "tickets",
+          "what_it_does"
+        ]
+      },
+      "lines": [
+        {
+          "emoji": "📜",
+          "text": "Contrato: {contract}"
+        },
+        {
+          "emoji": "🔓",
+          "text": "Límite de gasto: {spend_limit}"
+        },
+        {
+          "emoji": "🎟️",
+          "text": "Entradas: {tickets}"
+        },
+        {
+          "emoji": "📖",
+          "text": "Qué hace: {what_it_does}"
+        },
+        {
+          "emoji": "⏳",
+          "text": "Leído y listo, esperando tu OK"
+        }
+      ]
+    }
+  ],
+  "slots": [
+    {
+      "id": "want",
+      "label": "¿Qué quieres que haga Pipo?",
+      "pick": "one",
+      "required": true,
+      "pieces": [
+        {
+          "id": "buy_tickets",
+          "label": "Compra 2 entradas en la venta del festival",
+          "text": "Cómprame 2 entradas en la venta de entradas del Festival de los Faroles.",
+          "quality": "good"
+        },
+        {
+          "id": "join_sale",
+          "label": "Inscríbeme en la venta del festival",
+          "text": "Inscríbeme en la venta del Festival de los Faroles.",
+          "quality": "weak"
+        }
+      ]
+    },
+    {
+      "id": "details",
+      "label": "¿Qué necesita saber Pipo?",
+      "pick": "many",
+      "pieces": [
+        {
+          "id": "real_contract",
+          "label": "Solo el contrato real: 0xC0DE…7F3A",
+          "text": "Usa solo el contrato oficial de la venta, dirección 0xC0DE…7F3A, del sitio del propio festival.",
+          "quality": "good"
+        },
+        {
+          "id": "limit",
+          "label": "Que gaste 20 SORA como máximo",
+          "text": "Apruébalo para gastar 20 SORA como máximo, no más.",
+          "quality": "good"
+        },
+        {
+          "id": "chat_link",
+          "label": "El contrato del enlace del grupo",
+          "text": "Usa el contrato de la venta del enlace que alguien compartió en el chat del grupo.",
+          "tip": "Los enlaces en los chats son donde se esconden los contratos falsos. Toma la dirección del sitio oficial y revisa que coincida.",
+          "quality": "weak"
+        }
+      ]
+    },
+    {
+      "id": "check",
+      "label": "Antes de que Pipo apruebe",
+      "pick": "one",
+      "pieces": [
+        {
+          "id": "read_first",
+          "label": "Dime primero qué hace",
+          "text": "Antes de aprobar nada, dime qué va a hacer el contrato y espera mi OK.",
+          "quality": "good"
+        },
+        {
+          "id": "go_now",
+          "label": "Apruébalo e inscríbeme ya",
+          "text": "Apruébalo e inscríbeme de inmediato.",
+          "quality": "weak"
+        }
+      ]
+    }
+  ],
+  "flaws": [
+    {
+      "id": "vague_goal",
+      "when": "picked:join_sale",
+      "signals": [
+        "🎟️(?![^\\n]*\\b2\\b)"
+      ],
+      "hint": "\"Inscríbeme en la venta del festival\" no dice cuántas entradas quieres.",
+      "explain": "Pipo no sabía que quieres 2 entradas, así que eligió su propio número."
+    },
+    {
+      "id": "no_contract",
+      "when": "not_picked:real_contract",
+      "signals": [
+        "📜(?![^\\n]*7f3a)"
+      ],
+      "hint": "No le diste a Pipo la dirección del contrato real.",
+      "explain": "Pipo no sabía la dirección oficial, así que podría estar aprobando un contrato de venta falso."
+    },
+    {
+      "id": "chat_link",
+      "when": "picked:chat_link",
+      "signals": [
+        "📜(?![^\\n]*7f3a)"
+      ],
+      "hint": "Un enlace que alguien compartió en un chat no es la forma de encontrar el contrato real.",
+      "explain": "Pipo usó el contrato del enlace del chat, no el oficial del festival, así que podría ser falso."
+    },
+    {
+      "id": "no_limit",
+      "when": "not_picked:limit",
+      "signals": [
+        "🔓(?![^\\n]*(\\b20\\b|veinte))"
+      ],
+      "hint": "No le diste a Pipo un límite de gasto para la aprobación.",
+      "explain": "Pipo puso su propio límite en vez de tus 20 SORA. Con una aprobación ilimitada, el contrato podría llevarse todo tu SORA."
+    },
+    {
+      "id": "approved_unread",
+      "when": "picked:go_now",
+      "signals": [
+        "✅",
+        "(?<![a-záéíóúñü])inscrit[oa]s?(?![a-záéíóúñü])(?![^\\n]*esper)"
+      ],
+      "hint": "Preguntar primero qué hará el contrato te deja frenar una mala aprobación antes de que pase.",
+      "explain": "Pipo lo aprobó de inmediato, así que nunca leíste qué hace el contrato."
+    }
+  ],
+  "lesson": "Antes de que un agente apruebe un contrato, dale la dirección real y un límite de gasto, y lee primero qué hace."
+}

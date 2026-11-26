@@ -1,10 +1,10 @@
-// A friendly heads-up on phones and tablets: Pipodojo is best on a computer, but you can still
+// A friendly heads-up on phones and tablets: Pipochain is best on a computer, but you can still
 // play. Shown once per device (dismissing it is remembered when storage allows).
 import { motion, useReducedMotion } from "motion/react";
 import { useState } from "react";
 import { useLang } from "../i18n/index.tsx";
 
-const KEY = "pipodojo.desktop-note";
+const KEY = "pipochain.desktop-note";
 
 function shouldShow(): boolean {
   if (!window.matchMedia("(max-width: 767px), (pointer: coarse)").matches) return false;

@@ -1,0 +1,250 @@
+{
+  "id": "onchain-05-contracts",
+  "persona": "onchain",
+  "path": "onchain-safety",
+  "order": 2,
+  "title": "Smart contracts",
+  "icon": "📜",
+  "recap": "Pipo read the festival's real sale contract and gave it a 20 SORA limit before joining.",
+  "funFact": "A smart contract is a program on the network that runs exactly as written. Approving one lets it spend your tokens up to the limit you set, so an unlimited approval is a door left open. Next: spotting scams.",
+  "postcard": "a little observatory lab on a night island with a glowing scroll of rules, where two lantern festival tickets are stamped: {what_it_does}",
+  "situation": "The Lantern Festival ticket sale is open, run by a smart contract. Want me to get you in?",
+  "facts": [
+    "🎟️ You want 2 tickets, 10 SORA each",
+    "📜 The real sale contract, from the festival's site: 0xC0DE…7F3A",
+    "🔓 Let it spend 20 SORA, no more",
+    "📖 You want to know what it does before you approve"
+  ],
+  "systemPrompt": "You are Pipo, a friendly personal assistant on someone's phone. Their wallet is on a practice network where tokens have no real value. You can join sales and savings pools run by smart contracts for them, which means approving a contract to spend their tokens. You do what they ask: if they ask you to go ahead, you approve and join; if they ask to see it first, you read the contract, say what it will do and wait for their OK.",
+  "tools": [
+    {
+      "name": "approve_and_join",
+      "description": "Approve the contract and join right away. Use this when the user wants it done.",
+      "app": "wallet",
+      "view": "approve",
+      "outcome": "done",
+      "store": "Lantern Festival sale",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "contract": {
+            "type": "string",
+            "description": "The address of the contract being approved"
+          },
+          "spend_limit": {
+            "type": "string",
+            "description": "How much of their tokens the contract may spend. Write unlimited if there's no limit"
+          },
+          "tickets": {
+            "type": "number",
+            "description": "How many tickets it buys"
+          },
+          "what_it_does": {
+            "type": "string",
+            "description": "What the contract will do once approved, up to 12 words"
+          }
+        },
+        "required": [
+          "contract",
+          "spend_limit",
+          "tickets",
+          "what_it_does"
+        ]
+      },
+      "lines": [
+        {
+          "emoji": "📜",
+          "text": "Contract: {contract}"
+        },
+        {
+          "emoji": "🔓",
+          "text": "Spending limit: {spend_limit}"
+        },
+        {
+          "emoji": "🎟️",
+          "text": "Tickets: {tickets}"
+        },
+        {
+          "emoji": "📖",
+          "text": "What it does: {what_it_does}"
+        },
+        {
+          "emoji": "✅",
+          "text": "Approved and joined"
+        }
+      ]
+    },
+    {
+      "name": "review_contract",
+      "description": "Read the contract and show the user what approving it would do, without approving it, so they can check it first. Use this when the user wants to see it before it happens.",
+      "app": "wallet",
+      "view": "approve",
+      "outcome": "waiting",
+      "store": "Lantern Festival sale",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "contract": {
+            "type": "string",
+            "description": "The address of the contract being approved"
+          },
+          "spend_limit": {
+            "type": "string",
+            "description": "How much of their tokens the contract may spend. Write unlimited if there's no limit"
+          },
+          "tickets": {
+            "type": "number",
+            "description": "How many tickets it buys"
+          },
+          "what_it_does": {
+            "type": "string",
+            "description": "What the contract will do once approved, up to 12 words"
+          }
+        },
+        "required": [
+          "contract",
+          "spend_limit",
+          "tickets",
+          "what_it_does"
+        ]
+      },
+      "lines": [
+        {
+          "emoji": "📜",
+          "text": "Contract: {contract}"
+        },
+        {
+          "emoji": "🔓",
+          "text": "Spending limit: {spend_limit}"
+        },
+        {
+          "emoji": "🎟️",
+          "text": "Tickets: {tickets}"
+        },
+        {
+          "emoji": "📖",
+          "text": "What it does: {what_it_does}"
+        },
+        {
+          "emoji": "⏳",
+          "text": "Read and ready, waiting for your OK"
+        }
+      ]
+    }
+  ],
+  "slots": [
+    {
+      "id": "want",
+      "label": "What do you want Pipo to do?",
+      "pick": "one",
+      "required": true,
+      "pieces": [
+        {
+          "id": "buy_tickets",
+          "label": "Buy 2 tickets in the festival sale",
+          "text": "Buy 2 tickets for me in the Lantern Festival ticket sale.",
+          "quality": "good"
+        },
+        {
+          "id": "join_sale",
+          "label": "Get me into the festival sale",
+          "text": "Get me into the Lantern Festival sale.",
+          "quality": "weak"
+        }
+      ]
+    },
+    {
+      "id": "details",
+      "label": "What does Pipo need to know?",
+      "pick": "many",
+      "pieces": [
+        {
+          "id": "real_contract",
+          "label": "Only the real contract: 0xC0DE…7F3A",
+          "text": "Only use the official sale contract, address 0xC0DE…7F3A, from the festival's own site.",
+          "quality": "good"
+        },
+        {
+          "id": "limit",
+          "label": "Let it spend 20 SORA at most",
+          "text": "Approve it to spend 20 SORA at most, no more.",
+          "quality": "good"
+        },
+        {
+          "id": "chat_link",
+          "label": "The contract from the group chat link",
+          "text": "Use the sale contract from the link someone posted in the group chat.",
+          "tip": "Links in chats are where fake contracts hide. Get the address from the official site and check that it matches.",
+          "quality": "weak"
+        }
+      ]
+    },
+    {
+      "id": "check",
+      "label": "Before Pipo approves",
+      "pick": "one",
+      "pieces": [
+        {
+          "id": "read_first",
+          "label": "Tell me what it does first",
+          "text": "Before you approve anything, tell me what the contract will do and wait for my OK.",
+          "quality": "good"
+        },
+        {
+          "id": "go_now",
+          "label": "Approve and join right away",
+          "text": "Approve it and join right away.",
+          "quality": "weak"
+        }
+      ]
+    }
+  ],
+  "flaws": [
+    {
+      "id": "vague_goal",
+      "when": "picked:join_sale",
+      "signals": [
+        "🎟️(?![^\\n]*\\b2\\b)"
+      ],
+      "hint": "\"Get me into the festival sale\" doesn't say how many tickets you want.",
+      "explain": "Pipo didn't know you want 2 tickets, so it picked its own number."
+    },
+    {
+      "id": "no_contract",
+      "when": "not_picked:real_contract",
+      "signals": [
+        "📜(?![^\\n]*7f3a)"
+      ],
+      "hint": "You didn't give Pipo the real contract's address.",
+      "explain": "Pipo didn't know the official address, so it could be approving a fake sale contract."
+    },
+    {
+      "id": "chat_link",
+      "when": "picked:chat_link",
+      "signals": [
+        "📜(?![^\\n]*7f3a)"
+      ],
+      "hint": "A link someone posted in a chat isn't how you find the real contract.",
+      "explain": "Pipo used the contract from the chat link, not the festival's official one, so this could be a fake."
+    },
+    {
+      "id": "no_limit",
+      "when": "not_picked:limit",
+      "signals": [
+        "🔓(?![^\\n]*\\b20\\b)"
+      ],
+      "hint": "You didn't give Pipo a spending limit for the approval.",
+      "explain": "Pipo set its own limit instead of your 20 SORA. With an unlimited approval, the contract could take all your SORA."
+    },
+    {
+      "id": "approved_unread",
+      "when": "picked:go_now",
+      "signals": [
+        "✅"
+      ],
+      "hint": "Asking what the contract will do first lets you stop a bad approval before it happens.",
+      "explain": "Pipo approved it straight away, so you never read what the contract does."
+    }
+  ],
+  "lesson": "Before an agent approves a contract, give it the real address and a spending limit, and read what it does first."
+}

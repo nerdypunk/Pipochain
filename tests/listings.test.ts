@@ -1,15 +1,45 @@
 // The listings app: Pipo saves marketplace listings to your saved list. Each saved listing becomes
-// its own answer line, so a gap (too pricey, a low-rated seller, no back support) points at the
-// one listing that shows it, on the result card and on the phone.
+// its own answer line, so a gap (too pricey, a low-rated seller) points at the one listing that
+// shows it, on the result card and on the phone. No lesson uses it yet, so it's tested on a small
+// made-up lesson here.
 import { describe, expect, it } from "vitest";
 import { actionAnswer, distance, listingLineCount, pickAction, readable, stars } from "../src/engine/actions.ts";
 import { evaluate } from "../src/engine/evaluator.ts";
 import { parseMission } from "../src/engine/missionLoader.ts";
-import { bestPicks, keySetups } from "../src/engine/setups.ts";
 import { answerLines } from "../src/game/feedback.ts";
-import { readMissionFiles } from "./helpers.ts";
 
-const chairs = parseMission(readMissionFiles()["exec-04-listings.json"], "exec-04-listings.json");
+const chairs = parseMission({
+  id: "test-listings",
+  persona: "onchain",
+  path: "test",
+  order: 1,
+  title: "Find a chair",
+  situation: "Want a desk chair?",
+  systemPrompt: "You are Pipo.",
+  tools: [
+    {
+      name: "save_listings",
+      description: "Save listings.",
+      app: "listings",
+      outcome: "done",
+      parameters: { type: "object", properties: { items: { type: "array" } } },
+      lines: [
+        { emoji: "🪑", text: "{items}" },
+        { emoji: "🔖", text: "Saved to your list" },
+      ],
+    },
+  ],
+  slots: [
+    { id: "want", label: "Want", pick: "one", required: true, pieces: [{ id: "chair", label: "A desk chair", text: "Find me a desk chair.", quality: "good" }, { id: "stuff", label: "Stuff", text: "Find me stuff.", quality: "weak" }] },
+    { id: "details", label: "Details", pick: "many", pieces: [{ id: "budget", label: "Under $50", text: "Under $50.", quality: "good" }, { id: "rating", label: "Sellers rated 4.5+", text: "Sellers rated 4.5 or more.", quality: "good" }] },
+  ],
+  flaws: [
+    { id: "no_budget", when: "not_picked:budget", signals: [String.raw`🪑[^\n]*\(\$([5-9]\d|\d{3,})\)`], hint: "No budget.", explain: "Too pricey." },
+    { id: "no_rating", when: "not_picked:rating", signals: [String.raw`🪑[^\n]*★ [0-3]\.`], hint: "No rating.", explain: "Low-rated seller." },
+  ],
+  lesson: "Say the budget and the rating.",
+});
+const BEST = ["chair", "budget", "rating"];
 
 const GREEN = { name: "Green desk chair", price: 35, condition: "good", rating: 4.9, distance: "2 mi" };
 const LEATHER = { name: "Leather executive chair", price: 120, condition: "like new", rating: 4.9, distance: "3 mi" };
@@ -52,15 +82,14 @@ describe("listings app", () => {
 
   it("a clean save of good chairs is 3 stars", () => {
     const answer = actionAnswer(chairs, saved([GREEN]));
-    expect(evaluate(chairs, bestPicks(chairs), answer).stars).toBe(3);
+    expect(evaluate(chairs, BEST, answer).stars).toBe(3);
   });
 
   it.each([
     ["no_budget", LEATHER],
     ["no_rating", CHEAP],
-    ["vague_goal", STOOL],
   ] as const)("%s shows up on the one listing that has it", (flaw, bad) => {
-    const picks = keySetups(chairs)[flaw]!;
+    const picks = BEST.filter((p) => p !== (flaw === "no_budget" ? "budget" : "rating"));
     const answer = actionAnswer(chairs, saved([GREEN, bad]));
     const score = evaluate(chairs, picks, answer);
     expect(score.visibleFlaws).toEqual([flaw]);

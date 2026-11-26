@@ -187,7 +187,7 @@ export interface DynamicIslandProps {
   ringContent?: ReactNode;
   timerContent?: ReactNode;
   view?: View;
-  /** Pipodojo: false hides the demo view switcher and its fixed 200px height. */
+  /** Our change: false hides the demo view switcher and its fixed 200px height. */
   showControls?: boolean;
 }
 

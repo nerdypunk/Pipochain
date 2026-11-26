@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import worker from "../worker/index.js";
 
-const site = "https://pipodojo.example.dev";
+const site = "https://pipochain.example.dev";
 const env = { MODEL_API_KEY: "test-key" };
 
 function post(path: string, origin = site) {

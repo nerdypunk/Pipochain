@@ -1,4 +1,4 @@
-// "Pipodojo" in the playground's headers (making your Pipo, a lesson, the town) is a link back to
+// "Pipochain" in the playground's headers (making your Pipo, a lesson, the island) is a link back to
 // the front page. The way home comes from App through HomeContext, so screens don't pass it along.
 import { createContext, useContext, type ReactNode } from "react";
 import { play } from "../app/sound.ts";
@@ -13,7 +13,7 @@ export function useGoHome(): (() => void) | null {
 }
 
 /** Its children (the name, by default) as a link to the front page; plain text if there's no way home. */
-export function HomeLink({ className = "", children = "Pipodojo" }: { className?: string; children?: ReactNode }) {
+export function HomeLink({ className = "", children = "Pipochain" }: { className?: string; children?: ReactNode }) {
   const goHome = useContext(HomeContext);
   const { t } = useLang();
   if (!goHome) return <span className={className}>{children}</span>;

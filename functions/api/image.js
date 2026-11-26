@@ -1,7 +1,7 @@
 // Cloudflare Pages Function: POST /api/image
 // Paints the end-of-path postcard with Muse Image. Holds the API key; the client only sends a
 // short scene description. The model, size, count and house style are fixed here so the
-// endpoint can only ever make one small Pipodojo postcard per call. Never logs request bodies.
+// endpoint can only ever make one small Pipochain postcard per call. Never logs request bodies.
 
 export const UPSTREAM_URL = "https://api.meta.ai/v1/images/generations";
 export const IMAGE_MODEL = "muse-image-1.0";
@@ -10,18 +10,15 @@ export const MAX_SCENE_CHARS = 700;
 export const MAX_BODY_BYTES = 4 * 1024;
 export const UPSTREAM_TIMEOUT_MS = 45_000;
 export const STYLE =
-  "A bright illustrated postcard in the look of a classic Saturday-morning adventure anime: clean bold line art, " +
-  "crisp cel shading and vivid, natural everyday colors (grass green, clear sky blue, warm wood, white, and " +
-  "Pipo's own color). Not pastel, not pink or purple-tinted, no soft dreamy haze. Any people are friendly anime " +
-  "characters, drawn as the scene describes them, with natural, well-proportioned bodies: normal-sized heads, " +
-  "shoulders, arms and legs that fit together, not chibi or stretched. Pipo the robot is cute with a cool, sleek design: a smooth " +
+  "A glowing illustrated postcard in the look of a classic anime night scene: clean bold line art, crisp cel " +
+  "shading, a deep indigo night sky, warm paper-lantern light and soft cyan and magenta glows, with Pipo's own " +
+  "color. Any people are friendly grown-up anime characters, drawn as the scene describes them, with natural, " +
+  "well-proportioned bodies, not chibi or stretched. Pipo the robot is cute with a cool, sleek design: a smooth " +
   "glossy rounded shell, a dark glass visor with glowing LED eyes, small arms and a confident pose, like a little " +
   "robot hero. Pipo always hovers in the air: no legs, never standing or walking on the ground. Never a baby: no " +
-  "baby face, no chubby toddler body, no plush-toy look. No creatures or monsters. Every object is drawn the way " +
-  "it really looks: chairs, desks, phones and laptops are normal everyday things, nothing melted, merged or oddly " +
-  "shaped. " +
-  'The only text in the picture is the web address "pipodojo.com", written once, small and neat, in a bottom corner. ' +
-  "No other words, letters, numbers or logos anywhere.";
+  "baby face, no plush-toy look. No creatures or monsters. Every object is drawn the way it really looks: phones " +
+  "and lanterns are normal everyday things, nothing melted, merged or oddly shaped. No coins, no price charts, no " +
+  "money symbols, nothing that looks like real money. No words, letters, numbers or logos anywhere.";
 
 function json(status, body) {
   return new Response(JSON.stringify(body), { status, headers: { "content-type": "application/json" } });

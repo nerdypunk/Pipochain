@@ -190,7 +190,7 @@ export function LessonComplete({ pathName, lessons, index, log, stars, postcard,
                 {t.complete.otherPaths}
               </Button>
               <Button className="flex-1" onClick={onTown}>
-                <span aria-hidden="true">🏘️ </span>{t.complete.backToTown}
+                <span aria-hidden="true">⛩️ </span>{t.complete.backToIsland}
               </Button>
             </div>
           )}

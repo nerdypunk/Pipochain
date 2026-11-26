@@ -16,7 +16,8 @@ const regexSource = z.string().min(1).refine((source) => {
   }
 }, "Not a valid regular expression");
 
-export const PersonaSchema = z.enum(["business", "student", "parent", "kid", "executive", "founder", "onchain"]);
+/** Who the lessons are for. Pipochain has one: the On-chain Dojo (grown-ups, on a practice network). */
+export const PersonaSchema = z.enum(["onchain"]);
 
 /** The game's languages. English lessons live in /missions, the others in /missions/<lang> (es, ja). */
 export const LangSchema = z.enum(["en", "es", "ja"]);
@@ -57,8 +58,13 @@ export const ToolSchema = z.strictObject({
   name: z.string().regex(/^[a-z][a-z0-9_]{0,63}$/, "Use lowercase letters, numbers or _"),
   /** Told to the model: when to use this tool. */
   description: text,
-  /** Which mockup shows the result: phone apps (listings: a marketplace saved list; wallet: a practice crypto wallet), or laptop apps for Pipo Code (site, game, chart). */
-  app: z.enum(["whatsapp", "shop", "email", "calendar", "form", "listings", "wallet", "site", "game", "chart"]),
+  /** Which phone app shows the result (listings: a marketplace saved list; wallet: a practice crypto wallet). */
+  app: z.enum(["whatsapp", "shop", "email", "calendar", "form", "listings", "wallet"]),
+  /**
+   * The wallet app's screen: a swap (default), sending tokens to someone, approving a smart
+   * contract to spend your tokens, or checking a message or link before doing anything.
+   */
+  view: z.enum(["swap", "send", "approve", "check"]).optional(),
   /** The store's name on the shop screen, e.g. "TicketHub" (default FreshCart). */
   store: text.optional(),
   /** Label for the shop's "delivery" row, e.g. "Visit" for tickets (default Delivery). */

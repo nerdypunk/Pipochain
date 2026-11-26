@@ -97,6 +97,9 @@ export async function approveAction(opts: {
   const finish = mission.tools?.find((t) => t.app === action.app && t.outcome === "done");
   const local: PipoAction = finish ? { ...action, tool: finish.name, outcome: "done" } : { ...action, outcome: "done" };
   if (action.outcome === "done") return action;
+  // A safety check has nothing to go ahead with: OK only says "got it". Asking Pipo to "go ahead"
+  // here could make it claim the very thing it just warned about.
+  if (action.view === "check") return action;
   try {
     const request = buildRequest(mission, prompt);
     const reply = await client.complete({

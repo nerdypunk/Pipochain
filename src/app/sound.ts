@@ -1,4 +1,4 @@
-// Pipodojo's sound: every effect is made in code with the browser's Web Audio API (no files to
+// Pipochain's sound: every effect is made in code with the browser's Web Audio API (no files to
 // download or license), and the music is one looping track from public/music/theme.mp3. Nothing
 // plays until the player first taps or presses a key (browsers require that); after that, the
 // music loops softly under the game. Music and sound effects can each be turned off, and the
@@ -30,7 +30,7 @@ export interface SoundSettings {
   sfx: boolean;
 }
 
-const KEY = "pipodojo.sound";
+const KEY = "pipochain.sound";
 export const DEFAULT_SOUND: SoundSettings = { music: true, sfx: true };
 
 /** Reads saved settings; anything missing or broken means "on". */

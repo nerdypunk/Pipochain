@@ -1,11 +1,12 @@
 // Shared by the front page and its footer.
 
-export const CONTACT_EMAIL = "hello@pipodojo.com";
-export const REPO_URL = "https://github.com/nerdypunk/Pipodojo";
+export const REPO_URL = "https://github.com/nerdypunk/Pipochain";
+/** Questions and ideas: the project's GitHub issues (no email list, nothing to sign up for). */
+export const ISSUES_URL = `${REPO_URL}/issues`;
 /** The page's dark, behind everything. */
 export const NIGHT = "#1b1640";
 
-export type SectionId = "about" | "teachers" | "researchers" | "contact";
+export type SectionId = "about" | "safety" | "open" | "contact";
 
 /** Scrolls to a section of the front page (straight there with reduced motion). */
 export function scrollToSection(id: SectionId) {

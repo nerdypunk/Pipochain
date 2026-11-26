@@ -19,11 +19,10 @@ describe("message cube", () => {
   });
 
   it("says how the cube came out", () => {
-    const mission = missions.find((m) => m.id === "cafe-01-sale-post")!;
+    const mission = missions.find((m) => m.id === "onchain-02-ownership")!;
     const pieces = cubePieces(mission);
-    expect(cubeVerdict(pieces, ["write_post", "discount", "when", "friendly"])).toBe("fits");
-    expect(cubeVerdict(pieces, ["write_post", "discount", "when", "friendly", "hashtags"])).toBe("fits");
-    expect(cubeVerdict(pieces, ["write_post", "discount", "friendly"])).toBe("gaps");
-    expect(cubeVerdict(pieces, ["write_post", "discount", "when", "pushy"])).toBe("bumps");
+    expect(cubeVerdict(pieces, ["explain_wallet", "tokens", "ticket", "one_kind"])).toBe("fits");
+    expect(cubeVerdict(pieces, ["explain_wallet", "tokens", "one_kind"])).toBe("gaps");
+    expect(cubeVerdict(pieces, ["explain_wallet", "tokens", "ticket", "one_kind", "worth"])).toBe("bumps");
   });
 });

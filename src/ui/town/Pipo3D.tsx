@@ -1,18 +1,18 @@
 // Your Pipo in 3D, built from the same head, body and colors you picked in the garage.
-// It floats around the sakura shrine, and flies over to whichever place you point at.
+// It floats around the dojo, and flies over to whichever place you point at.
 import { RoundedBox } from "@react-three/drei";
 import { useFrame } from "@react-three/fiber";
 import { useRef } from "react";
 import * as THREE from "three";
 import { paletteOf, type PipoLook } from "../../game/pipoLook.ts";
 import { PIPO_ORBIT } from "../../game/townLayout.ts";
-import { INK, ORANGE } from "./props.tsx";
+import { INK, ORANGE } from "./neon.tsx";
 
 const EYE = "#9cf3ff";
 
 interface Props {
   look: PipoLook;
-  /** Where Pipo should be heading (it drifts round the shrine when null). */
+  /** Where Pipo should be heading (it drifts round the dojo when null). */
   target: THREE.Vector3 | null;
   still: boolean;
 }

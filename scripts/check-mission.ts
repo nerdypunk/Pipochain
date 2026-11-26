@@ -1,7 +1,8 @@
 // Plays a lesson's key prompts against the live API and reports how often each flaw shows up.
-// Goes through the real proxy code (functions/api/chat.js) with the key from .dev.vars.
+// By default it goes through the real proxy code (functions/api/chat.js) with the key from .dev.vars.
+// With --url it calls a deployed site's /api/chat instead, so the key can stay in Cloudflare only.
 //
-//   npm run check:mission -- parent-01-dinner --runs 5 [--setup best] [--lang es|ja] [--out results.json]
+//   npm run check:mission -- onchain-04-transactions --runs 2 [--setup best] [--lang es|ja] [--url https://...] [--out results.json]
 import { readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { onRequest } from "../functions/api/chat.js";
@@ -17,10 +18,12 @@ const flag = (name: string) => {
   const i = argv.indexOf(`--${name}`);
   return i >= 0 ? argv[i + 1] : undefined;
 };
-const missionId = argv.find((a, i) => !a.startsWith("--") && !argv[i - 1]?.startsWith("--")) ?? "parent-01-dinner";
+const missionId = argv.find((a, i) => !a.startsWith("--") && !argv[i - 1]?.startsWith("--")) ?? "onchain-01-wallet";
 const runs = Number(flag("runs") ?? 3);
 const outPath = flag("out");
 const onlySetup = flag("setup");
+/** A deployed site to call (its /api/chat), e.g. https://pipochain.example.workers.dev. */
+const site = flag("url")?.replace(/[/]+$/, "");
 /** "es" or "ja" checks the translated twin in missions/es or missions/ja. */
 const lang = flag("lang") === "es" || flag("lang") === "ja" ? flag("lang")! : "en";
 
@@ -42,14 +45,22 @@ async function main() {
   const mission = loadMissions(files).find((m) => m.id === missionId);
   if (!mission) throw new Error(`No mission "${missionId}"`);
 
-  const env = readDevVars();
-  const client = createHttpModelClient({
-    url: "http://local/api/chat",
-    timeoutMs: 15_000,
-    fetch: (url, init) => onRequest({ request: new Request(url, init), env }),
-  });
+  const env = site ? {} : readDevVars();
+  const client = site
+    ? createHttpModelClient({
+        url: `${site}/api/chat`,
+        timeoutMs: 20_000,
+        // The site only answers its own page, so the request says it comes from there.
+        fetch: (url, init) => fetch(url, { ...init, headers: { ...(init.headers as Record<string, string>), origin: site } }),
+      })
+    : createHttpModelClient({
+        url: "http://local/api/chat",
+        timeoutMs: 15_000,
+        fetch: (url, init) => onRequest({ request: new Request(url, init), env }),
+      });
 
-  console.log(`Lesson ${mission.id} (${lang}), model ${env["MODEL_ID"] ?? "muse-spark-1.2 (default)"}, ${runs} runs per setup\n`);
+  const via = site ? `via ${site}` : `model ${env["MODEL_ID"] ?? "muse-spark-1.2-contributor (default)"}`;
+  console.log(`Lesson ${mission.id} (${lang}), ${via}, ${runs} runs per setup\n`);
   const results: unknown[] = [];
 
   for (const [key, picks] of Object.entries(keySetups(mission))) {

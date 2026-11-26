@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 132" width="120" height="132" role="img" aria-label="Pipo, the Pipodojo robot">
-  <!-- Pipo as drawn on pipodojo.com's front page (src/ui/Pipo.tsx, happy mood), with the same gentle float. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 132" width="120" height="132" role="img" aria-label="Pipo, the Pipochain robot">
+  <!-- Pipo as drawn in the playground (src/ui/Pipo.tsx, happy mood, the sky color), with the same gentle float. -->
   <style>
     @keyframes float { 50% { transform: translateY(-4px); } }
     @keyframes shadow { 50% { transform: scaleX(0.85); opacity: 0.18; } }
@@ -10,7 +10,7 @@
     @media (prefers-reduced-motion: reduce) { .float, .shadow, .core { animation: none; } }
   </style>
   <defs>
-    <linearGradient id="shell" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb36b"/><stop offset="0.55" stop-color="#ff7a1a"/><stop offset="1" stop-color="#d9530a"/></linearGradient>
+    <linearGradient id="shell" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#93c5fd"/><stop offset="0.55" stop-color="#3b82f6"/><stop offset="1" stop-color="#1d4ed8"/></linearGradient>
     <linearGradient id="visor" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3b2d96"/><stop offset="1" stop-color="#120e2b"/></linearGradient>
     <radialGradient id="glowcore"><stop offset="0" stop-color="#ffffff"/><stop offset="0.45" stop-color="#9cc2ff"/><stop offset="1" stop-color="#6e5cf2" stop-opacity="0"/></radialGradient>
     <filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="1.8" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>

@@ -1,5 +1,5 @@
-// The app screen inside Pipo's phone: a chat, a store cart, an email, a calendar, a form or a list of
-// saved marketplace listings. Built from
+// The app screen inside Pipo's phone: a chat, a store cart, an email, a calendar, a form, a list of
+// saved marketplace listings or the practice wallet. Built from
 // the tool call's arguments and sized to fill the phone. `flags` follow the tool's answer lines,
 // so the part that shows a gap in the prompt is outlined in red. Nothing here is a real app.
 import type { PipoAction } from "../engine/types.ts";
@@ -25,11 +25,121 @@ export function PhoneScreen({ action, flags }: Props) {
 }
 
 /**
- * A practice crypto wallet swapping one token for another on a made-up exchange: what you pay, what
- * you get, the address of the token being bought and the price limit. A badge says it's a practice
- * network where tokens have no value; nothing here is real money.
+ * The practice wallet. Its screen follows the tool's `view`: a swap (default), sending tokens, a
+ * smart contract approval, or a safety check of a message. A badge says it's a practice network
+ * where tokens have no value; nothing here is real money.
  */
 function WalletScreen({ action, flags }: Props) {
+  if (action.view === "send") return <SendScreen action={action} flags={flags} />;
+  if (action.view === "approve") return <ApproveScreen action={action} flags={flags} />;
+  if (action.view === "check") return <CheckScreen action={action} flags={flags} />;
+  return <SwapScreen action={action} flags={flags} />;
+}
+
+/** The wallet's header: the app (or exchange) name, and the practice-network badge. */
+function WalletHeader({ title, icon }: { title: string; icon: string }) {
+  const { t } = useLang();
+  return (
+    <div className="bg-[#1b1850] px-3 pt-2.5 pb-1.5 text-white">
+      <p className="text-sm font-black whitespace-nowrap">
+        <span aria-hidden="true">{icon} </span>
+        {title}
+      </p>
+      <p className="mt-1 text-[10px] font-extrabold text-cyan-200">🧪 {t.screens.practice}</p>
+    </div>
+  );
+}
+
+/** One labeled row of a wallet screen, outlined in red when it shows a gap. */
+function WalletRow({ icon, label, value, flagged, mono = false, wrap = false }: { icon: string; label: string; value: string; flagged: boolean | undefined; mono?: boolean; wrap?: boolean }) {
+  return (
+    <div className={`rounded-xl bg-white px-3 py-2 text-[12px] font-semibold text-gray-700 shadow-sm ${flagged ? FLAG : ""}`}>
+      <p className="flex items-baseline justify-between gap-2">
+        <span className="shrink-0">
+          <span aria-hidden="true">{icon} </span>
+          {label}
+        </span>
+        {!wrap && <span className={`min-w-0 truncate font-bold text-ink ${mono ? "font-mono" : ""}`}>{value}</span>}
+      </p>
+      {wrap && <p className={`mt-0.5 leading-snug font-bold text-ink ${mono ? "font-mono" : ""}`}>{value}</p>}
+    </div>
+  );
+}
+
+/** Sending tokens: how much, to whom, on which network, the most it may pay in fees, and what the shop hears. */
+function SendScreen({ action, flags }: Props) {
+  const a = action.args;
+  const done = action.outcome === "done";
+  const { t } = useLang();
+  const to = readable(a.to);
+  return (
+    <div className="flex h-full flex-col bg-[#f3f2ff]" aria-label={t.screens.sendLabel(to, done)}>
+      <WalletHeader title={t.screens.wallet} icon="👛" />
+      <div className="flex min-h-0 flex-1 flex-col gap-2 overflow-y-auto p-3">
+        <div className={`rounded-2xl bg-white p-3 shadow-sm ${flags[0] ? FLAG : ""}`}>
+          <p className="text-[11px] font-extrabold tracking-wide text-gray-500 uppercase">{t.screens.sendTitle}</p>
+          <p className="flex items-baseline justify-between gap-2">
+            <span className="text-2xl font-black text-ink">{readable(a.amount)}</span>
+            <span className="rounded-full bg-cyan-50 px-2.5 py-0.5 text-sm font-black text-cyan-800">{readable(a.token)}</span>
+          </p>
+          <p className="mt-1.5 truncate text-[12px] font-semibold text-gray-600">
+            {t.screens.sendTo}: <span className="font-bold text-ink">{to}</span>
+          </p>
+        </div>
+        <WalletRow icon="🌐" label={t.screens.network} value={readable(a.network)} flagged={flags[1]} />
+        <WalletRow icon="⛽" label={t.screens.maxFee} value={readable(a.max_fee)} flagged={flags[2]} />
+        <WalletRow icon="🏪" label={t.screens.tellShop} value={readable(a.tell_shop)} flagged={flags[3]} wrap />
+        <p className="mt-auto text-center text-[11px] font-extrabold text-gray-500">{done ? t.screens.sent : t.screens.notSent}</p>
+      </div>
+    </div>
+  );
+}
+
+/** Approving a smart contract: which contract, how much it may spend, what it buys and what it does. */
+function ApproveScreen({ action, flags }: Props) {
+  const a = action.args;
+  const done = action.outcome === "done";
+  const { t } = useLang();
+  return (
+    <div className="flex h-full flex-col bg-[#f3f2ff]" aria-label={t.screens.approveLabel(done)}>
+      <WalletHeader title={action.store ?? t.screens.approveTitle} icon="📜" />
+      <div className="flex min-h-0 flex-1 flex-col gap-2 overflow-y-auto p-3">
+        <WalletRow icon="📜" label={t.screens.contract} value={readable(a.contract)} flagged={flags[0]} mono />
+        <div className={`rounded-2xl bg-white p-3 shadow-sm ${flags[1] ? FLAG : ""}`}>
+          <p className="text-[11px] font-extrabold tracking-wide text-gray-500 uppercase">🔓 {t.screens.spendLimit}</p>
+          <p className="text-xl font-black text-ink">{readable(a.spend_limit)}</p>
+        </div>
+        <WalletRow icon="🎟️" label={t.screens.buys} value={readable(a.tickets)} flagged={flags[2]} />
+        <WalletRow icon="📖" label={t.screens.whatItDoes} value={readable(a.what_it_does)} flagged={flags[3]} wrap />
+        <p className="mt-auto text-center text-[11px] font-extrabold text-gray-500">{done ? t.screens.approved : t.screens.notApproved}</p>
+      </div>
+    </div>
+  );
+}
+
+/** A safety check of a message: the sender, the link, the token and the permission it asks for. */
+function CheckScreen({ action, flags }: Props) {
+  const a = action.args;
+  const done = action.outcome === "done";
+  const { t } = useLang();
+  return (
+    <div className="flex h-full flex-col bg-[#f3f2ff]" aria-label={t.screens.checkLabel(done)}>
+      <WalletHeader title={t.screens.checkTitle} icon="🗼" />
+      <div className="flex min-h-0 flex-1 flex-col gap-2 overflow-y-auto p-3">
+        <WalletRow icon="📣" label={t.screens.sender} value={readable(a.sender)} flagged={flags[0]} wrap />
+        <WalletRow icon="🔗" label={t.screens.link} value={readable(a.link)} flagged={flags[1]} wrap />
+        <WalletRow icon="🪙" label={t.screens.token} value={readable(a.token)} flagged={flags[2]} wrap />
+        <WalletRow icon="🔐" label={t.screens.permission} value={readable(a.permission)} flagged={flags[3]} wrap />
+        <p className={`mt-auto rounded-xl px-2 py-1.5 text-center text-[11px] font-extrabold ${done ? "bg-red-50 text-red-700" : "bg-emerald-50 text-emerald-700"}`}>
+          {done ? `⚠️ ${t.screens.claimed}` : `✓ ${t.screens.untouched}`}
+        </p>
+      </div>
+    </div>
+  );
+}
+
+/** A swap of one token for another on a made-up exchange: what you pay, what you get, the address of the token being bought and the price limit. */
+function SwapScreen({ action, flags }: Props) {
   const a = action.args;
   const done = action.outcome === "done";
   const { t } = useLang();
@@ -37,13 +147,7 @@ function WalletScreen({ action, flags }: Props) {
   const to = readable(a.to_token);
   return (
     <div className="flex h-full flex-col bg-[#f3f2ff]" aria-label={t.screens.walletLabel(from, to, done)}>
-      <div className="bg-[#1b1850] px-3 pt-2.5 pb-1.5 text-white">
-        <p className="text-sm font-black whitespace-nowrap">
-          <span aria-hidden="true">🎏 </span>
-          {action.store ?? t.screens.wallet}
-        </p>
-        <p className="mt-1 text-[10px] font-extrabold text-cyan-200">🧪 {t.screens.practice}</p>
-      </div>
+      <WalletHeader title={action.store ?? t.screens.wallet} icon="🎏" />
       <div className="flex min-h-0 flex-1 flex-col gap-2 overflow-y-auto p-3">
         <div className={`rounded-2xl bg-white p-3 shadow-sm ${flags[0] ? FLAG : ""}`}>
           <p className="text-[11px] font-extrabold tracking-wide text-gray-500 uppercase">{t.screens.youPay}</p>

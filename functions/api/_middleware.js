@@ -1,6 +1,6 @@
 // Cloudflare Pages middleware for every /api/* route: two cheap guards against someone scripting
 // the endpoints to spend the API key.
-// 1. Only answer requests made by the Pipodojo page itself (the browser's Origin header must
+// 1. Only answer requests made by the Pipochain page itself (the browser's Origin header must
 //    match this site). Local dev on localhost keeps working.
 // 2. A per-visitor (per-IP) limit per endpoint. It lives in memory, so it is best effort: each
 //    Cloudflare isolate counts on its own and forgets on restart. No database by design.
@@ -11,13 +11,6 @@
 export const LIMITS = {
   "/api/chat": { limit: 100, windowMs: 10 * 60_000 },
   "/api/image": { limit: 6, windowMs: 10 * 60_000 },
-  // One per finished lesson, and the town reads the leaderboard when it opens.
-  "/api/score": { limit: 30, windowMs: 10 * 60_000 },
-  "/api/leaderboard": { limit: 60, windowMs: 10 * 60_000 },
-  // Signing up for the accounts waitlist: a few tries are plenty.
-  "/api/waitlist": { limit: 5, windowMs: 10 * 60_000 },
-  // Sending the waitlist digest by hand (needs the secret key too).
-  "/api/waitlist/digest": { limit: 5, windowMs: 10 * 60_000 },
 };
 /** Past this many tracked visitors, forget the ones whose window is over. */
 const MAX_TRACKED = 5000;
@@ -32,7 +25,7 @@ function json(status, message, headers = {}) {
 
 /**
  * True when the request comes from a page on this same site (or from localhost to localhost).
- * Browsers send Origin with POSTs; a same-site GET (the leaderboard) has no Origin, but every
+ * Browsers send Origin with POSTs; a same-site GET has no Origin, but every
  * modern browser marks it Sec-Fetch-Site: same-origin.
  */
 export function fromOurPage(request) {
@@ -76,7 +69,7 @@ export function createGuard({ now = Date.now } = {}) {
     Object.entries(LIMITS).map(([path, rule]) => [path, createLimiter({ ...rule, now })]),
   );
   return async function guard({ request, next }) {
-    if (!fromOurPage(request)) return json(403, "Only the Pipodojo page can use this.");
+    if (!fromOurPage(request)) return json(403, "Only the Pipochain page can use this.");
     const limiter = limiters[new URL(request.url).pathname];
     if (limiter) {
       const visitor = request.headers.get("cf-connecting-ip") ?? "local";

@@ -1,13 +1,12 @@
-// The On-chain Dojo island (grown-ups only): a Japanese coastal village at night on its own little
-// sea, floating apart from the city. Each landmark is a lesson: the Wallet Shrine, the Ownership
-// Pagoda, the Koi Swap market and the Contract Lab, round a central dojo with a slow ring of linked
-// light-blocks over its roof (the one nod to "blockchain"; no coins, no charts). Also here: the
-// ferry dock at the edge of the night city, and the island as seen far off from it.
+// The On-chain Dojo island: a Japanese coastal village at night on its own little sea, floating in
+// the sky. Each landmark is a lesson: the Wallet Shrine, the Ownership Pagoda, the Koi Swap market,
+// the Lantern Post's pier, the Contract Lab and the Lighthouse, round a central dojo with a slow
+// ring of linked light-blocks over its roof (the one nod to "blockchain"; no coins, no charts).
 import { useFrame } from "@react-three/fiber";
 import { useMemo, useRef } from "react";
 import * as THREE from "three";
 import { ISLAND_PLACES, seeded } from "../../game/townLayout.ts";
-import { Box, Glow, Neon, NeonSign, Pool } from "./city.tsx";
+import { Box, Glow, Neon, NeonSign, Pool } from "./neon.tsx";
 import { NIGHT } from "./night.ts";
 import { DYNAMIC, Static } from "./Static.tsx";
 
@@ -308,6 +307,71 @@ export function ContractLab() {
   );
 }
 
+/**
+ * The Lighthouse, where Pipo keeps watch for scams: a striped tower on a rocky point, a lantern room
+ * with a slowly turning beam, and a little keeper's hut.
+ */
+export function Lighthouse({ still }: { still: boolean }) {
+  const beam = useRef<THREE.Group>(null);
+  useFrame(({ clock }) => {
+    if (beam.current && !still) beam.current.rotation.y = clock.elapsedTime * 0.7;
+  });
+  const bands = 4;
+  return (
+    <group>
+      {/* Rocks */}
+      {[
+        [-0.5, 0.15, 0.3, 0.55],
+        [0.55, 0.12, -0.2, 0.5],
+        [0.1, 0.1, 0.65, 0.4],
+      ].map(([x, y, z, r], i) => (
+        <mesh key={i} position={[x!, y!, z!]}>
+          <dodecahedronGeometry args={[r!, 0]} />
+          <meshStandardMaterial color={i % 2 ? "#4a4680" : "#5a5690"} roughness={0.95} flatShading />
+        </mesh>
+      ))}
+      {/* The tower: white and vermilion bands, narrowing as it rises */}
+      {Array.from({ length: bands }, (_, i) => {
+        const h = 0.75;
+        const bottom = 0.62 - i * 0.07;
+        return (
+          <mesh key={i} position={[0, 0.2 + h / 2 + i * h, 0]}>
+            <cylinderGeometry args={[bottom - 0.07, bottom, h, 16]} />
+            <meshStandardMaterial color={i % 2 ? VERMILION : PLASTER} roughness={0.7} />
+          </mesh>
+        );
+      })}
+      <Box size={[1.0, 0.08, 1.0]} position={[0, 3.24, 0]} color={WOOD_DARK} />
+      {/* Lantern room */}
+      <mesh position={[0, 3.55, 0]}>
+        <cylinderGeometry args={[0.3, 0.3, 0.55, 12]} />
+        <meshBasicMaterial color="#fff1c4" toneMapped={false} />
+      </mesh>
+      <mesh position={[0, 3.98, 0]}>
+        <coneGeometry args={[0.42, 0.36, 12]} />
+        <meshStandardMaterial color={ROOF} roughness={0.6} />
+      </mesh>
+      <Glow position={[0, 3.55, 0]} color="#ffe08a" size={2.2} opacity={0.75} />
+      {/* The beam, sweeping */}
+      <group userData={DYNAMIC} position={[0, 3.55, 0]}>
+        <group ref={beam}>
+          <mesh position={[0, 0, 1.6]} rotation={[Math.PI / 2, 0, 0]}>
+            <coneGeometry args={[0.45, 3.2, 16, 1, true]} />
+            <meshBasicMaterial color="#fff2b0" transparent opacity={0.16} depthWrite={false} side={THREE.DoubleSide} toneMapped={false} />
+          </mesh>
+        </group>
+      </group>
+      {/* Keeper's hut */}
+      <group position={[0.85, 0, 0.55]}>
+        <Box size={[0.7, 0.5, 0.55]} position={[0, 0.25, 0]} color={PLASTER} />
+        <Neon size={[0.24, 0.2, 0.02]} position={[0, 0.27, 0.28]} color="#ffe6bf" />
+        <Roof w={0.85} d={0.7} h={0.3} y={0.5} />
+      </group>
+      <Pool position={[0, 0.05, 0.8]} color="#ffe08a" size={2.4} opacity={0.3} />
+    </group>
+  );
+}
+
 /** A small sky-boat with a sail and a lantern, rocking at its moorings. */
 function SkyBoat({ still, phase = 0 }: { still: boolean; phase?: number }) {
   const boat = useRef<THREE.Group>(null);
@@ -343,7 +407,7 @@ function SkyBoat({ still, phase = 0 }: { still: boolean; phase?: number }) {
   );
 }
 
-/** A wooden pier with posts, lanterns and the sky-boat moored at its end. */
+/** The Lantern Post: a wooden pier with posts, lanterns and the sky-boat that carries payments. */
 export function Pier({ still, sign }: { still: boolean; sign?: string }) {
   return (
     <group>
@@ -537,37 +601,5 @@ export function IslandLights({ shadowSize }: { shadowSize: number }) {
       <pointLight position={[5.2, 1.8, -4.4]} color={NIGHT.cyan} intensity={5} distance={6} decay={1.6} />
       <pointLight position={[-5.0, 2.4, -4.6]} color="#ffb070" intensity={5} distance={6} decay={1.6} />
     </>
-  );
-}
-
-/** The island seen far off from the city: a small floating island with a glowing torii and dojo. */
-export function DistantIsland({ position, still }: { position: V3; still: boolean }) {
-  const ref = useRef<THREE.Group>(null);
-  useFrame(({ clock }) => {
-    if (ref.current && !still) ref.current.position.y = position[1] + Math.sin(clock.elapsedTime * 0.6) * 0.25;
-  });
-  return (
-    <group ref={ref} position={position} scale={0.55}>
-      <Static>
-        <group>
-          <mesh position={[0, -1.1, 0]}>
-            <coneGeometry args={[3.2, 3.2, 9]} />
-            <meshStandardMaterial color="#4a4680" roughness={0.95} flatShading />
-          </mesh>
-          <mesh position={[0, 0.05, 0]}>
-            <cylinderGeometry args={[3.3, 3.2, 0.3, 24]} />
-            <meshStandardMaterial color={NIGHT.ground} roughness={1} />
-          </mesh>
-          <Box size={[1.4, 0.8, 1.1]} position={[0, 0.6, 0]} color={PLASTER} />
-          <group position={[0, 0.2, 0]}>
-            <Roof w={1.8} d={1.5} h={0.5} y={0.8} />
-          </group>
-          <Torii position={[0, 0.2, 1.8]} scale={0.7} />
-          <Pine position={[-1.8, 0.2, -0.6]} />
-          <Pine position={[1.9, 0.2, -0.3]} scale={0.8} />
-        </group>
-      </Static>
-      <Glow position={[0, 1.8, 0]} color={NIGHT.cyan} size={3} opacity={0.35} />
-    </group>
   );
 }
