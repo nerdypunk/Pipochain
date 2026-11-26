@@ -18,15 +18,15 @@ export const es: Strings = {
       close: "Cerrar menú",
     },
     hero: {
-      tag: "Un playground de IA gratis · 18+",
-      title: "Aprende cómo funciona cripto guiando a un agente de IA",
-      lead: "Pipo es un pequeño robot agente. Dile qué hacer con piezas listas, presiona Revisar y mira lo que hace en una billetera de práctica.",
+      tag: "Gratis para todos · 18+",
+      title: "Cripto, explicado para todos",
+      lead: "No necesitas saber de tecnología para entender cripto. Guía a Pipo, un agente de IA amigable, en tareas del día a día como pagarle a un amigo o detectar una estafa, tocando piezas sencillas. Sin tecnicismos, sin escribir.",
       cta: "Ir al playground",
       note: "Gratis · Sin cuenta · Red de práctica · Recompensas reales muy pronto",
     },
     about: {
       title: "Cómo funciona",
-      lead: "Pronto los agentes de IA pagarán, intercambiarán y firmarán cosas por nosotros. Solo saben lo que les decimos. Pipochain te deja practicarlo en una red inventada donde nada es dinero real.",
+      lead: "Cripto no debería ser solo para expertos. Pipochain lo convierte en situaciones cotidianas que cualquiera puede seguir: pagar en una tienda, intercambiar tokens, entrar a una venta de entradas, revisar un mensaje que parece demasiado bueno para ser verdad. Practicas diciéndole a un agente de IA qué hacer y ves al instante qué acertaron tus palabras.",
       steps: [
         { emoji: "⛩️", title: "Elige un lugar de la isla", text: "Cada lugar es una lección: billeteras, tokens, intercambios, pagos, contratos inteligentes y estafas." },
         { emoji: "🧩", title: "Toca las piezas", text: "Elige qué debe hacer Pipo, qué necesita saber y cuándo preguntarte. Sin escribir." },
@@ -46,8 +46,8 @@ export const es: Strings = {
       fees: "Cuando el token salga, Pipochain ganará comisiones de creador por su comercio en v4.fun.",
     },
     open: {
-      title: "Abierto y justo",
-      lead: "Pipochain es gratis y de código abierto, hecho por un educador de Honduras.",
+      title: "Abierto para todos",
+      lead: "Pipochain es gratis y de código abierto, hecho por un educador de Honduras para que cualquier persona, en cualquier lugar, pueda entender cripto, no solo quienes viven en los centros tecnológicos.",
       points: [
         { emoji: "📖", title: "Revisa el código", text: "Cada lección, las reglas de puntaje y los mensajes que recibe Pipo están abiertos en GitHub." },
         { emoji: "📏", title: "Puntaje con reglas claras", text: "Las estrellas salen de reglas escritas en código, nunca de una IA que te juzga." },
@@ -61,7 +61,7 @@ export const es: Strings = {
       button: "Abrir un issue",
     },
     foot: {
-      tagline: "Un playground de IA gratis donde personas adultas aprenden cómo funciona cripto guiando a un agente de IA, en una red de práctica.",
+      tagline: "Cripto, explicado para todos. Un playground de IA gratis donde cualquiera aprende cómo funciona guiando a un agente de IA.",
       site: "Pipochain",
       playground: "Ir al playground",
       project: "Proyecto abierto",
@@ -162,6 +162,7 @@ export const es: Strings = {
     streakTitle: "Días seguidos",
     stars: "estrellas",
     garage: "Taller de Pipo",
+    garageSub: "Cambia cómo se ve tu Pipo: cabeza, cuerpo y colores.",
     tabs: "Menú",
     tabYou: "Tú",
     tabGarage: "Pipo",

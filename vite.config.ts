@@ -12,7 +12,7 @@ import type { Plugin } from "vite";
  */
 function woff2Only(): Plugin {
   return {
-    name: "pipodojo:woff2-only",
+    name: "pipochain:woff2-only",
     enforce: "pre",
     transform(code, id) {
       if (!/@fontsource[\\/]m-plus-rounded-1c[\\/].*\.css$/.test(id.split("?")[0]!)) return null;

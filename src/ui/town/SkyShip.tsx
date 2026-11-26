@@ -1,4 +1,4 @@
-// A small sci-fi glider looping round the island, flown the same way as Pipodojo's propeller plane:
+// A small sci-fi glider looping round the island, flown like a little propeller plane:
 // a level loop, nose along it, banked in toward the middle, bobbing gently, with a soft shadow
 // following on the ground. The body is a sleek arrow hull with swept wings, a glowing cockpit and two
 // cyan engines that leave a short fading trail, plus blinking wingtip lights. It never takes clicks.

@@ -51,7 +51,7 @@ export function PipoBuilder({ look, onChange, onDone, first }: Props) {
             {first ? t.builder.home : t.builder.back}
           </button>
         )}
-        <span className={`${back ? "hidden sm:inline" : "ml-2.5"} text-lg font-black tracking-tight text-brand-700`}>Pipodojo</span>
+        <span className={`${back ? "hidden sm:inline" : "ml-2.5"} text-lg font-black tracking-tight text-brand-700`}>Pipochain</span>
         <span className="rounded-full bg-brand-600 px-2.5 py-0.5 text-xs font-extrabold text-white">{first ? t.builder.welcome : t.builder.garage}</span>
         <span className="ml-auto hidden items-center gap-1.5 text-xs font-extrabold text-brand-800 sm:inline-flex">
           <span aria-hidden="true">⚡</span> {t.common.poweredBy}

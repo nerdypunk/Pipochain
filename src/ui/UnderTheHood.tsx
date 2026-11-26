@@ -19,9 +19,9 @@ import { callKind, type CallKind, type CallRecord } from "../engine/trace.ts";
 import type { Mission, Score, ToolDefinition } from "../engine/types.ts";
 import { useLang, type Strings } from "../i18n/index.tsx";
 
-const KEY = "pipodojo.hood";
+const KEY = "pipochain.hood";
 /** Set once someone has seen the "you're about to see the AI at work" dialog. */
-const INTRO_KEY = "pipodojo.hood.intro";
+const INTRO_KEY = "pipochain.hood.intro";
 /** Also kept in memory, so a browser that blocks storage still sees the dialog only once a visit. */
 let introSeen = false;
 

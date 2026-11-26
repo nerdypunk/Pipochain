@@ -46,6 +46,7 @@ const EMOJI: Record<PlaceId, string> = {
   post: "📮",
   lab: "📜",
   lighthouse: "🗼",
+  garage: "🔧",
 };
 
 interface Props {
@@ -97,6 +98,7 @@ export function Island({ look, stars, streak, onLesson, onPaths, onGarage }: Pro
     post: t.island.post,
     lab: t.island.lab,
     lighthouse: t.island.lighthouse,
+    garage: t.island.garage,
   };
   const lessonAt = (id: PlaceId) => {
     const at = LESSON_AT[id];
@@ -109,7 +111,7 @@ export function Island({ look, stars, streak, onLesson, onPaths, onGarage }: Pro
     const result = {} as Record<PlaceId, PlaceTag>;
     for (const place of ISLAND_PLACES) {
       const at = lessonAt(place.id);
-      const sub = place.id === "dojo" ? t.island.dojoSub : at ? t.island.lessonSub(at.lesson.title) : t.island.soon;
+      const sub = place.id === "dojo" ? t.island.dojoSub : place.id === "garage" ? t.island.garageSub : at ? t.island.lessonSub(at.lesson.title) : t.island.soon;
       const progress =
         place.id === "dojo" && lessons.length
           ? `★ ${earned}/${lessons.length * 3}`
@@ -124,6 +126,7 @@ export function Island({ look, stars, streak, onLesson, onPaths, onGarage }: Pro
   }, [lang, lessons, stars, earned]);
 
   const go = (id: PlaceId) => {
+    if (id === "garage") return onGarage();
     const at = lessonAt(id);
     if (at) onLesson(at.path, at.index);
     else onPaths();
@@ -250,7 +253,7 @@ export function Island({ look, stars, streak, onLesson, onPaths, onGarage }: Pro
                 onMouseLeave={() => !selected && setHovered(null)}
                 onFocus={() => !selected && setHovered(place.id)}
                 onBlur={() => !selected && setHovered(null)}
-                className={`${place.id === "dojo" ? "max-sm:col-span-2" : ""} flex min-h-13 min-w-0 items-center gap-2 rounded-2xl border-b-4 py-2 pr-2.5 pl-2 text-left text-sm leading-tight font-extrabold shadow-[0_10px_24px_-12px_rgb(45_36_112/0.55)] transition-[background-color,color,border-color,transform] duration-150 active:translate-y-0.5 active:border-b-2 max-sm:min-h-10 max-sm:gap-1.5 max-sm:rounded-xl max-sm:border-b-[3px] max-sm:py-1 max-sm:text-[13px] motion-reduce:transition-none sm:pr-3.5 ${
+                className={`${place.id === "dojo" ? "max-sm:col-span-2" : ""} ${place.id === "garage" ? "max-sm:hidden" : ""} flex min-h-13 min-w-0 items-center gap-2 rounded-2xl border-b-4 py-2 pr-2.5 pl-2 text-left text-sm leading-tight font-extrabold shadow-[0_10px_24px_-12px_rgb(45_36_112/0.55)] transition-[background-color,color,border-color,transform] duration-150 active:translate-y-0.5 active:border-b-2 max-sm:min-h-10 max-sm:gap-1.5 max-sm:rounded-xl max-sm:border-b-[3px] max-sm:py-1 max-sm:text-[13px] motion-reduce:transition-none sm:pr-3.5 ${
                   on ? "border-brand-800 bg-brand-600 text-white" : "border-brand-200 bg-white text-ink"
                 }`}
               >

@@ -92,7 +92,7 @@ export async function drawShareCard(info: ShareInfo): Promise<Blob> {
   canvas.height = H;
   const ctx = canvas.getContext("2d")!;
 
-  // Background: the Pipodojo purple, with soft glows
+  // Background: the playground purple, with soft glows
   const bg = ctx.createLinearGradient(0, 0, W, H);
   bg.addColorStop(0, "#2d2470");
   bg.addColorStop(0.55, "#5a46e0");
@@ -114,7 +114,7 @@ export async function drawShareCard(info: ShareInfo): Promise<Blob> {
   // Top: the name and the streak
   ctx.fillStyle = "#ffffff";
   ctx.font = `900 54px ${FONT}`;
-  ctx.fillText("Pipodojo", 72, 118);
+  ctx.fillText("Pipochain", 72, 118);
   const w = info.words;
   pill(ctx, w.streak(info.streak), W - 72, 66, "#ff7a1a", "#ffffff", 36, true);
 

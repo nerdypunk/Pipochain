@@ -19,15 +19,15 @@ export const en = {
       close: "Close menu",
     },
     hero: {
-      tag: "A free AI playground · 18+",
-      title: "Learn how crypto works by guiding an AI agent",
-      lead: "Pipo is a little robot agent. Tell it what to do with ready-made pieces, press Check, and watch what it does in a practice wallet.",
+      tag: "Free for everyone · 18+",
+      title: "Crypto, explained for everyone",
+      lead: "You don't need to be a tech person to understand crypto. Guide Pipo, a friendly AI agent, through everyday tasks like paying a friend or spotting a scam, by tapping simple pieces. No jargon, no typing.",
       cta: "Go to playground",
       note: "Free · No account · Practice network · Real rewards coming soon",
     },
     about: {
       title: "How it works",
-      lead: "AI agents will soon pay, swap and sign things for us. They only know what we tell them. Pipochain lets you practice that on a made-up network where nothing is real money.",
+      lead: "Crypto shouldn't be only for insiders. Pipochain turns it into everyday situations anyone can follow: paying a shop, swapping tokens, joining a ticket sale, checking a message that looks too good to be true. You practice by telling an AI agent what to do, and see right away what your words got right.",
       steps: [
         { emoji: "⛩️", title: "Pick a spot on the island", text: "Each landmark is a lesson: wallets, tokens, swaps, payments, smart contracts and scams." },
         { emoji: "🧩", title: "Tap the pieces", text: "Choose what Pipo should do, what it needs to know and when to check with you. No typing." },
@@ -47,8 +47,8 @@ export const en = {
       fees: "When the token launches, Pipochain earns creator fees from its trading on v4.fun.",
     },
     open: {
-      title: "Open and fair",
-      lead: "Pipochain is free and open source, made by an educator from Honduras.",
+      title: "Open to everyone",
+      lead: "Pipochain is free and open source, made by an educator from Honduras so that anyone, anywhere, can understand crypto, not just people in tech hubs.",
       points: [
         { emoji: "📖", title: "Audit the code", text: "Every lesson, the scoring rules and the messages Pipo receives are open on GitHub." },
         { emoji: "📏", title: "Scored by clear rules", text: "Stars come from rules written in code, never from an AI judging you." },
@@ -63,7 +63,7 @@ export const en = {
     },
     /** The footer under the front page. */
     foot: {
-      tagline: "A free AI playground where adults learn how crypto works by guiding an AI agent, on a practice network.",
+      tagline: "Crypto, explained for everyone. A free AI playground where anyone learns how it works by guiding an AI agent.",
       site: "Pipochain",
       playground: "Go to playground",
       project: "Open project",
@@ -171,6 +171,7 @@ export const en = {
     streakTitle: "Days in a row",
     stars: "stars",
     garage: "Pipo's garage",
+    garageSub: "Change how your Pipo looks: head, body and colors.",
     tabs: "Menu",
     tabYou: "You",
     tabGarage: "Pipo",

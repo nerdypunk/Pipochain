@@ -3,8 +3,8 @@
 
 export type Vec2 = readonly [x: number, z: number];
 
-/** The island's landmarks. Each is a lesson, except the dojo (every path, in order). */
-export type PlaceId = "dojo" | "shrine" | "pagoda" | "market" | "post" | "lab" | "lighthouse";
+/** The island's landmarks. Each is a lesson, except the dojo (every path, in order) and Pipo's garage. */
+export type PlaceId = "dojo" | "shrine" | "pagoda" | "market" | "post" | "lab" | "lighthouse" | "garage";
 
 export interface Place {
   id: PlaceId;
@@ -20,7 +20,7 @@ export interface Place {
 /**
  * The On-chain Dojo island: a coastal village round a central dojo. First steps on-chain on the
  * left and front right (shrine, pagoda, Koi Swap); Safe on-chain on the front, right and back
- * (the lantern post's pier, the contract lab, the lighthouse).
+ * (the lantern post's pier, the contract lab, the lighthouse). Pipo's garage sits on the west coast.
  */
 export const ISLAND_PLACES: readonly Place[] = [
   { id: "dojo", at: [0, -0.6], turn: 0, clear: 2.6, tag: 4.9 },
@@ -30,6 +30,8 @@ export const ISLAND_PLACES: readonly Place[] = [
   { id: "post", at: [0.6, 8.6], turn: 0, clear: 1.6, tag: 2.0 },
   { id: "lab", at: [5.2, -5.4], turn: -Math.PI / 5, clear: 2.2, tag: 3.6 },
   { id: "lighthouse", at: [0.8, -8.9], turn: 0, clear: 1.7, tag: 5.6 },
+  // Pipo's garage, on the west coast between the shrine and the pagoda: change your Pipo's look.
+  { id: "garage", at: [-8.7, -1.5], turn: Math.PI / 2, clear: 1.7, tag: 2.9 },
 ];
 
 export const placeOf = (id: PlaceId, places: readonly Place[] = ISLAND_PLACES) => places.find((p) => p.id === id)!;

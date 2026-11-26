@@ -1,5 +1,5 @@
 // Full-page screen transitions using swup's overlay and slide themes (their CSS), driven by
-// the app instead of swup's router: Pipodojo is one page, so we set swup's lifecycle classes
+// the app instead of swup's router: Pipochain is one page, so we set swup's lifecycle classes
 // on <html> ourselves.
 //   cover:   is-changing + is-leaving + is-animating. A dark skewed panel sweeps over the page
 //            while the old screen slides away. The panel can stay there (e.g. under the lesson

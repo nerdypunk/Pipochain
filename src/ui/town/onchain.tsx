@@ -1,6 +1,6 @@
 // The On-chain Dojo island: a Japanese coastal village at night on its own little sea, floating in
 // the sky. Each landmark is a lesson: the Wallet Shrine, the Ownership Pagoda, the Koi Swap market,
-// the Lantern Post's pier, the Contract Lab and the Lighthouse, round a central dojo with a slow
+// the Lantern Post's pier, the Contract Lab and the Lighthouse, plus Pipo's garage, round a central dojo with a slow
 // ring of linked light-blocks over its roof (the one nod to "blockchain"; no coins, no charts).
 import { useFrame } from "@react-three/fiber";
 import { useMemo, useRef } from "react";
@@ -368,6 +368,32 @@ export function Lighthouse({ still }: { still: boolean }) {
         <Roof w={0.85} d={0.7} h={0.3} y={0.5} />
       </group>
       <Pool position={[0, 0.05, 0.8]} color="#ffe08a" size={2.4} opacity={0.3} />
+    </group>
+  );
+}
+
+/**
+ * Pipo's garage: a small village workshop where you change how your Pipo looks. Plaster walls in a
+ * dark wood frame, a curved roof, a glowing roll-up door, a cyan sign and a lit lantern.
+ */
+export function PipoGarage() {
+  return (
+    <group>
+      <Box size={[2.2, 0.16, 1.9]} position={[0, 0.08, 0]} color={STONE} />
+      <Box size={[2.0, 1.25, 1.6]} position={[0, 0.78, -0.05]} color={PLASTER} />
+      {[-1.0, 1.0].map((x) => (
+        <Box key={x} size={[0.12, 1.3, 0.12]} position={[x, 0.8, 0.75]} color={WOOD_DARK} />
+      ))}
+      <Box size={[2.1, 0.1, 0.12]} position={[0, 1.42, 0.75]} color={WOOD_DARK} />
+      {/* The roll-up door, lit from inside */}
+      <Neon size={[1.3, 0.95, 0.02]} position={[0, 0.64, 0.76]} color="#bfe6ff" />
+      {Array.from({ length: 6 }, (_, i) => (
+        <Box key={i} size={[1.3, 0.02, 0.03]} position={[0, 0.22 + i * 0.16, 0.78]} color="#6f86b8" />
+      ))}
+      <Roof w={2.4} d={2.0} h={0.55} y={1.45} color={ROOF} ridge={NIGHT.cyan} />
+      <NeonSign text="GARAGE" color={NIGHT.cyan} position={[0, 1.62, 0.95]} size={0.26} />
+      <StoneLantern position={[1.25, 0.16, 0.95]} />
+      <Pool position={[0, 0.17, 1.35]} color="#9fd8ff" size={2.2} opacity={0.3} />
     </group>
   );
 }

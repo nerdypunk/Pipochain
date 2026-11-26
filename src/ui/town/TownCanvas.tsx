@@ -16,7 +16,7 @@ import { Fireflies, grow } from "./neon.tsx";
 import { MiniIsland } from "./MiniIsland.tsx";
 import { NIGHT } from "./night.ts";
 import { SkyShip } from "./SkyShip.tsx";
-import { ContractLab, IslandGround, IslandLights, IslandPaths, IslandScenery, KoiMarket, Lighthouse, OnchainDojo, OwnershipPagoda, Pier, WalletShrine } from "./onchain.tsx";
+import { ContractLab, IslandGround, IslandLights, IslandPaths, IslandScenery, KoiMarket, Lighthouse, OnchainDojo, OwnershipPagoda, Pier, PipoGarage, WalletShrine } from "./onchain.tsx";
 
 export interface PlaceTag {
   title: string;
@@ -303,6 +303,7 @@ function Island({ look, tags, hovered, onHover, selected, onSelect, onArrive, st
       {place.id === "post" && <Pier still={still} sign="POST" />}
       {place.id === "lab" && <ContractLab />}
       {place.id === "lighthouse" && <Lighthouse still={still} />}
+      {place.id === "garage" && <PipoGarage />}
     </Spot>
   ));
 

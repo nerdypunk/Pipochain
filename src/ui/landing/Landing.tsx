@@ -221,7 +221,7 @@ function Header() {
             {open ? <X className="h-5 w-5" aria-hidden="true" /> : <Menu className="h-5 w-5" aria-hidden="true" />}
           </button>
           <WalletSoonButton className="max-sm:hidden" />
-          <WalletSoonButton compact className="sm:hidden" />
+          <WalletSoonButton iconOnly className="sm:hidden" />
         </div>
       </div>
       {open && (
