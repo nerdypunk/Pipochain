@@ -223,8 +223,8 @@ export function Island({ look, stars, streak, onLesson, onPaths, onGarage }: Pro
           <WalletSoonButton />
         </div>
         {/* Phones: the buttons row gives way to the tab bar, but the wallet stays in the corner. */}
-        <div className="pointer-events-auto shrink-0 sm:hidden">
-          <WalletSoonButton compact />
+        <div data-town-buttons className="pointer-events-auto shrink-0 sm:hidden">
+          <WalletSoonButton iconOnly />
         </div>
       </header>
 

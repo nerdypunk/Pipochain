@@ -184,16 +184,17 @@ function Header() {
   return (
     <header className="fixed inset-x-0 top-0 z-50 px-3 pt-3 md:px-6">
       <div className="mx-auto flex max-w-6xl items-center gap-3 rounded-2xl bg-[#1b1640]/75 px-3 py-2 shadow-[0_12px_32px_-16px_rgb(0_0_0/0.7)] ring-1 ring-white/10 backdrop-blur-xl md:px-4">
-        {/* The logo lockup: Pipo, the name, and "a Pipodojo project" under it. */}
-        <div className="flex items-center gap-2">
+        {/* The logo lockup: Pipo, the name, and "a Pipodojo project" under it. It may shrink (the
+            line under the name gives way first), so the buttons on the right always fit. */}
+        <div className="flex min-w-0 flex-1 items-center gap-2 lg:flex-none">
           <a href="/" aria-hidden="true" tabIndex={-1} className="shrink-0">
             <Pipo mood="happy" className="h-8 w-8" />
           </a>
-          <div className="flex flex-col leading-none">
+          <div className="flex min-w-0 flex-col leading-none">
             <a href="/" className="rounded-md text-lg leading-tight font-black text-white focus-visible:outline-3 focus-visible:outline-brand-300">
               Pipochain
             </a>
-            <PipodojoCredit className="text-[11px] font-bold whitespace-nowrap text-brand-200" />
+            <PipodojoCredit className="truncate text-[11px] font-bold whitespace-nowrap text-brand-200" />
           </div>
         </div>
         <nav aria-label={nav.label} className="ml-auto hidden lg:block">
@@ -214,8 +215,9 @@ function Header() {
             ))}
           </ul>
         </nav>
-        <div className="ml-auto flex items-center gap-2 lg:ml-1">
-          <LangSwitch />
+        <div className="ml-auto flex shrink-0 items-center gap-2 lg:ml-1">
+          {/* Phones: the language menu moves into the ☰ menu, so the header row always fits. */}
+          <LangSwitch className="max-sm:hidden" />
           <button
             type="button"
             className="flex h-10 w-10 items-center justify-center rounded-full bg-white/10 text-white ring-1 ring-white/15 lg:hidden"
@@ -236,6 +238,9 @@ function Header() {
           aria-label={nav.label}
           className="pop-in mx-auto mt-2 max-w-6xl rounded-2xl bg-[#231c52] p-2 shadow-xl ring-1 ring-white/10 lg:hidden"
         >
+          <div className="flex justify-end px-1 pt-1 pb-2 sm:hidden">
+            <LangSwitch />
+          </div>
           <ul>
             {links.map((link) => (
               <li key={link.id}>

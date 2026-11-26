@@ -92,10 +92,14 @@ function headerBox(): DOMRect | null {
   return document.querySelector("[data-town-header]")?.getBoundingClientRect() ?? null;
 }
 
-/** Bottom of the header's row of buttons (tablets; phones have a tab bar instead), or null when hidden. */
+/** Bottom of the header's buttons on the right (the row on tablets, the wallet on phones), or null when hidden. */
 function buttonsBottom(): number | null {
-  const box = document.querySelector("[data-town-buttons]")?.getBoundingClientRect();
-  return box && box.height > 0 ? box.bottom : null;
+  // The row of buttons on wider screens, or the wallet button in the corner on phones: whichever shows.
+  const bottoms = [...document.querySelectorAll("[data-town-buttons]")]
+    .map((el) => el.getBoundingClientRect())
+    .filter((box) => box.height > 0)
+    .map((box) => box.bottom);
+  return bottoms.length ? Math.max(...bottoms) : null;
 }
 
 /** Where a tall screen's island floats, and whether its sign is the narrow, wrapping kind. */
