@@ -142,9 +142,10 @@ export const en = {
   /** "Connect wallet · Soon" in the headers. */
   wallet: {
     connect: "Connect wallet",
+    connectShort: "Connect",
     soon: "Soon",
-    title: "Rewards are coming",
-    note: "Connect your wallet when rewards launch on v4.fun, to earn the Pipochain token for your lessons. The lessons themselves never need a wallet.",
+    title: "Wallet connection is coming",
+    note: "When rewards launch on v4.fun, connect a wallet here to receive the Pipochain token for your lessons. Lessons don't need one.",
   },
 
   island: {

@@ -134,9 +134,10 @@ export const es: Strings = {
 
   wallet: {
     connect: "Conectar billetera",
+    connectShort: "Conectar",
     soon: "Pronto",
-    title: "Las recompensas vienen en camino",
-    note: "Conecta tu billetera cuando las recompensas salgan en v4.fun, para ganar el token de Pipochain por tus lecciones. Las lecciones nunca necesitan una billetera.",
+    title: "La conexión de billetera viene pronto",
+    note: "Cuando las recompensas salgan en v4.fun, conecta aquí una billetera para recibir el token de Pipochain por tus lecciones. Las lecciones no la necesitan.",
   },
 
   island: {

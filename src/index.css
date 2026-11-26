@@ -542,25 +542,3 @@ html.is-leaving .swup-transition-main[data-screen="landing"] {
   line-break: strict;
   word-break: auto-phrase;
 }
-
-/* "Connect wallet · Soon": a glowing gradient border that slowly shifts, like a crypto app's button. */
-@keyframes wallet-glow {
-  0% {
-    background-position: 0% 50%;
-  }
-  100% {
-    background-position: 200% 50%;
-  }
-}
-
-.wallet-glow {
-  background-image: linear-gradient(90deg, #4ff3ff, #8c7dfb, #ff4fd8, #8c7dfb, #4ff3ff);
-  background-size: 200% 100%;
-  animation: wallet-glow 4s linear infinite;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .wallet-glow {
-    animation: none;
-  }
-}

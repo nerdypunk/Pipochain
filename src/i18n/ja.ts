@@ -131,9 +131,10 @@ export const ja: Strings = {
 
   wallet: {
     connect: "ウォレットを接続",
+    connectShort: "接続",
     soon: "近日",
-    title: "報酬がもうすぐ始まります",
-    note: "v4.funで報酬が始まったら、ウォレットを接続して、レッスンのごほうびにPipochainトークンをもらいましょう。レッスン自体にウォレットは要りません。",
+    title: "ウォレット接続はもうすぐ",
+    note: "v4.funで報酬が始まったら、ここでウォレットを接続して、レッスンのPipochainトークンを受け取れます。レッスンには不要です。",
   },
 
   island: {
