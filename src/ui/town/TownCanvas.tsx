@@ -6,6 +6,7 @@ import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import * as THREE from "three";
 import type { PipoLook } from "../../game/pipoLook.ts";
+import { liftTags, type TagBox } from "../../game/tagLayout.ts";
 import { ISLAND_PLACES, placeOf, type Place, type PlaceId } from "../../game/townLayout.ts";
 import { TOUCH } from "../device.ts";
 import { Pipo3D } from "./Pipo3D.tsx";
@@ -160,6 +161,9 @@ function tallIslandSpot(width: number, height: number, header: DOMRect | null): 
   if (below.some((tagTop) => tagTop < middle + (compact ? 26 : 32))) return null;
   return { at: at(x, middle), scale: compact ? 0.75 : 1, compact };
 }
+/** Every name tag's box on screen this frame, shared so tags can keep clear of each other. */
+const TAG_BOXES = new Map<PlaceId, TagBox>();
+
 /** Closest a name tag may come to the screen's left or right edge, in pixels. */
 /** Closest a name tag may come to the screen's left or right edge, in pixels. */
 const TAG_MARGIN = 8;
@@ -443,6 +447,8 @@ function Spot({ place, tag, hovered, locked, delay, still, onHover, onSelect, ch
   const ready = useTownReady();
   const label = useRef<HTMLDivElement | null>(null);
   const shift = useRef(0);
+  /** How far this tag rises to clear another tag in front of it, in pixels (see tagLayout.ts). */
+  const rise = useRef(0);
   const anchor = useMemo(() => new THREE.Vector3(), []);
   // The hover card sits above the tag, unless that would run under the header or off the top of
   // the screen (places at the back of town); then it drops below the tag instead.
@@ -499,11 +505,16 @@ function Spot({ place, tag, hovered, locked, delay, still, onHover, onSelect, ch
     const left = x - half - TAG_MARGIN;
     const right = x + half + TAG_MARGIN - size.width;
     const next = Math.round(left < 0 ? -left : right > 0 ? -right : 0);
-    if (next !== shift.current) {
+    // Keep clear of the other tags: report this tag's box, then rise if one in front covers it.
+    if (tagW > 0) TAG_BOXES.set(place.id, { id: place.id, left: x + next - tagW / 2, right: x + next + tagW / 2, bottom: y, height: tagH });
+    const up = liftTags([...TAG_BOXES.values()]).get(place.id) ?? 0;
+    if (next !== shift.current || up !== rise.current) {
       shift.current = next;
-      el.style.transform = `translate(calc(-50% + ${next}px), -100%)`;
+      rise.current = up;
+      el.style.transform = `translate(calc(-50% + ${next}px), calc(-100% - ${up}px))`;
     }
   });
+  useEffect(() => () => void TAG_BOXES.delete(place.id), [place.id]);
 
   useFrame(({ clock }, delta) => {
     const k = Math.min(1, delta * 10);
