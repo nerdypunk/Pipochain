@@ -11,6 +11,9 @@
     // Only the API runs code; the playground itself is plain files.
     "run_worker_first": ["/api/*"]
   },
+  // Served at chain.pipodojo.com (Pipochain is a Pipodojo project). Deploying sets up the DNS record
+  // and certificate on the pipodojo.com zone; pipochain.nerdypunk.workers.dev keeps working too.
+  "routes": [{ "pattern": "chain.pipodojo.com", "custom_domain": true }],
   "observability": { "enabled": true },
   // Deploys keep any variables set in the dashboard instead of wiping them (secrets always stay).
   "keep_vars": true

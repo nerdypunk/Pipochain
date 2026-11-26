@@ -22,7 +22,7 @@ function woff2Only(): Plugin {
 }
 
 /** The live site. `npm run dev:live` sends the playground's /api calls there, so no key is needed locally. */
-const LIVE_SITE = "https://pipochain.nerdypunk.workers.dev";
+const LIVE_SITE = "https://chain.pipodojo.com";
 
 export default defineConfig(({ mode }) => ({
   plugins: [woff2Only(), react(), tailwindcss()],

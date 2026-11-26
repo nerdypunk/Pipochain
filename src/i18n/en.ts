@@ -9,6 +9,9 @@ export const en = {
   langMenu: { label: "Language" },
   /** The front page, before the playground. */
   landing: {
+    /** "A Pipodojo project": the words around the name (Pipodojo goes in between), short and long. */
+    project: { before: "A ", after: " project" },
+    byline: { before: "A ", after: " project to democratize tech" },
     nav: {
       label: "Main",
       about: "How it works",
@@ -23,7 +26,8 @@ export const en = {
       title: "Crypto, explained for everyone",
       lead: "You don't need to be a tech person to understand crypto. Guide Pipo, a friendly AI agent, through everyday tasks like paying a friend or spotting a scam, by tapping simple pieces. No jargon, no typing.",
       cta: "Go to playground",
-      note: "Free · No account · Practice network · Real rewards coming soon",
+      note: "Free · No account · Practice network",
+      rewards: "Real rewards coming soon",
     },
     about: {
       title: "How it works",

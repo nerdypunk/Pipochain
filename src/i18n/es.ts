@@ -8,6 +8,9 @@ const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one :
 export const es: Strings = {
   langMenu: { label: "Idioma" },
   landing: {
+    /** "A Pipodojo project": the words around the name (Pipodojo goes in between), short and long. */
+    project: { before: "Un proyecto de ", after: "" },
+    byline: { before: "Un proyecto de ", after: ": tecnología para todos" },
     nav: {
       label: "Principal",
       about: "Cómo funciona",
@@ -22,7 +25,8 @@ export const es: Strings = {
       title: "Cripto, explicado para todos",
       lead: "No necesitas saber de tecnología para entender cripto. Guía a Pipo, un agente de IA amigable, en tareas del día a día como pagarle a un amigo o detectar una estafa, tocando piezas sencillas. Sin tecnicismos, sin escribir.",
       cta: "Ir al playground",
-      note: "Gratis · Sin cuenta · Red de práctica · Recompensas reales muy pronto",
+      note: "Gratis · Sin cuenta · Red de práctica",
+      rewards: "Recompensas reales muy pronto",
     },
     about: {
       title: "Cómo funciona",

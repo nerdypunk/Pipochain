@@ -1,6 +1,8 @@
 // Shared by the front page and its footer.
 
 export const REPO_URL = "https://github.com/nerdypunk/Pipochain";
+/** Pipochain is a Pipodojo project. */
+export const PIPODOJO_URL = "https://pipodojo.com";
 /** Questions and ideas: the project's GitHub issues (no email list, nothing to sign up for). */
 export const ISSUES_URL = `${REPO_URL}/issues`;
 /** The page's dark, behind everything. */

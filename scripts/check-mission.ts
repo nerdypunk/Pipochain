@@ -22,7 +22,7 @@ const missionId = argv.find((a, i) => !a.startsWith("--") && !argv[i - 1]?.start
 const runs = Number(flag("runs") ?? 3);
 const outPath = flag("out");
 const onlySetup = flag("setup");
-/** A deployed site to call (its /api/chat), e.g. https://pipochain.example.workers.dev. */
+/** A deployed site to call (its /api/chat), e.g. https://chain.pipodojo.com. */
 const site = flag("url")?.replace(/[/]+$/, "");
 /** "es" or "ja" checks the translated twin in missions/es or missions/ja. */
 const lang = flag("lang") === "es" || flag("lang") === "ja" ? flag("lang")! : "en";

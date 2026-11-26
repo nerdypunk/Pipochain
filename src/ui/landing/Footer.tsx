@@ -6,6 +6,7 @@
 import { ExternalLink } from "lucide-react";
 import { useLang } from "../../i18n/index.tsx";
 import { Pipo } from "../Pipo.tsx";
+import { PipodojoCredit } from "./PipodojoCredit.tsx";
 import { ISSUES_URL, NIGHT, REPO_URL, type SectionId } from "./shared.ts";
 
 const SITE_URL = "https://nerdypunk.dev";
@@ -55,6 +56,7 @@ export function Footer({ onPlay, onSection }: Props) {
               <Pipo mood="happy" className="h-10 w-10" />
               Pipochain
             </p>
+            <PipodojoCredit className="mt-1 inline-block text-sm font-bold text-brand-200" />
             <p className="mt-4 max-w-sm text-lg leading-snug font-semibold text-brand-100">{f.tagline}</p>
             <p className="mt-4 inline-block rounded-full bg-cyan-300/10 px-3 py-1 text-sm font-extrabold text-cyan-200 ring-1 ring-cyan-200/30">🧪 {t.common.practice}</p>
           </div>
@@ -100,7 +102,7 @@ export function Footer({ onPlay, onSection }: Props) {
         {/* Credits, on the dark below the scene */}
         <div className="px-6 pt-2 pb-8 text-center text-sm font-semibold text-brand-200">
           <p>
-            © {new Date().getFullYear()} Pipochain ·{" "}
+            © {new Date().getFullYear()} Pipochain · <PipodojoCredit className={CREDIT} /> ·{" "}
             {t.common.openSourceAuthorFirst ? (
               <>
                 <a href={SITE_URL} target="_blank" rel="noopener noreferrer" className={CREDIT}>

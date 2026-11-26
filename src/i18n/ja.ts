@@ -5,6 +5,9 @@ import type { Strings } from "./en.ts";
 export const ja: Strings = {
   langMenu: { label: "言語" },
   landing: {
+    /** "A Pipodojo project": the words around the name (Pipodojo goes in between), short and long. */
+    project: { before: "", after: "のプロジェクト" },
+    byline: { before: "技術をみんなに。", after: "のプロジェクト" },
     nav: {
       label: "メイン",
       about: "しくみ",
@@ -19,7 +22,8 @@ export const ja: Strings = {
       title: "暗号資産を、だれにでもわかるように",
       lead: "暗号資産を理解するのに、テクノロジーにくわしい必要はありません。友だちへの支払いや詐欺の見分け方など、身近な場面で、やさしいAIエージェントのPipoにかんたんなピースで指示を出しましょう。専門用語も入力も不要です。",
       cta: "playgroundへ",
-      note: "無料 · アカウント不要 · 練習用ネットワーク · 本物の報酬は近日公開",
+      note: "無料 · アカウント不要 · 練習用ネットワーク",
+      rewards: "本物の報酬は近日公開",
     },
     about: {
       title: "しくみ",

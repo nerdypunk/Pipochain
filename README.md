@@ -4,7 +4,9 @@
 
 <h1 align="center">Pipochain</h1>
 
-<p align="center"><b>Learn how crypto works by guiding an AI agent.</b></p>
+<p align="center"><b>Crypto, explained for everyone.</b><br>A <a href="https://pipodojo.com">Pipodojo</a> project to democratize tech.</p>
+
+<p align="center"><a href="https://chain.pipodojo.com"><b>chain.pipodojo.com</b></a></p>
 
 <p align="center">
   <a href="#practice-now-real-rewards-soon"><img alt="lessons: practice network" src="https://img.shields.io/badge/lessons-practice%20network-4FB8C9"></a>
@@ -24,7 +26,7 @@
   <a href="https://workers.cloudflare.com"><img alt="Cloudflare Workers" src="https://img.shields.io/badge/Cloudflare%20Workers-F38020?logo=cloudflare&logoColor=white"></a>
 </p>
 
-Pipochain is a free AI playground where adults learn how crypto works by instructing an AI agent to do crypto tasks for them. Pipo, a little robot agent powered by Meta's Muse Spark, gets a task: share your wallet address, swap tokens, pay a shop, join a sale run by a smart contract, check a "free tokens" message. You build the instruction by tapping ready-made pieces (no typing), press Check, and see what Pipo does with it in a pretend wallet. Leave out something that matters and you'll see it go wrong.
+Pipochain is a free AI playground where anyone (18+) learns how crypto works by instructing an AI agent to do crypto tasks for them. It's a [Pipodojo](https://pipodojo.com) project to democratize tech: crypto, and how it works, shouldn't be only for insiders. Pipo, a little robot agent powered by Meta's Muse Spark, gets a task: share your wallet address, swap tokens, pay a shop, join a sale run by a smart contract, check a "free tokens" message. You build the instruction by tapping ready-made pieces (no typing), press Check, and see what Pipo does with it in a pretend wallet. Leave out something that matters and you'll see it go wrong.
 
 The skill it teaches: **an agent only knows what you tell it.** The topics are wallets, tokens, swaps, transactions, smart contracts and scams.
 
@@ -65,6 +67,8 @@ npm run build
 npx wrangler deploy
 npx wrangler secret put MODEL_API_KEY   # paste the key when asked
 ```
+
+The Worker is served at **chain.pipodojo.com** (the `routes` entry in `wrangler.jsonc`; deploying sets up the DNS record and certificate on the pipodojo.com zone).
 
 Give the site its own `MODEL_API_KEY` with its own spend limit. The key is a Worker secret: it is encrypted, can't be read back, and survives every deploy. It never goes in this repo, in client code or in logs (`.dev.vars` is gitignored).
 
@@ -116,7 +120,7 @@ When you finish a path, Meta's **Muse Image** (`muse-image-1.0`) paints a postca
 
 ## Credits
 
-Pipochain started as a copy of [Pipodojo](https://github.com/nerdypunk/Pipodojo) by the same author (MIT). It also uses these open-source projects:
+Pipochain is a [Pipodojo](https://pipodojo.com) project and started as a copy of [its code](https://github.com/nerdypunk/Pipodojo) (MIT). It also uses these open-source projects:
 
 - [peel.js](https://github.com/andrewplummer/peel-js) by Andrew Plummer (MIT), copied into `src/vendor/peel` for the path reward
 - [smoothui](https://smoothui.dev) and [React Bits](https://reactbits.dev), added with the shadcn CLI into `src/components`

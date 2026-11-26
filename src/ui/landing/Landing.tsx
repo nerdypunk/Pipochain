@@ -14,6 +14,7 @@ import { TOUCH } from "../device.ts";
 import { WalletSoonButton } from "../WalletSoonButton.tsx";
 import { play } from "../../app/sound.ts";
 import { Footer } from "./Footer.tsx";
+import { PipodojoCredit } from "./PipodojoCredit.tsx";
 import { ISSUES_URL, NIGHT, REPO_URL, scrollToSection, type SectionId } from "./shared.ts";
 
 // The letter field is a WebGL canvas, loaded on its own so the page's words show first.
@@ -183,13 +184,18 @@ function Header() {
   return (
     <header className="fixed inset-x-0 top-0 z-50 px-3 pt-3 md:px-6">
       <div className="mx-auto flex max-w-6xl items-center gap-3 rounded-2xl bg-[#1b1640]/75 px-3 py-2 shadow-[0_12px_32px_-16px_rgb(0_0_0/0.7)] ring-1 ring-white/10 backdrop-blur-xl md:px-4">
-        <a
-          href="/"
-          className="flex items-center gap-2 rounded-xl text-lg font-black text-white focus-visible:outline-3 focus-visible:outline-brand-300"
-        >
-          <Pipo mood="happy" className="h-8 w-8" />
-          Pipochain
-        </a>
+        {/* The logo lockup: Pipo, the name, and "a Pipodojo project" under it. */}
+        <div className="flex items-center gap-2">
+          <a href="/" aria-hidden="true" tabIndex={-1} className="shrink-0">
+            <Pipo mood="happy" className="h-8 w-8" />
+          </a>
+          <div className="flex flex-col leading-none">
+            <a href="/" className="rounded-md text-lg leading-tight font-black text-white focus-visible:outline-3 focus-visible:outline-brand-300">
+              Pipochain
+            </a>
+            <PipodojoCredit className="text-[11px] font-bold whitespace-nowrap text-brand-200" />
+          </div>
+        </div>
         <nav aria-label={nav.label} className="ml-auto hidden lg:block">
           <ul className="flex items-center gap-1">
             {links.map((link) => (
@@ -263,11 +269,13 @@ function Hero({ onPlay }: { onPlay: () => void }) {
         <Pipo mood="happy" className="pipo-float h-24 w-24 md:h-28 md:w-28" />
         <p className="mt-4 rounded-full bg-brand-600/55 px-3 py-1 text-sm font-extrabold text-white ring-1 ring-white/40 backdrop-blur-md">{hero.tag}</p>
         <h1 className="mt-4 text-4xl leading-tight font-black text-balance text-white md:text-6xl">{hero.title}</h1>
+        <PipodojoCredit long className="mt-3 text-sm font-bold whitespace-nowrap text-brand-100 sm:text-base md:text-lg" />
         <p className="mt-4 max-w-xl text-lg font-semibold text-brand-100 md:text-xl">{hero.lead}</p>
         <Button className="mt-8 text-lg! md:min-h-14 md:px-8!" onClick={onPlay}>
           {hero.cta} →
         </Button>
         <p className="mt-4 rounded-full bg-[#1b1640]/70 px-3 py-1 text-sm font-bold text-brand-100">{hero.note}</p>
+        <p className="mt-2 rounded-full bg-cyan-300/10 px-3 py-1 text-sm font-extrabold text-cyan-200 ring-1 ring-cyan-200/30">🎁 {hero.rewards}</p>
       </div>
     </section>
   );

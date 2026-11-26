@@ -17,7 +17,7 @@ export interface ShareInfo {
   postcard: string | null;
   /** True when Meta's Muse Image painted it live (not the ready-made fallback): the card says so. */
   painted: boolean;
-  /** Shown in the footer, e.g. "pipochain.nerdypunk.workers.dev". */
+  /** Shown in the footer, e.g. "chain.pipodojo.com". */
   site: string;
   /** The card's words, in the player's language. */
   words: Strings["card"];
