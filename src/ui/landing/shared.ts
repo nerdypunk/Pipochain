@@ -6,7 +6,7 @@ export const ISSUES_URL = `${REPO_URL}/issues`;
 /** The page's dark, behind everything. */
 export const NIGHT = "#1b1640";
 
-export type SectionId = "about" | "safety" | "open" | "contact";
+export type SectionId = "about" | "rewards" | "open" | "contact";
 
 /** Scrolls to a section of the front page (straight there with reduced motion). */
 export function scrollToSection(id: SectionId) {

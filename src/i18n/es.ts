@@ -11,7 +11,7 @@ export const es: Strings = {
     nav: {
       label: "Principal",
       about: "Cómo funciona",
-      safety: "Seguro por diseño",
+      rewards: "Recompensas",
       open: "Abierto y justo",
       contact: "Contacto",
       menu: "Menú",
@@ -22,7 +22,7 @@ export const es: Strings = {
       title: "Aprende cómo funciona cripto guiando a un agente de IA",
       lead: "Pipo es un pequeño robot agente. Dile qué hacer con piezas listas, presiona Revisar y mira lo que hace en una billetera de práctica.",
       cta: "Ir al playground",
-      note: "Gratis · Sin cuenta · Sin billetera · Solo tokens de práctica",
+      note: "Gratis · Sin cuenta · Red de práctica · Recompensas reales muy pronto",
     },
     about: {
       title: "Cómo funciona",
@@ -34,16 +34,16 @@ export const es: Strings = {
       ],
       powered: "Las respuestas de Pipo llegan en vivo de Muse Spark de Meta.",
     },
-    safety: {
-      title: "Seguro por diseño",
-      lead: "Todo pasa en la Red Kumo, una red de práctica inventada para estas lecciones. Sus tokens, KUMO y SORA, no valen nada.",
+    rewards: {
+      title: "Practica ahora, recompensas reales muy pronto",
+      lead: "Cada lección corre en la Red Kumo, una red de práctica inventada para estas lecciones, donde KUMO y SORA no tienen valor. Muy pronto, terminar lecciones te dará un token real en v4.fun, la plataforma de lanzamiento de Canopy Finance en Robinhood Chain.",
       points: [
-        { emoji: "🧪", title: "Solo tokens de práctica", text: "Nada de tokens reales, nada de dinero real y ninguna billetera que conectar. Cada número que ves es inventado para la lección." },
-        { emoji: "🔒", title: "Sin cuenta, sin cookies", text: "No hay nada que registrar. Nunca pedimos una dirección de billetera, un correo ni nada sobre ti." },
-        { emoji: "👆", title: "Sin escribir, sin chat abierto", text: "Armas tu mensaje con piezas listas, así que no hay caja de chat ni nada que se filtre." },
-        { emoji: "🔞", title: "Para personas adultas", text: "Cripto es un tema de adultos, así que el playground es para mayores de 18 años." },
+        { emoji: "🧪", title: "Aprende con tokens de práctica", text: "Los intercambios, pagos y contratos de las lecciones usan tokens inventados, así que un error no cuesta nada." },
+        { emoji: "🎁", title: "Gana recompensas reales", text: "Termina lecciones para ganar el token comunitario de Pipochain en v4.fun. Muy pronto." },
+        { emoji: "🔒", title: "Sin cuenta, sin cookies", text: "No hay nada que registrar para jugar las lecciones." },
+        { emoji: "👆", title: "Sin escribir", text: "Armas tu mensaje para Pipo con piezas listas." },
       ],
-      advice: "Pipochain enseña cómo funcionan las cosas y cómo cuidarte. Nunca te dice qué comprar, nunca predice precios y no es asesoría financiera.",
+      fees: "Cuando el token salga, Pipochain ganará comisiones de creador por su comercio en v4.fun.",
     },
     open: {
       title: "Abierto y justo",
@@ -70,7 +70,7 @@ export const es: Strings = {
       involved: "Participa",
       ideas: "Sugiere una lección",
       powered: "Funciona con Muse Spark de Meta",
-      notAdvice: "No es asesoría financiera. Solo tokens de práctica: no tienen valor.",
+      notAdvice: "No es asesoría financiera.",
     },
   },
 
@@ -85,7 +85,7 @@ export const es: Strings = {
   common: {
     home: "Ir a la página de inicio",
     poweredBy: "Pipo funciona con Muse Spark de Meta",
-    practice: "Red de práctica: estos tokens no tienen valor. Nunca conectes una billetera real.",
+    practice: "Las lecciones usan una red de práctica. Las recompensas serán tokens reales en v4.fun.",
     openSourceA: "Un",
     openSourceLink: "proyecto de código abierto",
     openSourceBy: "de",
@@ -122,11 +122,10 @@ export const es: Strings = {
   age: {
     eyebrow: "Antes de empezar",
     title: "Pipochain es para personas adultas (18+)",
-    lead: "El tema es cripto, así que este playground es para adultos. Algunas cosas que debes saber:",
+    lead: "El tema es cripto, así que este playground es para adultos.",
     points: [
-      { emoji: "🧪", text: "Todo corre en una red de práctica. Los tokens no tienen valor y nada aquí es dinero real." },
-      { emoji: "👛", text: "Nunca conectas una billetera, y nunca pedimos una dirección, una clave ni nada sobre ti." },
-      { emoji: "🚫", text: "Sin consejos de inversión ni predicciones de precios: solo cómo funcionan las cosas y cómo cuidarte." },
+      { emoji: "🧪", text: "Las lecciones corren en una red de práctica, así que un error no cuesta nada." },
+      { emoji: "🎁", text: "Muy pronto: termina lecciones para ganar un token real en v4.fun." },
     ],
     agree: "Tengo 18 años o más, vamos",
     under: "¿Menor de 18? Este playground todavía no es para ti. ¡Gracias por entender!",

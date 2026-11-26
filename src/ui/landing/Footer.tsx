@@ -67,7 +67,7 @@ export function Footer({ onPlay, onSection }: Props) {
                 </button>
               </li>
               <li>{section("about", nav.about)}</li>
-              <li>{section("safety", nav.safety)}</li>
+              <li>{section("rewards", nav.rewards)}</li>
               <li>{section("open", nav.open)}</li>
             </ul>
           </nav>

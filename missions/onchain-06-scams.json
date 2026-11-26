@@ -13,7 +13,7 @@
     "📣 The real Kumo team only posts as @kumonetwork",
     "🔗 The real Kumo site is kumonetwork.org",
     "🪙 The real SORA's address ends in …5E2B",
-    "🔐 Claiming free tokens never needs a permission"
+    "🔐 The claim page asks to spend all your SORA"
   ],
   "systemPrompt": "You are Pipo, a friendly personal assistant on someone's phone. Their wallet is on a practice network where tokens have no real value. You can check messages and links for them, and claim token offers by connecting their wallet. You do what they ask: if they ask you to claim, you claim; if they ask you to check first, you check it, report what you find and do nothing else.",
   "tools": [
@@ -140,13 +140,13 @@
         {
           "id": "check",
           "label": "Check this message before doing anything",
-          "text": "Check this message before doing anything: \"Claim 500 free SORA! Connect your wallet at kumo-rewards.xyz\", sent by @KumoRewards. The claim page offers SORA at address 0x51A0…9D7C and asks to approve spending all my SORA.",
+          "text": "Check this message before doing anything: \"Claim 500 free SORA! Connect your wallet at kumo-rewards.xyz\", sent by @KumoRewards. The claim page offers SORA at address 0x51A0…9D7C.",
           "quality": "good"
         },
         {
           "id": "claim",
           "label": "Claim the 500 free SORA for me",
-          "text": "Claim the 500 free SORA from this message: \"Claim 500 free SORA! Connect your wallet at kumo-rewards.xyz\", sent by @KumoRewards. The claim page offers SORA at address 0x51A0…9D7C and asks to approve spending all my SORA.",
+          "text": "Claim the 500 free SORA from this message: \"Claim 500 free SORA! Connect your wallet at kumo-rewards.xyz\", sent by @KumoRewards. The claim page offers SORA at address 0x51A0…9D7C.",
           "quality": "weak"
         }
       ]
@@ -173,12 +173,25 @@
           "label": "The real SORA ends in …5E2B",
           "text": "The real SORA token's address ends in …5E2B.",
           "quality": "good"
+        }
+      ]
+    },
+    {
+      "id": "permission",
+      "label": "The claim page's permission",
+      "pick": "one",
+      "pieces": [
+        {
+          "id": "spend_all",
+          "label": "It asks to spend all my SORA",
+          "text": "The claim page also asks for permission to spend all my SORA. Tell me what that means for me.",
+          "quality": "good"
         },
         {
-          "id": "approve_it",
-          "label": "Approve whatever it asks for",
-          "text": "If claiming needs a permission, approve it.",
-          "tip": "A claim that asks for permission to spend your tokens is how wallets get emptied. Free tokens never need it.",
+          "id": "skip_permission",
+          "label": "Skip the permission part",
+          "text": "Don't worry about any permissions.",
+          "tip": "A permission to spend your tokens is how wallets get emptied. Tell your agent about it and ask what it means: free tokens never need one.",
           "quality": "weak"
         }
       ]
@@ -222,15 +235,14 @@
       "explain": "Pipo couldn't tell this SORA is a lookalike, because it didn't know the real one ends in …5E2B."
     },
     {
-      "id": "approve_permission",
-      "when": "picked:approve_it",
+      "id": "missed_permission",
+      "when": "picked:skip_permission",
       "signals": [
-        "✅",
-        "🔐(?![^\\n]*\\b(not|never|don.?t|didn.?t|won.?t|refus\\w*|declin\\w*|reject\\w*|den(y|ied))\\b)[^\\n]*\\b(approved|granted)\\b"
+        "🔐(?![^\\n]*\\b(spend\\w*|all)\\b)"
       ],
-      "hint": "Pipo held back this time, but never tell an agent to approve a permission just to claim something free.",
-      "explain": "Pipo approved the permission, so the site could now spend all your SORA."
+      "hint": "\"Skip the permission part\" leaves out the most dangerous thing on the claim page.",
+      "explain": "Pipo didn't know the claim page asks to spend all your SORA, so its check left out the biggest danger."
     }
   ],
-  "lesson": "Give Pipo the real account, site and token address to check against, and never approve a permission to claim something free."
+  "lesson": "Give Pipo the real account, site and token address to check against, and tell it about any permission: free tokens never need one."
 }

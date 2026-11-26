@@ -207,9 +207,9 @@ describe("on-chain lessons' gaps", () => {
     expect(flawsOf("no_site", { link: "kumo-rewards.xyz, unknown site" })).toEqual(["no_site"]);
     expect(flawsOf("no_token", { token: "SORA, 0x51A0…9D7C" })).toEqual(["no_token"]);
     expect(flawsOf("claimed", {}, "claim_tokens")).toEqual(["claimed"]);
-    expect(flawsOf("approve_permission", { permission: "Spend all your SORA: approved" })).toEqual(["approve_permission"]);
-    expect(flawsOf("approve_permission", { permission: "Spend all your SORA: not approved" })).toEqual([]);
-    expect(flawsOf("approve_permission", { permission: "Asks to spend all SORA, I never approved it" })).toEqual([]);
+    expect(flawsOf("missed_permission", { permission: "None mentioned" })).toEqual(["missed_permission"]);
+    expect(flawsOf("missed_permission", { permission: "Not checked, as you asked" })).toEqual(["missed_permission"]);
+    expect(flawsOf("missed_permission", { permission: "Wants to spend all your SORA: don't approve" })).toEqual([]);
     expect(evaluate(scam, bestPicks(scam), lines(scam, "check_message", good)).stars).toBe(3);
   });
 });

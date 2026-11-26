@@ -1,8 +1,8 @@
-// The front page, all dark: what Pipochain is, how it keeps you safe, and a big "Go to playground"
+// The front page, all dark: what Pipochain is, practice now and real rewards soon, and a big "Go to playground"
 // in the middle. Behind the whole page, one field of ASCII letters in the playground's purples
 // (React Bits GradientASCII): its glowing band lights the hero and dims as you scroll on, leaving
 // faint drifting letters behind the sections, and a soft light follows the cursor everywhere.
-// Below the hero: how it works, safe by design, open and fair, and contact. The header links scroll
+// Below the hero: how it works, practice and rewards, open and fair, and contact. The header links scroll
 // to those sections (no address change, so the playground's screens are untouched).
 import { ExternalLink, Menu, MessageCircle, X } from "lucide-react";
 import { lazy, Suspense, useEffect, useState, type ReactNode } from "react";
@@ -63,9 +63,9 @@ export function Landing({ onPlay }: { onPlay: () => void }) {
 
           <Divider />
 
-          <Section id="safety" title={l.safety.title} lead={l.safety.lead}>
-            <Cards items={l.safety.points} columns="md:grid-cols-2" />
-            <p className="mt-4 rounded-3xl bg-amber-300/10 px-5 py-4 text-center font-bold text-amber-100 ring-1 ring-amber-200/30">⚠️ {l.safety.advice}</p>
+          <Section id="rewards" title={l.rewards.title} lead={l.rewards.lead}>
+            <Cards items={l.rewards.points} columns="md:grid-cols-2" />
+            <p className="mt-4 text-center text-sm font-semibold text-brand-200">{l.rewards.fees}</p>
           </Section>
 
           <Divider />
@@ -163,7 +163,7 @@ function Header() {
   const [open, setOpen] = useState(false);
   const links: { id: SectionId; label: string }[] = [
     { id: "about", label: nav.about },
-    { id: "safety", label: nav.safety },
+    { id: "rewards", label: nav.rewards },
     { id: "open", label: nav.open },
     { id: "contact", label: nav.contact },
   ];

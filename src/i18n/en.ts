@@ -12,7 +12,7 @@ export const en = {
     nav: {
       label: "Main",
       about: "How it works",
-      safety: "Safe by design",
+      rewards: "Rewards",
       open: "Open and fair",
       contact: "Contact",
       menu: "Menu",
@@ -23,7 +23,7 @@ export const en = {
       title: "Learn how crypto works by guiding an AI agent",
       lead: "Pipo is a little robot agent. Tell it what to do with ready-made pieces, press Check, and watch what it does in a practice wallet.",
       cta: "Go to playground",
-      note: "Free · No account · No wallet · Practice tokens only",
+      note: "Free · No account · Practice network · Real rewards coming soon",
     },
     about: {
       title: "How it works",
@@ -35,16 +35,16 @@ export const en = {
       ],
       powered: "Pipo's answers come live from Meta's Muse Spark.",
     },
-    safety: {
-      title: "Safe by design",
-      lead: "Everything happens on the Kumo Network, a practice network made up for these lessons. Its tokens, KUMO and SORA, are worth nothing.",
+    rewards: {
+      title: "Practice now, real rewards soon",
+      lead: "Every lesson runs on the Kumo Network, a practice network made up for these lessons, where KUMO and SORA have no value. Soon, finishing lessons will earn you a real token on v4.fun, Canopy Finance's launchpad on Robinhood Chain.",
       points: [
-        { emoji: "🧪", title: "Practice tokens only", text: "No real tokens, no real money, and no wallet to connect. Every number you see is made up for the lesson." },
-        { emoji: "🔒", title: "No account, no cookies", text: "Nothing to sign up for. We never ask for a wallet address, an email or anything else about you." },
-        { emoji: "👆", title: "No typing, no open chat", text: "You build your message from ready-made pieces, so there's no chat box and nothing to leak." },
-        { emoji: "🔞", title: "For adults", text: "Crypto is a grown-up topic, so the playground is for people 18 and over." },
+        { emoji: "🧪", title: "Learn on practice tokens", text: "Swaps, payments and contracts in the lessons use made-up tokens, so a mistake costs nothing." },
+        { emoji: "🎁", title: "Earn real rewards", text: "Finish lessons to earn the Pipochain community token on v4.fun. Coming soon." },
+        { emoji: "🔒", title: "No account, no cookies", text: "Nothing to sign up for to play the lessons." },
+        { emoji: "👆", title: "No typing", text: "You build your message to Pipo from ready-made pieces." },
       ],
-      advice: "Pipochain teaches how things work and how to stay safe. It never tells you what to buy, never predicts prices and is not financial advice.",
+      fees: "When the token launches, Pipochain earns creator fees from its trading on v4.fun.",
     },
     open: {
       title: "Open and fair",
@@ -72,7 +72,7 @@ export const en = {
       involved: "Get involved",
       ideas: "Suggest a lesson",
       powered: "Powered by Meta's Muse Spark",
-      notAdvice: "Not financial advice. Practice tokens only: they have no value.",
+      notAdvice: "Not financial advice.",
     },
   },
 
@@ -89,7 +89,7 @@ export const en = {
     home: "Go to the home page",
     poweredBy: "Pipo is powered by Meta's Muse Spark",
     /** On screen at all times in the playground: nothing here is real. */
-    practice: "Practice network: these tokens have no value. Never connect a real wallet.",
+    practice: "Lessons use a practice network. Rewards will be real tokens on v4.fun.",
     openSourceA: "An",
     openSourceLink: "open source project",
     openSourceBy: "by",
@@ -129,11 +129,10 @@ export const en = {
   age: {
     eyebrow: "Before we start",
     title: "Pipochain is for adults (18+)",
-    lead: "The topic is crypto, so this playground is for grown-ups. A few things to know:",
+    lead: "The topic is crypto, so this playground is for grown-ups.",
     points: [
-      { emoji: "🧪", text: "Everything runs on a practice network. The tokens have no value, and nothing here is real money." },
-      { emoji: "👛", text: "You never connect a wallet, and we never ask for an address, a key or anything about you." },
-      { emoji: "🚫", text: "No investment advice and no price predictions: only how things work and how to stay safe." },
+      { emoji: "🧪", text: "Lessons run on a practice network, so a mistake costs nothing." },
+      { emoji: "🎁", text: "Coming soon: finish lessons to earn a real token on v4.fun." },
     ],
     agree: "I'm 18 or older, let's go",
     under: "Under 18? This playground isn't for you yet. Thanks for understanding!",

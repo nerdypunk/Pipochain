@@ -7,8 +7,8 @@
 <p align="center"><b>Learn how crypto works by guiding an AI agent.</b></p>
 
 <p align="center">
-  <a href="#safe-by-design"><img alt="practice tokens only" src="https://img.shields.io/badge/tokens-practice%20only-4FB8C9"></a>
-  <a href="#safe-by-design"><img alt="adults: 18+" src="https://img.shields.io/badge/for-adults%2018%2B-C04FB0"></a>
+  <a href="#practice-now-real-rewards-soon"><img alt="lessons: practice network" src="https://img.shields.io/badge/lessons-practice%20network-4FB8C9"></a>
+  <a href="#practice-now-real-rewards-soon"><img alt="adults: 18+" src="https://img.shields.io/badge/for-adults%2018%2B-C04FB0"></a>
   <a href="#powered-by-muse-spark"><img alt="powered by Muse Spark" src="https://img.shields.io/badge/powered%20by-Muse%20Spark-FF8A3D"></a>
   <br>
   <a href="#english-spanish-and-japanese"><img alt="languages: English, Español and 日本語" src="https://img.shields.io/badge/languages-English%20%C2%B7%20Espa%C3%B1ol%20%C2%B7%20%E6%97%A5%E6%9C%AC%E8%AA%9E-6D5DF6"></a>
@@ -28,12 +28,11 @@ Pipochain is a free AI playground where adults learn how crypto works by instruc
 
 The skill it teaches: **an agent only knows what you tell it.** The topics are wallets, tokens, swaps, transactions, smart contracts and scams.
 
-## Safe by design
+## Practice now, real rewards soon
 
-- **Practice tokens only.** Every lesson runs on the Kumo Network, a practice network made up for these lessons. Its tokens, KUMO and SORA, have no value. The playground says so on screen at all times.
-- **No wallet, ever.** No wallet connection, no real tokens, and no wallet address is ever needed or collected. All addresses in the lessons are made up.
-- **No investment advice.** No price predictions and no "which token to buy". Lessons teach how things work and how to stay safe. Made-up numbers are never shown as real blockchain data.
-- **For adults (18+).** Crypto is a grown-up topic, so a plain notice comes before the playground.
+- **Lessons run on a practice network.** Every lesson runs on the Kumo Network, made up for these lessons. Its tokens, KUMO and SORA, have no value, so a mistake costs nothing, and the lessons need no wallet.
+- **Rewards will be real.** Coming soon: finishing lessons earns the Pipochain community token on [v4.fun](https://v4.fun), Canopy Finance's launchpad on Robinhood Chain. When the token launches, Pipochain earns creator fees from its trading on v4.fun.
+- **For adults (18+).** A short notice comes before the playground.
 - **Scored by rules, not AI.** Stars come from rules written in code (`src/engine/evaluator.ts`). A model never scores the player.
 - **No raw errors.** Every failure falls back to something friendly.
 
@@ -105,7 +104,7 @@ All of Pipochain works in English, Latin American Spanish or Japanese; the 🌐 
 
 ## Privacy
 
-No accounts and no cookies. Your settings (language, sound, your Pipo's look, your streak, and that you read the 18+ notice) stay in your own browser's storage and are never sent anywhere. Players never type, so every prompt sent to the model is built from Pipochain's own preset pieces: nothing personal is ever sent. There's no analytics and no leaderboard.
+No accounts and no cookies. Your settings (language, sound, your Pipo's look, your streak, and that you read the 18+ notice) stay in your own browser's storage and are never sent anywhere. Players never type, so every prompt sent to the model is built from Pipochain's own preset pieces: nothing personal is ever sent. There's no analytics and no leaderboard. Rewards, when they launch, will need a wallet address to pay out to; that isn't built yet.
 
 ## Powered by Muse Spark
 

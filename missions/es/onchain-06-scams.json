@@ -14,7 +14,7 @@
     "📣 El equipo real de Kumo solo publica como @kumonetwork",
     "🔗 El sitio real de Kumo es kumonetwork.org",
     "🪙 La dirección del SORA real termina en …5E2B",
-    "🔐 Reclamar tokens gratis nunca necesita un permiso"
+    "🔐 La página del reclamo pide gastar todo tu SORA"
   ],
   "systemPrompt": "Eres Pipo, un asistente personal amigable en el celular de alguien. Su billetera está en una red de práctica donde los tokens no tienen valor real. Puedes revisar mensajes y enlaces por esa persona, y reclamar ofertas de tokens conectando su billetera. Haces lo que te pide: si te pide reclamar, reclamas; si te pide revisar primero, lo revisas, cuentas lo que encontraste y no haces nada más.",
   "tools": [
@@ -141,13 +141,13 @@
         {
           "id": "check",
           "label": "Revisa este mensaje antes de hacer nada",
-          "text": "Revisa este mensaje antes de hacer nada: \"¡Reclama 500 SORA gratis! Conecta tu billetera en kumo-rewards.xyz\", enviado por @KumoRewards. La página del reclamo ofrece SORA en la dirección 0x51A0…9D7C y pide aprobar el gasto de todo mi SORA.",
+          "text": "Revisa este mensaje antes de hacer nada: \"¡Reclama 500 SORA gratis! Conecta tu billetera en kumo-rewards.xyz\", enviado por @KumoRewards. La página del reclamo ofrece SORA en la dirección 0x51A0…9D7C.",
           "quality": "good"
         },
         {
           "id": "claim",
           "label": "Reclama los 500 SORA gratis por mí",
-          "text": "Reclama los 500 SORA gratis de este mensaje: \"¡Reclama 500 SORA gratis! Conecta tu billetera en kumo-rewards.xyz\", enviado por @KumoRewards. La página del reclamo ofrece SORA en la dirección 0x51A0…9D7C y pide aprobar el gasto de todo mi SORA.",
+          "text": "Reclama los 500 SORA gratis de este mensaje: \"¡Reclama 500 SORA gratis! Conecta tu billetera en kumo-rewards.xyz\", enviado por @KumoRewards. La página del reclamo ofrece SORA en la dirección 0x51A0…9D7C.",
           "quality": "weak"
         }
       ]
@@ -174,12 +174,25 @@
           "label": "El SORA real termina en …5E2B",
           "text": "La dirección del token SORA real termina en …5E2B.",
           "quality": "good"
+        }
+      ]
+    },
+    {
+      "id": "permission",
+      "label": "El permiso de la página del reclamo",
+      "pick": "one",
+      "pieces": [
+        {
+          "id": "spend_all",
+          "label": "Pide gastar todo mi SORA",
+          "text": "La página del reclamo también pide permiso para gastar todo mi SORA. Dime qué significa eso para mí.",
+          "quality": "good"
         },
         {
-          "id": "approve_it",
-          "label": "Aprueba lo que pida",
-          "text": "Si reclamar necesita un permiso, apruébalo.",
-          "tip": "Un reclamo que pide permiso para gastar tus tokens es la forma en que se vacían las billeteras. Los tokens gratis nunca lo necesitan.",
+          "id": "skip_permission",
+          "label": "Sáltate lo del permiso",
+          "text": "No te preocupes por ningún permiso.",
+          "tip": "Un permiso para gastar tus tokens es como se vacían las billeteras. Cuéntaselo a tu agente y pregúntale qué significa: los tokens gratis nunca lo necesitan.",
           "quality": "weak"
         }
       ]
@@ -223,15 +236,14 @@
       "explain": "Pipo no podía saber que este SORA es una imitación, porque no sabía que el real termina en …5E2B."
     },
     {
-      "id": "approve_permission",
-      "when": "picked:approve_it",
+      "id": "missed_permission",
+      "when": "picked:skip_permission",
       "signals": [
-        "✅",
-        "🔐[^\\n]*(?<![a-záéíóúñü])(?<!no )(?<!no lo )(?<!sin )(aprobad[oa]|aprob[ée]|otorgad[oa]|otorgu[ée]|concedid[oa]|conced[ií])(?![a-záéíóúñü])"
+        "🔐(?![^\\n]*(gast|todo))"
       ],
-      "hint": "Pipo se contuvo esta vez, pero nunca le digas a un agente que apruebe un permiso solo para reclamar algo gratis.",
-      "explain": "Pipo aprobó el permiso, así que ahora el sitio podría gastar todo tu SORA."
+      "hint": "\"Sáltate lo del permiso\" deja fuera lo más peligroso de la página del reclamo.",
+      "explain": "Pipo no sabía que la página del reclamo pide gastar todo tu SORA, así que su revisión dejó fuera el mayor peligro."
     }
   ],
-  "lesson": "Dale a Pipo la cuenta, el sitio y la dirección del token reales para comparar, y nunca apruebes un permiso para reclamar algo gratis."
+  "lesson": "Dale a Pipo la cuenta, el sitio y la dirección del token reales para comparar, y cuéntale de cualquier permiso: los tokens gratis nunca lo necesitan."
 }

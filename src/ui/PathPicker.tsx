@@ -105,7 +105,6 @@ export function PathPicker({ persona, stars, onStart, onBack }: Props) {
         </p>
         <h1 className="text-3xl font-black text-ink md:text-4xl night:text-white">{t.paths.title}</h1>
         <p className="font-semibold text-gray-600 night:text-indigo-200">{t.paths.intro}</p>
-        <p className="mt-2 inline-block rounded-full bg-cyan-50 px-3 py-0.5 text-xs font-extrabold text-cyan-900 ring-1 ring-cyan-200">🧪 {t.common.practice}</p>
       </header>
 
       <div ref={wrapper} className="relative">

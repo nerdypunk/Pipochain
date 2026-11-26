@@ -12,9 +12,10 @@ TypeScript (strict), React 18, Vite, Tailwind CSS v4, Motion, Zod, Vitest, canva
 - No chat UI. The player never types.
 - Scoring is rule-based in code. Never ask a model to score.
 - A player never sees a raw error; every failure falls back.
-- Every simulation runs on the made-up Kumo Network (tokens KUMO and SORA) where tokens have no value. Say so on screen at all times (`t.common.practice`).
-- No wallet connection, no real tokens, no wallet addresses ever needed or collected. Every address in a lesson is made up.
-- No investment advice, no price predictions, no "which token to buy". Lessons teach how things work and how to stay safe. Never show made-up numbers as real blockchain data.
+- Lessons run on the made-up Kumo Network (tokens KUMO and SORA), where tokens have no value. Rewards (coming soon) are a real token on v4.fun (Robinhood Chain), earned by finishing lessons. Always be clear which is which: `t.common.practice` on the island and in the footer, and the badge on wallet screens. Pipochain earns creator fees from the token's trading, and the site says so.
+- Don't pile warnings onto screens and don't moralize. One clear line about practice vs real rewards is enough.
+- Lessons need no wallet connection and no real tokens. Every address in a lesson is made up. Never show made-up numbers as real blockchain data. Lesson content teaches how things work: no price predictions or "which token to buy".
+- Rewards aren't built yet. They will need a wallet address to pay out to; plan that before collecting any.
 - `src/engine` is pure TypeScript with no React imports. Model client, clock and storage are injected.
 
 ## Writing lessons

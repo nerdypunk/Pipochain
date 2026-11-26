@@ -13,15 +13,11 @@ interface Props {
   lesson: { number: number; total: number };
 }
 
-/**
- * Glass strip across the top: back, logo, lesson number, progress bar, stars. Under it, always on
- * screen: this is a practice network, where tokens have no value.
- */
+/** Glass strip across the top: back, logo, lesson number, progress bar, stars. */
 export function TopBar({ progress, stars, onBack, lesson }: Props) {
   const percent = Math.round(progress * 100);
   const { t } = useLang();
   return (
-    <div className="flex flex-col gap-1.5">
     <header className="glass flex items-center gap-3 rounded-2xl py-1.5 pr-4 pl-1.5 md:gap-4">
       {/* A clear, labeled way back (players missed a bare arrow): "Back" on phones, "Back to the island" wider. */}
       <button
@@ -65,9 +61,5 @@ export function TopBar({ progress, stars, onBack, lesson }: Props) {
       </span>
       <SoundButton compact />
     </header>
-    <p className="self-center rounded-full bg-cyan-50 px-3 py-0.5 text-center text-[11px] font-extrabold text-cyan-900 ring-1 ring-cyan-200 md:text-xs">
-      🧪 {t.common.practice}
-    </p>
-    </div>
   );
 }
