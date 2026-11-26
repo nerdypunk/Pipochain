@@ -139,6 +139,14 @@ export const en = {
     note: "Only this device remembers that you said OK. Nothing is sent anywhere.",
   },
 
+  /** "Connect wallet · Soon" in the headers. */
+  wallet: {
+    connect: "Connect wallet",
+    soon: "Soon",
+    title: "Rewards are coming",
+    note: "Connect your wallet when rewards launch on v4.fun, to earn the Pipochain token for your lessons. The lessons themselves never need a wallet.",
+  },
+
   island: {
     /** Above the island's title: the way back to the front page. */
     backHome: "Back to homepage",

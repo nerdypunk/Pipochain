@@ -11,6 +11,7 @@ import { Button } from "../Button.tsx";
 import { LangSwitch } from "../LangSwitch.tsx";
 import { Pipo } from "../Pipo.tsx";
 import { TOUCH } from "../device.ts";
+import { WalletSoonButton } from "../WalletSoonButton.tsx";
 import { play } from "../../app/sound.ts";
 import { Footer } from "./Footer.tsx";
 import { ISSUES_URL, NIGHT, REPO_URL, scrollToSection, type SectionId } from "./shared.ts";
@@ -219,6 +220,8 @@ function Header() {
           >
             {open ? <X className="h-5 w-5" aria-hidden="true" /> : <Menu className="h-5 w-5" aria-hidden="true" />}
           </button>
+          <WalletSoonButton className="max-sm:hidden" />
+          <WalletSoonButton compact className="sm:hidden" />
         </div>
       </div>
       {open && (

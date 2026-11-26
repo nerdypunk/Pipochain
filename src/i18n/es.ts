@@ -132,6 +132,13 @@ export const es: Strings = {
     note: "Solo este dispositivo recuerda que dijiste que sí. No se envía nada a ningún lado.",
   },
 
+  wallet: {
+    connect: "Conectar billetera",
+    soon: "Pronto",
+    title: "Las recompensas vienen en camino",
+    note: "Conecta tu billetera cuando las recompensas salgan en v4.fun, para ganar el token de Pipochain por tus lecciones. Las lecciones nunca necesitan una billetera.",
+  },
+
   island: {
     backHome: "Volver al inicio",
     title: "Dojo On-chain",

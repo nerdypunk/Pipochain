@@ -13,6 +13,7 @@ import { useGoHome } from "../HomeLink.tsx";
 import { LangSwitch } from "../LangSwitch.tsx";
 import { Pipo } from "../Pipo.tsx";
 import { SoundButton } from "../SoundButton.tsx";
+import { WalletSoonButton } from "../WalletSoonButton.tsx";
 import { PhoneTabBar } from "./PhoneTabBar.tsx";
 import type { PlaceTag } from "./TownCanvas.tsx";
 
@@ -216,6 +217,11 @@ export function Island({ look, stars, streak, onLesson, onPaths, onGarage }: Pro
           </button>
           <LangSwitch />
           <SoundButton />
+          <WalletSoonButton />
+        </div>
+        {/* Phones: the buttons row gives way to the tab bar, but the wallet stays in the corner. */}
+        <div className="pointer-events-auto shrink-0 sm:hidden">
+          <WalletSoonButton compact />
         </div>
       </header>
 
