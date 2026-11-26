@@ -158,7 +158,7 @@ export function Island({ look, stars, streak, onLesson, onPaths, onGarage }: Pro
           }
         >
           <div className="absolute inset-0">
-            <TownCanvas look={look} tags={tags} hovered={hovered} onHover={hoverPlace} selected={selected} onSelect={select} onArrive={arrive} still={still} />
+            <TownCanvas look={look} tags={tags} hovered={hovered} onHover={hoverPlace} selected={selected} onSelect={select} onArrive={arrive} still={still} soonLabel={t.island.moreIslands} />
           </div>
         </Suspense>
       ) : (

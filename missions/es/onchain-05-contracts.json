@@ -155,9 +155,9 @@
       ]
     },
     {
-      "id": "details",
-      "label": "¿Qué necesita saber Pipo?",
-      "pick": "many",
+      "id": "contract",
+      "label": "¿Qué contrato?",
+      "pick": "one",
       "pieces": [
         {
           "id": "real_contract",
@@ -166,16 +166,30 @@
           "quality": "good"
         },
         {
+          "id": "chat_link",
+          "label": "El contrato del enlace del grupo",
+          "text": "Usa el contrato de la venta del enlace que alguien compartió en el chat del grupo.",
+          "tip": "Los enlaces en los chats son donde se esconden los contratos falsos. Toma la dirección del sitio oficial y revisa que coincida.",
+          "quality": "weak"
+        }
+      ]
+    },
+    {
+      "id": "limit_row",
+      "label": "¿Cuánto puede gastar?",
+      "pick": "one",
+      "pieces": [
+        {
           "id": "limit",
           "label": "Que gaste 20 SORA como máximo",
           "text": "Apruébalo para gastar 20 SORA como máximo, no más.",
           "quality": "good"
         },
         {
-          "id": "chat_link",
-          "label": "El contrato del enlace del grupo",
-          "text": "Usa el contrato de la venta del enlace que alguien compartió en el chat del grupo.",
-          "tip": "Los enlaces en los chats son donde se esconden los contratos falsos. Toma la dirección del sitio oficial y revisa que coincida.",
+          "id": "no_cap",
+          "label": "Lo que pida",
+          "text": "Aprueba la cantidad que pida.",
+          "tip": "Una aprobación sin límite deja que el contrato gaste todos tus SORA, ahora o después. Ponle el límite de lo que vas a pagar.",
           "quality": "weak"
         }
       ]
@@ -211,15 +225,6 @@
       "explain": "Pipo no sabía que quieres 2 entradas, así que eligió su propio número."
     },
     {
-      "id": "no_contract",
-      "when": "not_picked:real_contract",
-      "signals": [
-        "📜(?![^\\n]*7f3a)"
-      ],
-      "hint": "No le diste a Pipo la dirección del contrato real.",
-      "explain": "Pipo no sabía la dirección oficial, así que podría estar aprobando un contrato de venta falso."
-    },
-    {
       "id": "chat_link",
       "when": "picked:chat_link",
       "signals": [
@@ -230,12 +235,12 @@
     },
     {
       "id": "no_limit",
-      "when": "not_picked:limit",
+      "when": "picked:no_cap",
       "signals": [
         "🔓(?![^\\n]*(\\b20\\b|veinte))"
       ],
-      "hint": "No le diste a Pipo un límite de gasto para la aprobación.",
-      "explain": "Pipo puso su propio límite en vez de tus 20 SORA. Con una aprobación ilimitada, el contrato podría llevarse todo tu SORA."
+      "hint": "\"Lo que pida\" no le pone ningún límite de gasto al contrato.",
+      "explain": "Pipo lo aprobó sin tu límite de 20 SORA. Con una aprobación ilimitada, el contrato podría llevarse todos tus SORA."
     },
     {
       "id": "approved_unread",

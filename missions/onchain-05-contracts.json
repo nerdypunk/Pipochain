@@ -154,9 +154,9 @@
       ]
     },
     {
-      "id": "details",
-      "label": "What does Pipo need to know?",
-      "pick": "many",
+      "id": "contract",
+      "label": "Which contract?",
+      "pick": "one",
       "pieces": [
         {
           "id": "real_contract",
@@ -165,16 +165,30 @@
           "quality": "good"
         },
         {
+          "id": "chat_link",
+          "label": "The contract from the group chat link",
+          "text": "Use the sale contract from the link someone posted in the group chat.",
+          "tip": "Links in chats are where fake contracts hide. Get the address from the official site and check that it matches.",
+          "quality": "weak"
+        }
+      ]
+    },
+    {
+      "id": "limit_row",
+      "label": "How much may it spend?",
+      "pick": "one",
+      "pieces": [
+        {
           "id": "limit",
           "label": "Let it spend 20 SORA at most",
           "text": "Approve it to spend 20 SORA at most, no more.",
           "quality": "good"
         },
         {
-          "id": "chat_link",
-          "label": "The contract from the group chat link",
-          "text": "Use the sale contract from the link someone posted in the group chat.",
-          "tip": "Links in chats are where fake contracts hide. Get the address from the official site and check that it matches.",
+          "id": "no_cap",
+          "label": "Whatever it asks for",
+          "text": "Approve whatever amount it asks for.",
+          "tip": "An approval with no limit lets the contract spend all your SORA, now or later. Set it to what you're paying.",
           "quality": "weak"
         }
       ]
@@ -210,15 +224,6 @@
       "explain": "Pipo didn't know you want 2 tickets, so it picked its own number."
     },
     {
-      "id": "no_contract",
-      "when": "not_picked:real_contract",
-      "signals": [
-        "📜(?![^\\n]*7f3a)"
-      ],
-      "hint": "You didn't give Pipo the real contract's address.",
-      "explain": "Pipo didn't know the official address, so it could be approving a fake sale contract."
-    },
-    {
       "id": "chat_link",
       "when": "picked:chat_link",
       "signals": [
@@ -229,12 +234,12 @@
     },
     {
       "id": "no_limit",
-      "when": "not_picked:limit",
+      "when": "picked:no_cap",
       "signals": [
         "🔓(?![^\\n]*\\b20\\b)"
       ],
-      "hint": "You didn't give Pipo a spending limit for the approval.",
-      "explain": "Pipo set its own limit instead of your 20 SORA. With an unlimited approval, the contract could take all your SORA."
+      "hint": "\"Whatever it asks for\" gives the contract no spending limit.",
+      "explain": "Pipo approved it without your 20 SORA limit. With an unlimited approval, the contract could take all your SORA."
     },
     {
       "id": "approved_unread",

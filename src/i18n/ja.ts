@@ -147,6 +147,7 @@ export const ja: Strings = {
     lighthouse: "灯台",
     lessonSub: (title: string) => `レッスン：${title}`,
     soon: "近日公開。",
+    moreIslands: { title: "🚧 工事中", sub: "新しいレッスン、もうすぐ登場" },
     streak: "日連続",
     streakTitle: "連続日数",
     stars: "星",

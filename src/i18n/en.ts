@@ -158,6 +158,7 @@ export const en = {
     lighthouse: "Lighthouse",
     lessonSub: (title: string) => `Lesson: ${title}.`,
     soon: "Coming soon.",
+    moreIslands: { title: "🚧 Under construction", sub: "More lessons coming soon" },
     streak: "day streak",
     streakTitle: "Days in a row",
     stars: "stars",

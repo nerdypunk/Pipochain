@@ -8,6 +8,7 @@
   },
   "scripts": {
     "dev": "node scripts/dev.mjs",
+    "dev:live": "vite --mode live",
     "build": "tsc --noEmit && tsc --noEmit -p tsconfig.node.json && vite build",
     "test": "vitest run",
     "check:mission": "node scripts/check-mission.ts"

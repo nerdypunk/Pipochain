@@ -150,6 +150,7 @@ export const es: Strings = {
     lighthouse: "Faro",
     lessonSub: (title: string) => `Lección: ${title}.`,
     soon: "Muy pronto.",
+    moreIslands: { title: "🚧 En construcción", sub: "Más lecciones muy pronto" },
     streak: "días seguidos",
     streakTitle: "Días seguidos",
     stars: "estrellas",

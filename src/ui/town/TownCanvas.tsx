@@ -12,7 +12,9 @@ import { Pipo3D } from "./Pipo3D.tsx";
 import { ReadyContext, useTownReady } from "./ready.ts";
 import { Static } from "./Static.tsx";
 import { Fireflies, grow } from "./neon.tsx";
+import { MiniIsland } from "./MiniIsland.tsx";
 import { NIGHT } from "./night.ts";
+import { SkyShip } from "./SkyShip.tsx";
 import { ContractLab, IslandGround, IslandLights, IslandPaths, IslandScenery, KoiMarket, Lighthouse, OnchainDojo, OwnershipPagoda, Pier, WalletShrine } from "./onchain.tsx";
 
 export interface PlaceTag {
@@ -39,6 +41,8 @@ export interface TownCanvasProps {
   /** The camera has arrived at the selected place. */
   onArrive: () => void;
   still: boolean;
+  /** The sign over the floating "under construction" islands, in the player's language. */
+  soonLabel: { title: string; sub: string };
 }
 
 const CAMERA_HOME = new THREE.Vector3(20.5, 25, 30.5);
@@ -59,6 +63,17 @@ const POP_START = 0.45;
 const POP_STEP = 0.14;
 const noRaycast = () => null;
 /**
+ * Where the "under construction" islands float. On wide screens: two, in the open sky on either
+ * side of the island (left, and lower right), clear of the landmarks and name tags. (Worked out by
+ * projecting through the home camera.) Tall screens get one, placed by `tallIslandSpot`.
+ */
+const ISLANDS_WIDE: [number, number, number][] = [
+  [-19.5, -6, 5.5],
+  [15.1, 7.9, 4.3],
+];
+/** The tall-screen island's old fixed spot, kept only for how far it sits from the camera (its size). */
+const TALL_ISLAND_DEPTH_FROM = new THREE.Vector3(-15, 6, -19.5);
+/**
  * On phones the place buttons and the tab bar fill the bottom of the screen, so the island is drawn
  * higher, closer to the title: the picture moves up by this share of the screen. It's a camera view
  * offset, so the name tags, worked out through the same camera, move with it.
@@ -70,6 +85,82 @@ function phoneLift(width: number, height: number): number {
 /** Bottom of the header card, in CSS pixels (it grows at the md breakpoint), plus a little room. */
 const headerBottom = (width: number) => (width >= 768 ? 122 : 68);
 
+
+/** The header card's box on screen (the island's title card), if it's there. */
+function headerBox(): DOMRect | null {
+  return document.querySelector("[data-town-header]")?.getBoundingClientRect() ?? null;
+}
+
+/** Bottom of the header's row of buttons (tablets; phones have a tab bar instead), or null when hidden. */
+function buttonsBottom(): number | null {
+  const box = document.querySelector("[data-town-buttons]")?.getBoundingClientRect();
+  return box && box.height > 0 ? box.bottom : null;
+}
+
+/** Where a tall screen's island floats, and whether its sign is the narrow, wrapping kind. */
+interface TallIsland {
+  at: [number, number, number];
+  scale: number;
+  compact: boolean;
+}
+
+/** Half a name tag's width, roughly, in pixels: enough to tell whether one is under a spot. */
+const TAG_HALF = 85;
+/** The narrow sign's width (w-26) and the room it needs from the screen's edge and the header. */
+const COMPACT_SIGN = 104;
+const EDGE = 8;
+
+/**
+ * On tall screens (phones, narrow windows) the one island floats in the sky above the island. How
+ * far up that sky reaches changes with the screen's shape, so instead of a fixed spot the island
+ * is put at a screen position, then traced back into the scene through the home camera at its
+ * usual distance. Where there's room, it sits toward the left (clear of the name tags over the
+ * town), just low enough that its sign clears the header. On shorter phones the island reaches up
+ * to the header, so it moves to the corner beside the header card instead, smaller, with a narrow
+ * sign whose words wrap. Only when even that corner is too small is there no island (null).
+ */
+function tallIslandSpot(width: number, height: number, header: DOMRect | null): TallIsland | null {
+  const aspect = width / Math.max(1, height);
+  const camera = new THREE.PerspectiveCamera(30, aspect, 0.5, 140);
+  const lift = phoneLift(width, height);
+  if (lift) camera.setViewOffset(width, height, 0, lift, width, height);
+  camera.position.copy(homeFor(aspect));
+  camera.lookAt(LOOK_HOME);
+  camera.updateMatrixWorld();
+  const at = (x: number, y: number): [number, number, number] => {
+    const ndc = new THREE.Vector3((2 * x) / width - 1, 1 - (2 * y) / height, 0.5);
+    const ray = ndc.unproject(camera).sub(camera.position).normalize();
+    const spot = camera.position.clone().addScaledVector(ray, camera.position.distanceTo(TALL_ISLAND_DEPTH_FROM));
+    return [spot.x, spot.y, spot.z];
+  };
+  // The name tags over the island, in pixels; each is ~30px tall around its point.
+  const tags = ISLAND_PLACES.map((p) => {
+    const v = new THREE.Vector3(p.at[0], p.tag, p.at[1]).project(camera);
+    return { x: ((v.x + 1) / 2) * width, y: ((1 - v.y) / 2) * height };
+  });
+
+  // Above the island, toward the left. The sign's top sits 55-70px above the island's middle, so
+  // this leaves ~25px under the header.
+  const y = (header ? header.bottom : headerBottom(width)) + 85;
+  if (Math.min(...tags.map((t) => t.y)) - 15 >= y) return { at: at(width * 0.225, y), scale: 1, compact: false };
+
+  // Beside the header card, in the top right corner (under the row of buttons, where there is one):
+  // the sign at the top, the island under it. Narrow corners get the small island and narrow sign.
+  const left = (header ? header.right : width * 0.68) + EDGE;
+  const room = width - EDGE - left;
+  if (room < COMPACT_SIGN) return null;
+  const compact = room < 170;
+  const x = left + room / 2;
+  const buttons = buttonsBottom();
+  const top = buttons !== null ? buttons + EDGE : header ? header.top : 12;
+  // A wrapped sign is up to ~64px tall, and its bottom sits ~20px above the small island's middle;
+  // the one-line sign's top sits 55-70px above the full-size island's middle.
+  const middle = top + (compact ? 64 + 20 : 72);
+  const below = tags.filter((t) => Math.abs(t.x - x) < TAG_HALF + 30).map((t) => t.y - 15);
+  if (below.some((tagTop) => tagTop < middle + (compact ? 26 : 32))) return null;
+  return { at: at(x, middle), scale: compact ? 0.75 : 1, compact };
+}
+/** Closest a name tag may come to the screen's left or right edge, in pixels. */
 /** Closest a name tag may come to the screen's left or right edge, in pixels. */
 const TAG_MARGIN = 8;
 
@@ -146,11 +237,12 @@ function Reveal({ onShown }: { onShown: () => void }) {
   return null;
 }
 
-function Island({ look, tags, hovered, onHover, selected, onSelect, onArrive, still }: TownCanvasProps) {
+function Island({ look, tags, hovered, onHover, selected, onSelect, onArrive, still, soonLabel }: TownCanvasProps) {
   const places = useMemo(() => ISLAND_PLACES.filter((p) => tags[p.id]), [tags]);
   const root = useRef<THREE.Group>(null);
   const width = useThree((s) => s.size.width);
   const height = useThree((s) => s.size.height);
+  const wide = width / Math.max(1, height) >= 1.3;
   const camera = useThree((s) => s.camera) as THREE.PerspectiveCamera;
   // Phones: the island drawn a little higher (see PHONE_LIFT).
   useLayoutEffect(() => {
@@ -158,6 +250,15 @@ function Island({ look, tags, hovered, onHover, selected, onSelect, onArrive, st
     if (lift) camera.setViewOffset(width, height, 0, lift, width, height);
     else camera.clearViewOffset();
   }, [camera, width, height]);
+
+  // The floating "under construction" islands. The header card's size changes with the language,
+  // so the corner spot is worked out again then.
+  const islands = useMemo((): TallIsland[] => {
+    if (wide) return ISLANDS_WIDE.map((at, i) => ({ at, scale: i ? 0.8 : 1, compact: false }));
+    const spot = tallIslandSpot(width, height, headerBox());
+    return spot ? [spot] : [];
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [wide, width, height, soonLabel]);
 
   // The island casts and catches soft shadows.
   useLayoutEffect(() => {
@@ -213,6 +314,13 @@ function Island({ look, tags, hovered, onHover, selected, onSelect, onArrive, st
       </group>
       <Fireflies still={still} />
       <Pipo3D look={look} target={pipoTarget} still={still} />
+      {/* Round the rim of the sea, above the lantern tops; its shadow stays on the grass. */}
+      <SkyShip center={[0, 0]} radius={13.7} height={3.2} shadowReach={9.8} speed={0.25} still={still} />
+      {/* Small islands floating off this one: more lessons to come. Placed for the screen's shape
+          so they land in clear sky, away from the header and the name tags. */}
+      {islands.map(({ at, scale, compact }, i) => (
+        <MiniIsland key={i} position={at} scale={scale} phase={i * 2.1} label={soonLabel} still={still} compact={compact} />
+      ))}
       <BakeShadows after={still ? 0.3 : POP_START + places.length * POP_STEP + 1.2} />
     </>
   );

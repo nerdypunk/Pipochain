@@ -21,7 +21,10 @@ function woff2Only(): Plugin {
   };
 }
 
-export default defineConfig({
+/** The live site. `npm run dev:live` sends the playground's /api calls there, so no key is needed locally. */
+const LIVE_SITE = "https://pipochain.nerdypunk.workers.dev";
+
+export default defineConfig(({ mode }) => ({
   plugins: [woff2Only(), react(), tailwindcss()],
   // "@/..." points at src (used by the shadcn/smoothui components).
   resolve: {
@@ -40,10 +43,17 @@ export default defineConfig({
   server: {
     port: 5173,
     strictPort: true,
-    // In dev, /api/* and the /admin dashboard go to the Worker served by wrangler (see scripts/dev.mjs).
+    // In dev, /api/* goes to the Worker served by wrangler (see scripts/dev.mjs). In "live" mode it goes
+    // to the live site instead, which only answers its own page, so the request says it comes from there.
     proxy: {
-      "/api": "http://127.0.0.1:8788",
-      "/admin": "http://127.0.0.1:8788",
+      "/api":
+        mode === "live"
+          ? {
+              target: LIVE_SITE,
+              changeOrigin: true,
+              configure: (proxy) => proxy.on("proxyReq", (req) => req.setHeader("origin", LIVE_SITE)),
+            }
+          : "http://127.0.0.1:8788",
     },
   },
   // Pre-bundle these so dev never re-optimizes mid-session (that once loaded two copies of React).
@@ -53,4 +63,4 @@ export default defineConfig({
   test: {
     include: ["tests/**/*.test.{ts,js}"],
   },
-});
+}));

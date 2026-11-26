@@ -188,7 +188,7 @@ describe("on-chain lessons' gaps", () => {
     const setups = keySetups(contract);
     const flawsOf = (flaw: string, args: Record<string, unknown>) => evaluate(contract, setups[flaw]!, lines(contract, "review_contract", { ...good, ...args })).visibleFlaws;
     expect(flawsOf("no_limit", { spend_limit: "Unlimited" })).toEqual(["no_limit"]);
-    expect(flawsOf("no_contract", { contract: "0xFA4E…1234" })).toEqual(["no_contract"]);
+    expect(flawsOf("chat_link", { contract: "0xFA4E…1234" })).toEqual(["chat_link"]);
     expect(flawsOf("vague_goal", { tickets: 1 })).toEqual(["vague_goal"]);
     expect(evaluate(contract, bestPicks(contract), lines(contract, "review_contract", good)).stars).toBe(3);
   });
