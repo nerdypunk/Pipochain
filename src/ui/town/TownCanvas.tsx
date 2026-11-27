@@ -1,6 +1,7 @@
 // The 3D island itself (react-three-fiber). Loaded on its own so lessons stay light.
 // On arrival the camera swoops in and the landmarks pop up one by one. Hover a landmark to lift it
 // and send Pipo over; click it and the camera flies in, then the island tells the screen to move on.
+import type { LucideIcon } from "lucide-react";
 import { Html } from "@react-three/drei";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
@@ -20,6 +21,8 @@ import { ContractLab, IslandGround, IslandLights, IslandPaths, IslandScenery, Ko
 
 export interface PlaceTag {
   title: string;
+  /** Drawn before the title. */
+  icon?: LucideIcon;
   sub: string;
   /** Shown on the tag, e.g. "★ 4/9" for a persona with playable paths. */
   progress?: string;
@@ -588,6 +591,7 @@ function Spot({ place, tag, hovered, locked, delay, still, onHover, onSelect, ch
                 tag.open ? "bg-white text-ink ring-white" : "bg-white/75 text-gray-600 ring-white/60"
               } ${hovered ? "scale-110" : ""}`}
             >
+              {tag.icon && <tag.icon className="h-3.5 w-3.5 shrink-0 text-brand-600 sm:h-4 sm:w-4" strokeWidth={2.5} aria-hidden="true" />}
               {tag.title}
               {tag.progress && <span className="text-xs font-extrabold text-amber-600">{tag.progress}</span>}
               {tag.badge && <span aria-hidden="true">{tag.badge}</span>}

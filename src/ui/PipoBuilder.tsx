@@ -1,6 +1,7 @@
 // "Make your Pipo": pick a head, a body and colors before heading into town (and any time
 // later from Pipo's garage). Everything is drawn
 // in code, so it's instant and free; the look also goes into the end-of-path postcard prompt.
+import { Cpu } from "lucide-react";
 import { motion, useReducedMotion } from "motion/react";
 import { BODIES, COLORS, HEADS, paletteOf, type PipoLook } from "../game/pipoLook.ts";
 import { useLang } from "../i18n/index.tsx";
@@ -54,7 +55,7 @@ export function PipoBuilder({ look, onChange, onDone, first }: Props) {
         <span className={`${back ? "hidden sm:inline" : "ml-2.5"} text-lg font-black tracking-tight text-brand-700`}>Pipochain</span>
         <span className="rounded-full bg-brand-600 px-2.5 py-0.5 text-xs font-extrabold text-white">{first ? t.builder.welcome : t.builder.garage}</span>
         <span className="ml-auto hidden items-center gap-1.5 text-xs font-extrabold text-brand-800 sm:inline-flex">
-          <span aria-hidden="true">⚡</span> {t.common.poweredBy}
+          <Cpu className="h-3.5 w-3.5" aria-hidden="true" /> {t.common.poweredBy}
         </span>
         <LangSwitch className="ml-auto py-1.5 sm:ml-0" />
         <SoundButton compact />

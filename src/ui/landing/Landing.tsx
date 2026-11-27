@@ -4,10 +4,29 @@
 // faint drifting letters behind the sections, and a soft light follows the cursor everywhere.
 // Below the hero: how it works, practice and rewards, open and fair, and contact. The header links scroll
 // to those sections (no address change, so the playground's screens are untouched).
-import { ExternalLink, Menu, MessageCircle, X } from "lucide-react";
+import {
+  Blocks,
+  Code2,
+  Cpu,
+  ExternalLink,
+  FlaskConical,
+  Gift,
+  Languages,
+  LockKeyhole,
+  Map as MapIcon,
+  Menu,
+  MessageCircle,
+  MessagesSquare,
+  MousePointerClick,
+  Scale,
+  Wallet,
+  X,
+  type LucideIcon,
+} from "lucide-react";
 import { lazy, Suspense, useEffect, useState, type ReactNode } from "react";
 import { useLang } from "../../i18n/index.tsx";
 import { Button } from "../Button.tsx";
+import { IconBadge } from "../IconBadge.tsx";
 import { LangSwitch } from "../LangSwitch.tsx";
 import { Pipo } from "../Pipo.tsx";
 import { TOUCH } from "../device.ts";
@@ -32,6 +51,11 @@ const FIELD_FONT = '"Nunito Variable", ui-rounded, "Hiragino Maru Gothic ProN", 
 const DIMMED = 0.35;
 
 /** Cards and panels on the dark page: a solid dark fill (no blur, which would redraw with the field). */
+/** Each card's icon, in the same order as its strings. */
+const STEP_ICONS: readonly LucideIcon[] = [MapIcon, Blocks, Wallet];
+const REWARD_ICONS: readonly LucideIcon[] = [FlaskConical, Gift, LockKeyhole, MousePointerClick];
+const OPEN_ICONS: readonly LucideIcon[] = [Code2, Scale, Languages];
+
 const PANEL = "rounded-3xl bg-[#231c52]/80 ring-1 ring-white/10 shadow-[0_18px_40px_-20px_rgb(0_0_0/0.6)]";
 
 
@@ -51,22 +75,23 @@ export function Landing({ onPlay }: { onPlay: () => void }) {
                 <li key={step.title} className={`${PANEL} p-5`}>
                   <div className="mb-3 flex items-center gap-2">
                     <span className="flex h-7 w-7 items-center justify-center rounded-full bg-brand-500 text-sm font-black text-white">{i + 1}</span>
-                    <span className="text-2xl" aria-hidden="true">
-                      {step.emoji}
-                    </span>
+                    <IconBadge icon={STEP_ICONS[i]} size="sm" />
                   </div>
                   <h3 className="text-lg font-black text-white">{step.title}</h3>
                   <p className="mt-1 font-semibold text-brand-100/80">{step.text}</p>
                 </li>
               ))}
             </ol>
-            <p className="mt-5 text-center text-sm font-bold text-brand-200">⚡ {l.about.powered}</p>
+            <p className="mt-5 flex items-center justify-center gap-1.5 text-center text-sm font-bold text-brand-200">
+              <Cpu className="h-4 w-4 shrink-0 text-cyan-300" aria-hidden="true" />
+              {l.about.powered}
+            </p>
           </Section>
 
           <Divider />
 
           <Section id="rewards" title={l.rewards.title} lead={l.rewards.lead}>
-            <Cards items={l.rewards.points} columns="md:grid-cols-2" />
+            <Cards items={l.rewards.points} icons={REWARD_ICONS} columns="md:grid-cols-2" />
             <p className="mt-4 text-center text-sm font-semibold text-brand-200">{l.rewards.fees}</p>
           </Section>
 
@@ -75,6 +100,7 @@ export function Landing({ onPlay }: { onPlay: () => void }) {
           <Section id="open" title={l.open.title} lead={l.open.lead}>
             <Cards
               items={l.open.points}
+              icons={OPEN_ICONS}
               columns="md:grid-cols-3"
               // "See the code on GitHub" sits inside the card about auditing the code.
               extras={[
@@ -149,9 +175,9 @@ function Field() {
           // The cursor scrambles a patch about 46px across, like the React Bits demo (the prop is a
           // share of the screen's height).
           scrambleRadius={Math.min(0.1, 46 / Math.max(1, height))}
-          // A soft light around the cursor, about 150px across, that lights up the letters under it.
-          pointerGlow={0.65}
-          pointerGlowRadius={Math.min(0.3, 150 / Math.max(1, height))}
+          // A soft light around the cursor, about 140px across, that lights up the letters under it.
+          pointerGlow={0.48}
+          pointerGlowRadius={Math.min(0.3, 140 / Math.max(1, height))}
         />
       </Suspense>
     </div>
@@ -280,7 +306,10 @@ function Hero({ onPlay }: { onPlay: () => void }) {
           {hero.cta} →
         </Button>
         <p className="mt-4 rounded-full bg-[#1b1640]/70 px-3 py-1 text-sm font-bold text-brand-100">{hero.note}</p>
-        <p className="mt-2 rounded-full bg-cyan-300/10 px-3 py-1 text-sm font-extrabold text-cyan-200 ring-1 ring-cyan-200/30">🎁 {hero.rewards}</p>
+        <p className="mt-2 flex items-center gap-1.5 rounded-full bg-cyan-300/10 px-3 py-1 text-sm font-extrabold text-cyan-200 ring-1 ring-cyan-200/30">
+          <Gift className="h-4 w-4" aria-hidden="true" />
+          {hero.rewards}
+        </p>
       </div>
     </section>
   );
@@ -301,10 +330,12 @@ function Section({ id, title, lead, children }: { id: SectionId; title: string; 
 /** `extras[i]` goes at the bottom of card i (e.g. a link that belongs with it). */
 function Cards({
   items,
+  icons,
   columns,
   extras = [],
 }: {
-  items: readonly { emoji: string; title: string; text: string }[];
+  items: readonly { title: string; text: string }[];
+  icons: readonly LucideIcon[];
   columns: string;
   extras?: readonly ReactNode[];
 }) {
@@ -312,9 +343,7 @@ function Cards({
     <ul className={`grid gap-3 md:gap-4 ${columns}`}>
       {items.map((item, i) => (
         <li key={item.title} className={`${PANEL} flex gap-3 p-5`}>
-          <span className="text-2xl" aria-hidden="true">
-            {item.emoji}
-          </span>
+          <IconBadge icon={icons[i]} />
           <div className="flex flex-col">
             <h3 className="text-lg font-black text-white">{item.title}</h3>
             <p className="mt-1 font-semibold text-brand-100/80">{item.text}</p>
@@ -346,9 +375,7 @@ function Contact() {
   const contact = t.landing.contact;
   return (
     <section id="contact" aria-labelledby="contact-title" className={`${PANEL} scroll-mt-24 p-6 text-center md:p-10`}>
-      <span className="text-4xl" aria-hidden="true">
-        💌
-      </span>
+      <IconBadge icon={MessagesSquare} size="lg" className="mx-auto" />
       <h2 id="contact-title" className="mt-2 text-3xl font-black text-white md:text-4xl">
         {contact.title}
       </h2>

@@ -1,10 +1,12 @@
 // Right after "Go to the playground": Pipochain is for adults, since the topic is crypto. A plain
 // notice, not a check: nothing is asked, stored or sent, except that this device remembers the OK
 // (as a convenience) so the notice doesn't come back every visit.
+import { FlaskConical, Gift, type LucideIcon } from "lucide-react";
 import { motion, useReducedMotion } from "motion/react";
 import { useLang } from "../i18n/index.tsx";
 import { play } from "../app/sound.ts";
 import { useGoHome } from "./HomeLink.tsx";
+import { IconBadge } from "./IconBadge.tsx";
 import { LangSwitch } from "./LangSwitch.tsx";
 import { Pipo } from "./Pipo.tsx";
 import { SoundButton } from "./SoundButton.tsx";
@@ -13,6 +15,9 @@ import { SoundButton } from "./SoundButton.tsx";
 const STARS: readonly [number, number, number][] = [
   [8, 14, 2], [22, 30, 1.5], [35, 9, 1], [58, 18, 2], [70, 8, 1.5], [86, 24, 1], [92, 12, 2], [14, 46, 1], [80, 42, 1.5],
 ];
+
+/** Each point's icon: the practice network, then the rewards. */
+const POINT_ICONS: readonly LucideIcon[] = [FlaskConical, Gift];
 
 export function AgeNotice({ onAgree }: { onAgree: () => void }) {
   const { t } = useLang();
@@ -70,11 +75,9 @@ export function AgeNotice({ onAgree }: { onAgree: () => void }) {
           </h1>
           <p className="mt-1 font-semibold text-indigo-200">{a.lead}</p>
           <ul className="mt-4 space-y-2">
-            {a.points.map((point) => (
-              <li key={point.text} className="flex gap-2.5 rounded-2xl bg-white/5 px-3 py-2 text-sm font-semibold text-indigo-100 ring-1 ring-white/10">
-                <span className="shrink-0 text-lg leading-snug" aria-hidden="true">
-                  {point.emoji}
-                </span>
+            {a.points.map((point, i) => (
+              <li key={point.text} className="flex items-center gap-2.5 rounded-2xl bg-white/5 px-3 py-2 text-sm font-semibold text-indigo-100 ring-1 ring-white/10">
+                <IconBadge icon={POINT_ICONS[i]} size="sm" />
                 <span>{point.text}</span>
               </li>
             ))}

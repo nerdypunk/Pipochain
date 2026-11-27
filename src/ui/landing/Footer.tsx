@@ -3,7 +3,7 @@
 // playground: the dojo with its ring of light-blocks, the torii, the pagoda, the koi market and the
 // lighthouse, a moon and twinkling stars, and Pipo flying across the sky. The credits sit below it.
 // All static shapes plus a few CSS animations, so it costs next to nothing to draw.
-import { ExternalLink } from "lucide-react";
+import { ExternalLink, FlaskConical } from "lucide-react";
 import { useLang } from "../../i18n/index.tsx";
 import { Pipo } from "../Pipo.tsx";
 import { PipodojoCredit } from "./PipodojoCredit.tsx";
@@ -58,7 +58,10 @@ export function Footer({ onPlay, onSection }: Props) {
             </p>
             <PipodojoCredit className="mt-1 inline-block text-sm font-bold text-brand-200" />
             <p className="mt-4 max-w-sm text-lg leading-snug font-semibold text-brand-100">{f.tagline}</p>
-            <p className="mt-4 inline-block rounded-full bg-cyan-300/10 px-3 py-1 text-sm font-extrabold text-cyan-200 ring-1 ring-cyan-200/30">🧪 {t.common.practice}</p>
+            <p className="mt-4 inline-flex items-start gap-1.5 rounded-2xl bg-cyan-300/10 px-3 py-1.5 text-sm font-extrabold text-cyan-200 ring-1 ring-cyan-200/30">
+              <FlaskConical className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
+              {t.common.practice}
+            </p>
           </div>
           <nav aria-label={f.site}>
             <h2 className="mb-4 font-black">{f.site}</h2>

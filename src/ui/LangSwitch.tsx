@@ -2,6 +2,7 @@
 // every language, each written in its own words (English, Español, 日本語), so anyone can find
 // theirs. Like the sound panel, the menu is drawn in a portal under the button (above it in the
 // phone tab bar), so cards and headers can never cover it.
+import { Globe } from "lucide-react";
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { LANGS, useLang } from "../i18n/index.tsx";
@@ -89,7 +90,7 @@ export function LangSwitch({
           </>
         ) : (
           <>
-            <span aria-hidden="true">🌐</span>
+            <Globe className="h-4 w-4" aria-hidden="true" />
             {current.short}
           </>
         )}

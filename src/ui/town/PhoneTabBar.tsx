@@ -1,5 +1,6 @@
 // On phones the island reads like an app: a tab bar along the bottom instead of a grid of small
 // buttons in the header. You (your streak and stars), Pipo's garage, the language and the sound. Wider screens keep the header buttons, so this only shows below `sm`.
+import { Flame, Medal, Star } from "lucide-react";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { play } from "../../app/sound.ts";
 import { useLang } from "../../i18n/index.tsx";
@@ -75,9 +76,9 @@ function MeSheet({ streak, stars, pathsDone, onClose }: Omit<Props, "onGarage"> 
   }, [onClose]);
 
   const tiles = [
-    { icon: "🔥", value: streak, label: t.island.streak },
-    { icon: "★", value: stars, label: t.island.stars },
-    { icon: "🏅", value: pathsDone, label: t.island.mePaths },
+    { icon: Flame, tint: "text-orange-400", value: streak, label: t.island.streak },
+    { icon: Star, tint: "text-amber-400", value: stars, label: t.island.stars },
+    { icon: Medal, tint: "text-brand-500", value: pathsDone, label: t.island.mePaths },
   ];
   return (
     <div className="pointer-events-none fixed inset-0 z-[55]">
@@ -105,9 +106,7 @@ function MeSheet({ streak, stars, pathsDone, onClose }: Omit<Props, "onGarage"> 
         <ul className="mt-3 grid grid-cols-3 gap-2">
           {tiles.map((tile) => (
             <li key={tile.label} className="flex flex-col items-center rounded-2xl bg-brand-50 px-1 py-2.5 text-center">
-              <span className={`text-xl leading-none ${tile.icon === "★" ? "text-amber-400" : ""}`} aria-hidden="true">
-                {tile.icon}
-              </span>
+              <tile.icon className={`h-5 w-5 ${tile.tint}`} strokeWidth={2.25} aria-hidden="true" />
               <span className="mt-1 text-2xl leading-none font-black text-ink">{tile.value}</span>
               <span className="mt-0.5 text-[11px] leading-tight font-bold text-gray-600">{tile.label}</span>
             </li>

@@ -2,6 +2,7 @@
 // the dojo opens every path. The buttons along the bottom do the same as clicking the island, for
 // keyboards and screen readers, and stand in for it if a browser can't draw 3D. The lessons run on
 // a practice network, and the screen says so at all times: no wallet, no tokens, no real money.
+import { ArrowLeftRight, Cpu, Flame, FlaskConical, Gem, Landmark, Laptop, ScrollText, Send, ShieldCheck, Wallet, Wrench, type LucideIcon } from "lucide-react";
 import { lazy, Suspense, useCallback, useEffect, useMemo, useState } from "react";
 import { missionsIn } from "../../app/missions.ts";
 import { hover, play } from "../../app/sound.ts";
@@ -38,15 +39,16 @@ export const LESSON_AT: Partial<Record<PlaceId, { path: string; index: number }>
   lighthouse: { path: "onchain-safety", index: 2 },
 };
 
-const EMOJI: Record<PlaceId, string> = {
-  dojo: "⛩️",
-  shrine: "👛",
-  pagoda: "🏯",
-  market: "🎏",
-  post: "📮",
-  lab: "📜",
-  lighthouse: "🗼",
-  garage: "🔧",
+/** Each landmark's icon: what its lesson is about. */
+export const PLACE_ICON: Record<PlaceId, LucideIcon> = {
+  dojo: Landmark,
+  shrine: Wallet,
+  pagoda: Gem,
+  market: ArrowLeftRight,
+  post: Send,
+  lab: ScrollText,
+  lighthouse: ShieldCheck,
+  garage: Wrench,
 };
 
 interface Props {
@@ -118,7 +120,7 @@ export function Island({ look, stars, streak, onLesson, onPaths, onGarage }: Pro
           : at && stars[at.lesson.id]
             ? "★".repeat(stars[at.lesson.id]!)
             : undefined;
-      result[place.id] = { title: `${EMOJI[place.id]} ${names[place.id]}`, sub, open: true, visit: t.island.visit, ...(progress ? { progress } : {}) };
+      result[place.id] = { title: names[place.id], icon: PLACE_ICON[place.id], sub, open: true, visit: t.island.visit, ...(progress ? { progress } : {}) };
     }
     return result;
     // names and lessonAt follow lang
@@ -190,14 +192,17 @@ export function Island({ look, stars, streak, onLesson, onPaths, onGarage }: Pro
             </button>
           )}
           <div className="glass pointer-events-auto max-w-sm min-w-0 rounded-2xl px-3 py-2 md:px-4 md:py-2.5">
-            <h1 className="text-lg leading-tight font-black text-ink md:text-2xl">⛩️ {t.island.title}</h1>
+            <h1 className="flex items-center gap-2 text-lg leading-tight font-black text-ink md:text-2xl">
+              <Landmark className="h-5 w-5 shrink-0 text-brand-600 md:h-6 md:w-6" aria-hidden="true" />
+              {t.island.title}
+            </h1>
             <p className="hidden text-sm font-semibold text-gray-600 sm:block">{t.island.hint}</p>
           </div>
         </div>
         {/* From sm up, one row of buttons. Phones have the tab bar along the bottom instead (PhoneTabBar). */}
         <div data-town-buttons className="pointer-events-auto flex shrink-0 flex-row items-center gap-2 max-sm:hidden">
           <span className="chip flex items-center gap-1 rounded-full px-3 py-2 text-sm font-black" title={t.island.streakTitle}>
-            <span aria-hidden="true">🔥</span>
+            <Flame className="h-4 w-4 text-orange-300" aria-hidden="true" />
             {streak} <span className="sr-only">{t.island.streak}</span>
           </span>
           <span className="chip flex items-center gap-1.5 rounded-full px-3 py-2 text-sm font-black">
@@ -215,7 +220,7 @@ export function Island({ look, stars, streak, onLesson, onPaths, onGarage }: Pro
             className="chip flex items-center gap-1.5 rounded-full px-3 py-2 text-sm font-extrabold transition hover:bg-brand-700 active:translate-y-px focus-visible:outline-3 focus-visible:outline-white md:px-4"
             aria-label={t.island.garage}
           >
-            <span aria-hidden="true">🔧</span>
+            <Wrench className="h-4 w-4" aria-hidden="true" />
             <span className="hidden sm:inline">{t.island.garage}</span>
           </button>
           <LangSwitch />
@@ -257,12 +262,7 @@ export function Island({ look, stars, streak, onLesson, onPaths, onGarage }: Pro
                   on ? "border-brand-800 bg-brand-600 text-white" : "border-brand-200 bg-white text-ink"
                 }`}
               >
-                <span
-                  className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl text-xl max-sm:h-7 max-sm:w-7 max-sm:rounded-lg max-sm:text-base ${on ? "bg-white/20" : "bg-brand-50"}`}
-                  aria-hidden="true"
-                >
-                  {EMOJI[place.id]}
-                </span>
+                <PlaceIcon icon={PLACE_ICON[place.id]} on={on} />
                 <span className="min-w-0 flex-1">{names[place.id]}</span>
                 {tags[place.id].progress && place.id !== "dojo" && (
                   <span className={`text-xs ${on ? "text-amber-200" : "text-amber-500"}`} aria-label={t.common.starsOf(tags[place.id].progress!.length)}>
@@ -278,22 +278,19 @@ export function Island({ look, stars, streak, onLesson, onPaths, onGarage }: Pro
         </div>
         {/* Always on screen: what this island is, and what it never asks for. */}
         <p className="rounded-2xl bg-cyan-50 px-3.5 py-1.5 text-center text-xs font-extrabold text-cyan-900 ring-1 ring-cyan-200 max-sm:py-1 max-sm:text-[11px] sm:rounded-full">
-          🧪 {t.common.practice}
+          <FlaskConical className="mr-1 inline h-3.5 w-3.5 -translate-y-px align-middle" aria-hidden="true" />
+          {t.common.practice}
         </p>
         <div className="flex flex-col items-center gap-1 rounded-2xl bg-white/85 px-3.5 py-2 text-xs font-extrabold text-brand-800 ring-1 ring-white max-sm:hidden sm:flex-row sm:gap-2 sm:rounded-full sm:py-1">
           <p className="inline-flex items-center gap-1.5">
-            <span className="w-4 text-center" aria-hidden="true">
-              ⚡
-            </span>
+            <Cpu className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
             {t.common.poweredBy}
           </p>
           <span className="hidden text-brand-300 sm:inline" aria-hidden="true">
             ·
           </span>
           <p className="inline-flex items-center gap-1.5">
-            <span className="w-4 text-center" aria-hidden="true">
-              💻
-            </span>
+            <Laptop className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
             {t.common.openSourceAuthorFirst ? (
               // Japanese puts the maker first, with no spaces.
               <span>
@@ -321,5 +318,17 @@ export function Island({ look, stars, streak, onLesson, onPaths, onGarage }: Pro
         </div>
       </nav>
     </div>
+  );
+}
+
+/** A landmark's icon in its button: violet on white, white on the hovered (violet) button. */
+function PlaceIcon({ icon: Icon, on }: { icon: LucideIcon; on: boolean }) {
+  return (
+    <span
+      className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl max-sm:h-7 max-sm:w-7 max-sm:rounded-lg ${on ? "bg-white/20 text-white" : "bg-brand-50 text-brand-600"}`}
+      aria-hidden="true"
+    >
+      <Icon className="h-5 w-5 max-sm:h-4 max-sm:w-4" strokeWidth={2.25} />
+    </span>
   );
 }

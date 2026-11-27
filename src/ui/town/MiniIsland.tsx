@@ -1,6 +1,7 @@
 // A little floating island still under construction, drifting in the sky off the On-chain Dojo:
 // moonlit grass, a rocky underside, a tower crane with a blinking warning light, cones and a striped
 // barrier, and a sign saying more lessons are coming. Purely decoration: it takes no clicks.
+import { Construction } from "lucide-react";
 import { Html } from "@react-three/drei";
 import { useFrame } from "@react-three/fiber";
 import { useRef } from "react";
@@ -124,7 +125,10 @@ export function MiniIsland({
               compact ? "w-26 -translate-x-1/2 -translate-y-full px-2 py-1" : "px-3 py-1.5 whitespace-nowrap"
             }`}
           >
-            <span className="block text-[11px] leading-tight font-black text-amber-700 sm:text-xs">{label.title}</span>
+            <span className="flex items-center justify-center gap-1 text-[11px] leading-tight font-black text-amber-700 sm:text-xs">
+              <Construction className="h-3.5 w-3.5 shrink-0" strokeWidth={2.5} aria-hidden="true" />
+              {label.title}
+            </span>
             <span className="block text-[10px] leading-tight font-bold text-brand-800 sm:text-[11px]">{label.sub}</span>
           </span>
         </Html>
